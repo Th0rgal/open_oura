@@ -28,11 +28,11 @@ struct Cli {
     scan_timeout: u64,
 
     /// SQLite database path.
-    #[arg(long, global = true, default_value = "oura.db")]
+    #[arg(long, global = true, env = "OURA_DB_FILE", default_value = "oura.db")]
     db: PathBuf,
 
     /// 16-byte app-auth key as hex (file contents). Required for auth-gated ops.
-    #[arg(long, global = true)]
+    #[arg(long, global = true, env = "OURA_KEY_FILE")]
     key_file: Option<PathBuf>,
 
     #[command(subcommand)]
@@ -251,8 +251,27 @@ async fn main() -> Result<()> {
         .with_target(false)
         .init();
 
-    let cli = Cli::parse();
-    let key = load_key(&cli.key_file)?;
+    let mut cli = Cli::parse();
+    if cli.key_file.as_ref().is_some_and(|p| p.as_os_str().is_empty()) {
+        cli.key_file = None;
+    }
+    let mut auto_discovered_key = false;
+    if cli.key_file.is_none() {
+        let candidate = cli.db.with_file_name("oura.key");
+        if candidate.is_file() {
+            tracing::info!(path = %candidate.display(), "using adjacent key file");
+            cli.key_file = Some(candidate);
+            auto_discovered_key = true;
+        }
+    }
+    let key = match load_key(&cli.key_file) {
+        Ok(k) => k,
+        Err(e) if auto_discovered_key => {
+            tracing::warn!(error = %e, "ignoring unreadable adjacent oura.key");
+            None
+        }
+        Err(e) => return Err(e),
+    };
 
     match &cli.command {
         Command::Scan => cmd_scan(&cli).await,
