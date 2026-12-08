@@ -27,6 +27,9 @@ windows = { version = "0.61", optional = true, features = [
     "Foundation",
 ] }
 
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
 [features]
 default = ["ble"]
 ble = ["dep:btleplug", "dep:windows"]
