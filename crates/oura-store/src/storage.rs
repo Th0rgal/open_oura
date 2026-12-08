@@ -341,8 +341,12 @@ impl Store {
     /// Store the ring's product code (design, size and color bytes).
     pub fn set_product_code(&self, serial: &str, code: &[u8]) -> Result<()> {
         self.conn.execute(
-            "UPDATE device SET product_code = ?2 WHERE serial = ?1",
-            params![serial, code],
+            "INSERT INTO device (serial, product_code, updated_unix)
+             VALUES (?1, ?2, ?3)
+             ON CONFLICT(serial) DO UPDATE SET
+               product_code = excluded.product_code,
+               updated_unix = excluded.updated_unix",
+            params![serial, code, now_unix()],
         )?;
         Ok(())
     }
