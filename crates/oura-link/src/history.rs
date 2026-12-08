@@ -36,16 +36,41 @@ impl ValidatedHistoryBatch {
 // years. Corrupt/misaligned extended envelopes otherwise poison the persisted cursor
 // with a near-u32::MAX timestamp and force every later sync to replay from zero.
 const MAX_CURSOR_ADVANCE_DS: u32 = 180 * 24 * 60 * 60 * 10;
-
-fn plausible_timestamp(batch_start: u32, timestamp: u32) -> bool {
-    timestamp <= batch_start.saturating_add(MAX_CURSOR_ADVANCE_DS)
-}
+// No ring runs for 5 continuous years without resetting its decisecond counter
+// (~1.58e9 ds). Rejecting timestamps above this ceiling at cursor 0 prevents a
+// single-event corrupt batch (e.g. 3_970_646_416 ≈ 12.6 years) from poisoning
+// the initial cursor.
+const MAX_PLAUSIBLE_RING_DS: u32 = 5 * 365 * 24 * 60 * 60 * 10;
 
 pub(crate) fn validate_batch(batch: HistoryBatch, batch_start: u32) -> ValidatedHistoryBatch {
     let bytes_left = batch.bytes_left;
     let mut max_timestamp = batch_start;
     let mut rejected_events = 0;
     let mut replayed_events = 0;
+    // At cursor 0 there is no reference point and a ring past 180 days of uptime
+    // has every event beyond `batch_start + 180 days`. Anchor to the earliest
+    // plausible timestamp consistent with the batch's median so both a corrupt
+    // high AND a corrupt low single-event outlier (as well as an all-corrupt
+    // high batch) are rejected without wedging or poisoning the cursor.
+    let mut anchor: Option<u32> = if batch_start != 0 {
+        Some(batch_start)
+    } else {
+        let mut ts: Vec<u32> = batch
+            .events
+            .iter()
+            .map(|e| e.timestamp)
+            .filter(|&t| t <= MAX_PLAUSIBLE_RING_DS)
+            .collect();
+        if ts.is_empty() {
+            None
+        } else {
+            ts.sort_unstable();
+            let median = ts[ts.len() / 2];
+            ts.into_iter()
+                .find(|&t| median.saturating_sub(t) <= MAX_CURSOR_ADVANCE_DS)
+        }
+    };
+    let min_allowed_cursor_zero = if batch_start == 0 { anchor } else { None };
     let events = batch
         .events
         .into_iter()
@@ -55,13 +80,26 @@ pub(crate) fn validate_batch(batch: HistoryBatch, batch_start: u32) -> Validated
             // as progress bumped the cursor by 1 ds per pass and never drained.
             if event.timestamp < batch_start {
                 replayed_events += 1;
-                false
-            } else if plausible_timestamp(batch_start, event.timestamp) {
-                max_timestamp = max_timestamp.max(event.timestamp);
-                true
-            } else {
+                return false;
+            }
+            if batch_start == 0 && event.timestamp > MAX_PLAUSIBLE_RING_DS {
                 rejected_events += 1;
-                false
+                return false;
+            }
+            if min_allowed_cursor_zero.is_some_and(|min_t| event.timestamp < min_t) {
+                rejected_events += 1;
+                return false;
+            }
+            match anchor {
+                Some(a) if event.timestamp > a.saturating_add(MAX_CURSOR_ADVANCE_DS) => {
+                    rejected_events += 1;
+                    false
+                }
+                _ => {
+                    anchor = Some(anchor.map_or(event.timestamp, |a| a.max(event.timestamp)));
+                    max_timestamp = max_timestamp.max(event.timestamp);
+                    true
+                }
             }
         })
         .collect::<Vec<_>>();
@@ -244,5 +282,100 @@ mod tests {
         assert_eq!(validated.replayed_events, 1);
         assert_eq!(validated.next_cursor, 106);
         assert!(validated.progressed(100));
+    }
+
+    #[test]
+    fn cursor_zero_accepts_a_batch_beyond_the_advance_limit() {
+        // Counter past 180 days: every event is later than 0 + MAX_CURSOR_ADVANCE_DS.
+        let first = MAX_CURSOR_ADVANCE_DS + 5_000_000;
+        let batch = HistoryBatch {
+            events: vec![debug_event(first), debug_event(first + 10), debug_event(first + 600)],
+            bytes_left: 1000,
+        };
+
+        let validated = validate_batch(batch, 0);
+
+        assert_eq!(validated.events.len(), 3);
+        assert_eq!(validated.rejected_events, 0);
+        assert_eq!(validated.next_cursor, first + 601);
+        assert!(validated.progressed(0));
+    }
+
+    #[test]
+    fn cursor_zero_rejects_a_corrupt_first_event_without_poisoning_the_cursor() {
+        let first = MAX_CURSOR_ADVANCE_DS + 5_000_000;
+        let batch = HistoryBatch {
+            events: vec![
+                debug_event(3_970_646_416),
+                debug_event(first),
+                debug_event(first + 10),
+            ],
+            bytes_left: 1000,
+        };
+
+        let validated = validate_batch(batch, 0);
+
+        assert_eq!(validated.events.len(), 2);
+        assert_eq!(validated.rejected_events, 1);
+        assert_eq!(validated.next_cursor, first + 11);
+    }
+
+    #[test]
+    fn cursor_zero_rejects_corrupt_low_outlier_without_wedging_cursor() {
+        // A corrupt low timestamp among real events past 180 days is rejected
+        // by the median-anchored cluster minimum instead of wedging the cursor.
+        let first = MAX_CURSOR_ADVANCE_DS + 5_000_000;
+        let batch = HistoryBatch {
+            events: vec![debug_event(7), debug_event(first), debug_event(first + 10)],
+            bytes_left: 1000,
+        };
+
+        let validated = validate_batch(batch, 0);
+
+        assert_eq!(validated.events.len(), 2);
+        assert_eq!(validated.rejected_events, 1);
+        assert_eq!(validated.next_cursor, first + 11);
+    }
+
+    #[test]
+    fn cursor_zero_rejects_single_corrupt_high_event_batch() {
+        let batch = HistoryBatch {
+            events: vec![debug_event(3_970_646_416)],
+            bytes_left: 0,
+        };
+
+        let validated = validate_batch(batch, 0);
+
+        assert!(validated.events.is_empty());
+        assert_eq!(validated.rejected_events, 1);
+        assert_eq!(validated.next_cursor, 0);
+    }
+
+    #[test]
+    fn nonzero_cursor_still_limits_the_jump_from_the_cursor() {
+        let start = 1_000;
+        let batch = HistoryBatch {
+            events: vec![
+                debug_event(start + 10),
+                debug_event(start + MAX_CURSOR_ADVANCE_DS),
+                debug_event(start + MAX_CURSOR_ADVANCE_DS + 1),
+            ],
+            bytes_left: 0,
+        };
+
+        let validated = validate_batch(batch, start);
+
+        // The anchor advances with accepted events, so the second event is within
+        // the limit of the cursor and the third is within the limit of the second.
+        assert_eq!(validated.events.len(), 3);
+
+        let batch = HistoryBatch {
+            events: vec![debug_event(start + MAX_CURSOR_ADVANCE_DS + 1)],
+            bytes_left: 0,
+        };
+        let validated = validate_batch(batch, start);
+        assert!(validated.events.is_empty());
+        assert_eq!(validated.rejected_events, 1);
+        assert_eq!(validated.next_cursor, start);
     }
 }
