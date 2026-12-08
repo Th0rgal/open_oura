@@ -11,6 +11,7 @@ pub mod baseline;
 pub mod ibi_correction;
 pub mod hrv;
 pub mod metabolic;
+pub mod readiness_history;
 pub mod sleep;
 pub mod sleep_classifier;
 pub mod sleep_debt;
