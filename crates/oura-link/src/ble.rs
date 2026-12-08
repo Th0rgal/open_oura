@@ -49,10 +49,13 @@ where
 {
     let deadline = Instant::now() + timeout;
     let mut last_error = None;
+    let mut any_discover_ok = false;
 
     loop {
         match discover().await {
-            Ok(()) => {}
+            Ok(()) => {
+                any_discover_ok = true;
+            }
             Err(e) => {
                 tracing::debug!("service discovery attempt returned error: {e}");
                 last_error = Some(e.to_string());
@@ -61,7 +64,7 @@ where
 
         let chars = get_chars();
         if let Some(write_char) = chars.iter().find(|c| c.uuid == protocol::OURA_WRITE).cloned() {
-            let notify_chars = chars
+            let notify_chars: Vec<_> = chars
                 .into_iter()
                 .filter(|c| {
                     c.service_uuid == protocol::OURA_SERVICE
@@ -69,12 +72,17 @@ where
                             .intersects(CharPropFlags::NOTIFY | CharPropFlags::INDICATE)
                 })
                 .collect();
-            return Ok((write_char, notify_chars));
+            if !notify_chars.is_empty() {
+                return Ok((write_char, notify_chars));
+            }
         }
 
         if Instant::now() >= deadline {
             if let Some(e) = last_error {
                 tracing::warn!("service discovery deadline reached, last error: {e}");
+                if !any_discover_ok {
+                    return Err(Error::Ble(e));
+                }
             }
             return Err(Error::CharacteristicNotFound(protocol::OURA_WRITE.to_string()));
         }
@@ -431,6 +439,11 @@ mod tests {
                     protocol::OURA_SERVICE,
                     CharPropFlags::WRITE,
                 ));
+                set.insert(mock_characteristic(
+                    uuid::Uuid::from_u128(0x1234_5678),
+                    protocol::OURA_SERVICE,
+                    CharPropFlags::NOTIFY,
+                ));
                 set
             },
             Duration::from_millis(100),
@@ -470,6 +483,11 @@ mod tests {
                         protocol::OURA_WRITE,
                         protocol::OURA_SERVICE,
                         CharPropFlags::WRITE,
+                    ));
+                    set.insert(mock_characteristic(
+                        uuid::Uuid::from_u128(0x1234_5678),
+                        protocol::OURA_SERVICE,
+                        CharPropFlags::NOTIFY,
                     ));
                     set
                 } else {
