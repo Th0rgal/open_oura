@@ -17,7 +17,9 @@ use oura_protocol::events::RingEvent;
 ///
 /// Version 2 backfills historical `ring_start` (`0x41`) decodes while preserving
 /// synthetic phone `time_sync` (`0x42`) provenance and valid existing JSON.
-pub const DECODER_VERSION: i64 = 2;
+/// Version 3 backfills `0x7f` (real steps part 2), `0x73` (EHR trace group),
+/// `feature_session` status names/payloads, and `0x47` regularity.
+pub const DECODER_VERSION: i64 = 3;
 
 /// Default number of event rows processed per transaction during `redecode`.
 pub const REDECODE_BATCH_SIZE: usize = 1_000;

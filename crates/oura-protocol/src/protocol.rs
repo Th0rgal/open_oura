@@ -277,6 +277,11 @@ pub fn req_set_feature_mode(feature: u8, mode: u8) -> Vec<u8> {
 /// Set a feature's parameters (`2f <n+2> 29 <feature> <data...>`, ext `0x29`; the reply is
 /// `2f 03 2a <feature> <result>`, result 0 = success).
 pub fn req_set_feature_parameters(feature: u8, data: &[u8]) -> Vec<u8> {
+    assert!(
+        data.len() <= 253,
+        "feature parameter payload too long ({} bytes, max 253)",
+        data.len()
+    );
     let mut v = vec![0x2f, (data.len() + 2) as u8, 0x29, feature];
     v.extend_from_slice(data);
     v

@@ -621,15 +621,6 @@ async fn cmd_sync(cli: &Cli, key: &Option<[u8; 16]>, sync_time: bool) -> Result<
             }
         }
     }
-    // Capture configuration applied after time sync (notification
-    // flags, then exercise HR, SpO2 and parameters 0x0b/0x0d to automatic if off).
-    match client.apply_app_capture_config().await {
-        Ok(enabled) if !enabled.is_empty() => {
-            tracing::info!(?enabled, "switched on capture features")
-        }
-        Ok(_) => {}
-        Err(e) => tracing::debug!("app capture config failed ({e}); continuing"),
-    }
     // Like the iOS app: ask the ring to postprocess its sleep before the drain, so a
     // finished night's bedtime_period lands in this sync instead of the next one.
     // Fire-and-forget: a refusal is not a sync failure.

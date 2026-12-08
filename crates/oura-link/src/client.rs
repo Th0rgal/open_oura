@@ -404,15 +404,15 @@ impl<T: Transport> OuraClient<T> {
         Ok(())
     }
 
-    /// Apply the capture configuration after
-    /// authenticating: notification flags `0xbf`, then for exercise HR (`0x03`), SpO2 (`0x04`)
-    /// and parameters `0x0b` and `0x0d`, switch the feature to automatic only if
-    /// its mode is off. Returns the feature ids that were switched on. A feature
-    /// that cannot be read or set is skipped.
+    /// Apply the capture configuration after authenticating: notification flags `0xbf`,
+    /// then for real steps (`0x0b`), exercise HR (`0x03`), SpO2 (`0x04`), and CVA PPG
+    /// (`0x0d`), switch the feature to automatic only if its mode is off (`0x0b` before
+    /// `0x03` because exercise HR depends on real steps). Returns the feature ids that
+    /// were switched on. A feature that cannot be read or set is skipped.
     pub async fn apply_app_capture_config(&self) -> Result<Vec<u8>> {
         self.set_notification(0xbf).await?;
         let mut enabled = Vec::new();
-        for feature_id in [0x03u8, 0x04, 0x0b, 0x0d] {
+        for feature_id in [0x0bu8, 0x03, 0x04, 0x0d] {
             let Ok(status) = self.feature_status(feature_id).await else {
                 continue;
             };
@@ -934,42 +934,46 @@ impl<T: Transport> OuraClient<T> {
         // Drain backlog.
         while rx.try_recv().is_ok() {}
 
-        self.transport
-            .write(&protocol::req_stream_subscribe(0x02))
-            .await?;
-        self.transport
-            .write(&protocol::req_set_notification(0xbf))
-            .await?;
-        self.send_live_hr_burst().await?;
+        let stream_result: Result<()> = async {
+            self.transport
+                .write(&protocol::req_stream_subscribe(0x02))
+                .await?;
+            self.transport
+                .write(&protocol::req_set_notification(0xbf))
+                .await?;
+            self.send_live_hr_burst().await?;
 
-        let deadline = tokio::time::Instant::now() + duration;
-        let mut next_burst = tokio::time::Instant::now() + LIVE_HR_BURST_EVERY;
-        loop {
-            let now = tokio::time::Instant::now();
-            if now >= deadline {
-                break;
-            }
-            if now >= next_burst {
-                self.send_live_hr_burst().await?;
-                next_burst = now + LIVE_HR_BURST_EVERY;
-            }
-            match tokio::time::timeout(deadline.min(next_burst) - now, rx.recv()).await {
-                Ok(Ok(frame)) => {
-                    if debug {
-                        eprintln!("raw notify: {}", hex::encode(&frame));
-                    }
-                    if let Some(sample) = parse_live_hr_frame(&frame) {
-                        on_sample(sample);
-                    }
+            let deadline = tokio::time::Instant::now() + duration;
+            let mut next_burst = tokio::time::Instant::now() + LIVE_HR_BURST_EVERY;
+            loop {
+                let now = tokio::time::Instant::now();
+                if now >= deadline {
+                    break;
                 }
-                Ok(Err(tokio::sync::broadcast::error::RecvError::Lagged(_))) => continue,
-                Ok(Err(_)) => break,
-                // Quiet until the next burst or the deadline.
-                Err(_) => continue,
+                if now >= next_burst {
+                    self.send_live_hr_burst().await?;
+                    next_burst = now + LIVE_HR_BURST_EVERY;
+                }
+                match tokio::time::timeout(deadline.min(next_burst) - now, rx.recv()).await {
+                    Ok(Ok(frame)) => {
+                        if debug {
+                            eprintln!("raw notify: {}", hex::encode(&frame));
+                        }
+                        if let Some(sample) = parse_live_hr_frame(&frame) {
+                            on_sample(sample);
+                        }
+                    }
+                    Ok(Err(tokio::sync::broadcast::error::RecvError::Lagged(_))) => continue,
+                    Ok(Err(_)) => break,
+                    // Quiet until the next burst or the deadline.
+                    Err(_) => continue,
+                }
             }
+            Ok(())
         }
+        .await;
 
-        // Best-effort restore: automatic measuring, no live subscription.
+        // Best-effort restore: automatic measuring, no live subscription, even on error.
         let _ = self
             .transport
             .write(&protocol::req_set_feature_mode(
@@ -984,7 +988,7 @@ impl<T: Transport> OuraClient<T> {
                 protocol::subscription_mode::OFF,
             ))
             .await;
-        Ok(())
+        stream_result
     }
 
     /// One round of the live-HR request: daytime HR to `CONNECTED_LIVE`, then the
@@ -1218,7 +1222,7 @@ mod tests {
         }
         let client = OuraClient::new(mock).with_quiet(Duration::from_millis(20));
         let enabled = client.apply_app_capture_config().await.unwrap();
-        assert_eq!(enabled, vec![0x03, 0x04, 0x0b, 0x0d]);
+        assert_eq!(enabled, vec![0x0b, 0x03, 0x04, 0x0d]);
         let writes: Vec<String> = client
             .transport()
             .writes()
@@ -1228,8 +1232,8 @@ mod tests {
         assert_eq!(
             writes,
             [
-                "1c01bf", "2f022003", "2f03220301", "2f022004", "2f03220401", "2f02200b",
-                "2f03220b01", "2f02200d", "2f03220d01"
+                "1c01bf", "2f02200b", "2f03220b01", "2f022003", "2f03220301", "2f022004",
+                "2f03220401", "2f02200d", "2f03220d01"
             ]
         );
     }
