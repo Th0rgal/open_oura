@@ -29,6 +29,7 @@ impl Default for EcoreBaselineConfig {
             feature_23: false,
         }
     }
+}
 
 /// Saved-record selection before a long-term baseline update.
 pub mod history;
