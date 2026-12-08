@@ -252,13 +252,26 @@ async fn main() -> Result<()> {
         .init();
 
     let mut cli = Cli::parse();
+    if cli.key_file.as_ref().is_some_and(|p| p.as_os_str().is_empty()) {
+        cli.key_file = None;
+    }
+    let mut auto_discovered_key = false;
     if cli.key_file.is_none() {
         let candidate = cli.db.with_file_name("oura.key");
-        if candidate.exists() {
+        if candidate.is_file() {
+            tracing::info!(path = %candidate.display(), "using adjacent key file");
             cli.key_file = Some(candidate);
+            auto_discovered_key = true;
         }
     }
-    let key = load_key(&cli.key_file)?;
+    let key = match load_key(&cli.key_file) {
+        Ok(k) => k,
+        Err(e) if auto_discovered_key => {
+            tracing::warn!(error = %e, "ignoring unreadable adjacent oura.key");
+            None
+        }
+        Err(e) => return Err(e),
+    };
 
     match &cli.command {
         Command::Scan => cmd_scan(&cli).await,
