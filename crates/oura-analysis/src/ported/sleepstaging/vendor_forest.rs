@@ -139,6 +139,9 @@ impl VendorForest {
                     return Err(ClassifierError::Invalid("node child out of range"));
                 }
             }
+            if kind == LEAF && !thr.is_finite() {
+                return Err(ClassifierError::Invalid("non-finite leaf value"));
+            }
             let (feature, yes, no) = if kind == LEAF { (0, 0, 0) } else { (feature as u16, yes as u32, no as u32) };
             nodes.push(Node { thr, yes, no, feature, kind, flags: cc | (miss_yes << 1) });
         }
@@ -270,7 +273,7 @@ impl VendorForest {
                 let (first, n) = self.programs[u * STAGER_CLASSES + k];
                 let mut st = [0f64; MAX_STACK];
                 let mut sp = 0;
-                for &op in &self.ops[first as usize..(first + n) as usize] {
+                for &op in &self.ops[first as usize..first as usize + n as usize] {
                     let arg = (op & OP_ARG) as usize;
                     match op >> 30 {
                         OP_TREE => {
@@ -350,7 +353,7 @@ impl std::fmt::Display for ForestStagingError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Forest(e) => e.fmt(f),
-            Self::Staging(e) => write!(f, "{e:?}"),
+            Self::Staging(e) => e.fmt(f),
         }
     }
 }

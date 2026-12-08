@@ -79,6 +79,9 @@ impl<T: StageClassifier + ?Sized> StageClassifier for &T {
     fn predict_proba(&self, features: &[f32; STAGER_FEATURES]) -> [f32; STAGER_CLASSES] {
         (**self).predict_proba(features)
     }
+    fn predict_proba_rows(&self, rows: &[f32]) -> Vec<[f32; STAGER_CLASSES]> {
+        (**self).predict_proba_rows(rows)
+    }
     fn margins(&self, features: &[f32; STAGER_FEATURES]) -> Option<[f64; STAGER_CLASSES]> {
         (**self).margins(features)
     }
