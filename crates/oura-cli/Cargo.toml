@@ -14,9 +14,10 @@ path = "src/main.rs"
 oura-protocol = { path = "../oura-protocol" }
 oura-link = { path = "../oura-link" }
 oura-store = { path = "../oura-store" }
-clap = { version = "4", features = ["derive"] }
+clap = { version = "4", features = ["derive", "env"] }
 tokio = { version = "1", features = ["full"] }
 anyhow = "1"
 hex = "0.4"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+getrandom = "0.3"

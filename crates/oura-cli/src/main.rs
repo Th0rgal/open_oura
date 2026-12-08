@@ -1,7 +1,6 @@
 //! `oura` — a command-line client that reads data directly from an Oura ring over
 //! BLE, with no Oura cloud account. See `--help` for subcommands.
 
-use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -29,11 +28,11 @@ struct Cli {
     scan_timeout: u64,
 
     /// SQLite database path.
-    #[arg(long, global = true, default_value = "oura.db")]
+    #[arg(long, global = true, env = "OURA_DB_FILE", default_value = "oura.db")]
     db: PathBuf,
 
     /// 16-byte app-auth key as hex (file contents). Required for auth-gated ops.
-    #[arg(long, global = true)]
+    #[arg(long, global = true, env = "OURA_KEY_FILE")]
     key_file: Option<PathBuf>,
 
     #[command(subcommand)]
@@ -60,9 +59,14 @@ enum Command {
     },
     /// Drain history events into the database (incremental).
     Sync {
-        /// Also align the ring clock to host UTC before syncing.
-        #[arg(long)]
+        /// Deprecated no-op: the ring clock is now aligned by default.
+        #[arg(long, hide = true)]
         sync_time: bool,
+        /// Do not align the ring clock to host UTC before syncing. Without the
+        /// time-sync anchor the ring writes, nights recorded since its last reboot
+        /// cannot be placed on the calendar and the dashboard withholds them.
+        #[arg(long)]
+        no_sync_time: bool,
     },
     /// Read the ring's latest cached HR / SpO2 values.
     Latest,
@@ -167,9 +171,9 @@ fn load_key(path: &Option<PathBuf>) -> Result<Option<[u8; 16]>> {
 
 /// Generate a random 16-byte auth key from the OS CSPRNG.
 fn generate_key() -> Result<[u8; 16]> {
-    let mut file = std::fs::File::open("/dev/urandom").context("opening /dev/urandom")?;
     let mut key = [0u8; 16];
-    file.read_exact(&mut key).context("reading random bytes")?;
+    getrandom::fill(&mut key)
+        .map_err(|e| anyhow!("generating random auth key: {e}"))?;
     Ok(key)
 }
 
@@ -247,15 +251,34 @@ async fn main() -> Result<()> {
         .with_target(false)
         .init();
 
-    let cli = Cli::parse();
-    let key = load_key(&cli.key_file)?;
+    let mut cli = Cli::parse();
+    if cli.key_file.as_ref().is_some_and(|p| p.as_os_str().is_empty()) {
+        cli.key_file = None;
+    }
+    let mut auto_discovered_key = false;
+    if cli.key_file.is_none() {
+        let candidate = cli.db.with_file_name("oura.key");
+        if candidate.is_file() {
+            tracing::info!(path = %candidate.display(), "using adjacent key file");
+            cli.key_file = Some(candidate);
+            auto_discovered_key = true;
+        }
+    }
+    let key = match load_key(&cli.key_file) {
+        Ok(k) => k,
+        Err(e) if auto_discovered_key => {
+            tracing::warn!(error = %e, "ignoring unreadable adjacent oura.key");
+            None
+        }
+        Err(e) => return Err(e),
+    };
 
     match &cli.command {
         Command::Scan => cmd_scan(&cli).await,
         Command::Pair => cmd_pair(&cli).await,
         Command::Info => cmd_info(&cli, &key).await,
         Command::FactoryReset { yes } => cmd_factory_reset(&cli, &key, *yes).await,
-        Command::Sync { sync_time } => cmd_sync(&cli, &key, *sync_time).await,
+        Command::Sync { no_sync_time, .. } => cmd_sync(&cli, &key, !*no_sync_time).await,
         Command::Latest => cmd_latest(&cli, &key).await,
         Command::LiveHr { seconds, raw } => cmd_live_hr(&cli, &key, *seconds, *raw).await,
         Command::Accel { seconds } => cmd_accel(&cli, &key, *seconds).await,
@@ -607,8 +630,20 @@ async fn cmd_sync(cli: &Cli, key: &Option<[u8; 16]>, sync_time: bool) -> Result<
         .context("running app-style stream setup")?;
 
     if sync_time {
-        client.sync_time_app().await.context("syncing time")?;
+        // Same order as the iOS app: the official-app counter form, then the older
+        // unix+timezone form. The anchor event this writes is what dates the history;
+        // a failure is worth a warning, not a failed sync.
+        if let Err(e) = client.sync_time_app().await {
+            tracing::debug!("app-style time sync failed ({e}); trying the legacy form");
+            if let Err(e) = client.sync_time().await {
+                eprintln!("warning: could not align the ring clock ({e}); recent nights may stay undated");
+            }
+        }
     }
+    // Like the iOS app: ask the ring to postprocess its sleep before the drain, so a
+    // finished night's bedtime_period lands in this sync instead of the next one.
+    // Fire-and-forget: a refusal is not a sync failure.
+    let _ = client.check_sleep_analysis(false).await;
 
     let serial = client.serial().await.unwrap_or_else(|_| "unknown".into());
     let info = client.firmware().await.ok();
@@ -688,8 +723,49 @@ async fn cmd_sync(cli: &Cli, key: &Option<[u8; 16]>, sync_time: bool) -> Result<
         outcome.events_synced, inserted, outcome.next_cursor
     );
 
+    // Pair the newest drained ring timestamp with the host clock, so a later
+    // reader has a wall-clock point on this side of a ring clock reset. A failure
+    // costs only that point and never fails the sync.
+    match record_phone_anchor(&store, &serial, outcome.events_synced, outcome.next_cursor, unix_now()) {
+        Ok(_) => {}
+        Err(e) => eprintln!("warning: phone anchor not saved ({e})"),
+    }
+
     let _ = client.transport().disconnect().await;
     Ok(())
+}
+
+fn unix_now() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
+/// The `(ring_timestamp, unix_time)` pair of a phone anchor: the newest drained ring
+/// timestamp (the cursor minus one) with the host clock. `None` when the sync drained
+/// no event, because then no new ring time was observed.
+fn phone_anchor(events_synced: u32, next_cursor: u32, now: u64) -> Option<(u32, u32)> {
+    if events_synced == 0 || next_cursor == 0 || now == 0 {
+        return None;
+    }
+    Some((next_cursor - 1, u32::try_from(now).ok()?))
+}
+
+/// Insert the phone anchor of a finished sync into `phone_anchors` (not `events`: the
+/// ring never sent it). The insert ignores a duplicate `(serial, ring_timestamp, unix_time)`,
+/// so repeating it is harmless. Returns the pair when a row was added.
+fn record_phone_anchor(
+    store: &Store,
+    serial: &str,
+    events_synced: u32,
+    next_cursor: u32,
+    now: u64,
+) -> Result<Option<(u32, u32)>> {
+    let Some((ring_ts, unix)) = phone_anchor(events_synced, next_cursor, now) else {
+        return Ok(None);
+    };
+    Ok(store.insert_phone_anchor(serial, ring_ts, unix)?.then_some((ring_ts, unix)))
 }
 
 async fn cmd_latest(cli: &Cli, key: &Option<[u8; 16]>) -> Result<()> {
@@ -1158,10 +1234,54 @@ async fn cmd_events(cli: &Cli) -> Result<()> {
         return Ok(());
     }
     for serial in serials {
-        println!("Device {serial}:");
+        let (raw_total, decoded_total) = store.serial_event_totals(&serial)?;
+        println!("Device {serial} ({raw_total} raw events, {decoded_total} decoded):");
         for (name, count) in store.event_counts(&serial)? {
             println!("  {count:>6}  {name}");
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn generate_key_uses_os_csprng() {
+        let k1 = generate_key().unwrap();
+        let k2 = generate_key().unwrap();
+        assert_ne!(k1, [0u8; 16]);
+        assert_ne!(k1, k2);
+    }
+
+    #[test]
+    fn phone_anchor_needs_newly_drained_events() {
+        assert_eq!(phone_anchor(0, 500, 1_789_056_420), None);
+        assert_eq!(phone_anchor(3, 0, 1_789_056_420), None);
+        assert_eq!(phone_anchor(3, 705_001, 0), None);
+        assert_eq!(phone_anchor(3, 705_001, 1_789_056_420), Some((705_000, 1_789_056_420)));
+        assert_eq!(phone_anchor(3, 705_001, u64::MAX), None);
+    }
+
+    #[test]
+    fn sync_records_one_anchor_in_the_clock_stream_and_repeats_are_harmless() {
+        let store = Store::open_in_memory().unwrap();
+        assert_eq!(record_phone_anchor(&store, "S1", 0, 500, 1_789_056_420).unwrap(), None);
+        assert!(store.decoded_events().unwrap().is_empty());
+
+        let added = record_phone_anchor(&store, "S1", 3, 705_001, 1_789_056_420).unwrap();
+        assert_eq!(added, Some((705_000, 1_789_056_420)));
+        // the same pair again (a resumed run) adds nothing
+        assert_eq!(record_phone_anchor(&store, "S1", 3, 705_001, 1_789_056_420).unwrap(), None);
+        // a later sync adds a second point; the first stays
+        assert!(record_phone_anchor(&store, "S1", 1, 705_050, 1_789_056_500).unwrap().is_some());
+
+        assert_eq!(store.event_totals().unwrap(), (0, 0));
+        let stream = store.decoded_events().unwrap();
+        assert_eq!(stream.len(), 2);
+        assert_eq!((stream[0].0, stream[0].1), (705_000, 0x42));
+        assert!(stream[0].2.contains("\"unix_time\":1789056420"), "{}", stream[0].2);
+        assert!(stream[0].2.contains("\"source\":\"phone\""), "{}", stream[0].2);
+    }
 }
