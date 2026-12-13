@@ -63,6 +63,8 @@ CREATE INDEX IF NOT EXISTS idx_events_tag_time ON events(tag, ring_timestamp);
 -- Covers the iOS models' store digest (count / last id of decoded rows and anchors),
 -- which otherwise scans every row of the table on each analysis pass.
 CREATE INDEX IF NOT EXISTS idx_events_decoded_tag ON events(tag) WHERE decoded_json IS NOT NULL;
+-- `debug_data` is a tenth of the table and readers want a few of its kinds (first body byte).
+CREATE INDEX IF NOT EXISTS idx_events_debug_kind ON events(substr(body, 1, 1)) WHERE tag = 97;
 
 -- Wall-clock points taken by the phone at the end of a sync (newest drained ring
 -- timestamp paired with the host clock). Not ring data, so not in `events`.
@@ -157,6 +159,33 @@ pub fn clock_events_relation(conn: &Connection) -> &'static str {
     } else {
         "events"
     }
+}
+
+/// Merges two lists that are each sorted by `captured_unix` (fourth field). On equal
+/// capture times every event precedes every anchor, as in `events_with_anchors`.
+/// A row of [`Store::decoded_rows`]: `(id, ring_timestamp, tag, json, captured_unix)`.
+pub type DecodedRow = (i64, i64, u8, String, i64);
+
+/// Added to a phone anchor's id in [`Store::anchor_rows`]: above every event id.
+pub const ANCHOR_ID_BASE: i64 = 1 << 52;
+
+fn merge_anchors(
+    events: Vec<(i64, u8, String, i64)>,
+    anchors: Vec<(i64, u8, String, i64)>,
+) -> Vec<(i64, u8, String, i64)> {
+    if anchors.is_empty() {
+        return events;
+    }
+    let mut out = Vec::with_capacity(events.len() + anchors.len());
+    let mut anchors = anchors.into_iter().peekable();
+    for e in events {
+        while anchors.peek().is_some_and(|a| a.3 < e.3) {
+            out.push(anchors.next().unwrap());
+        }
+        out.push(e);
+    }
+    out.extend(anchors);
+    out
 }
 
 /// A SQLite-backed store for ring data.
@@ -668,15 +697,19 @@ impl Store {
     /// `ring_start` (`0x41`) reboot records even when `decoded_json` is NULL on an
     /// unmigrated read-only database so reboot boundaries are never hidden.
     pub fn decoded_events(&self) -> Result<Vec<(i64, u8, String, i64)>> {
-        let mut stmt = self.conn.prepare(&format!(
+        // `events_with_anchors` orders by a temp sort over the whole table. Reading `events`
+        // in `idx_events_capture` order and merging the few anchor rows gives the same order
+        // without the sort: anchors carry ids above every event id, so at equal
+        // `captured_unix` they come after the events.
+        let has_anchors = clock_events_relation(&self.conn) == "events_with_anchors";
+        let mut stmt = self.conn.prepare(
             "SELECT ring_timestamp, tag, decoded_json, captured_unix, \
                     CASE WHEN decoded_json IS NULL THEN body ELSE NULL END \
-             FROM {} \
+             FROM events \
              WHERE decoded_json IS NOT NULL OR (tag = 65 AND LENGTH(body) >= 14) \
              ORDER BY captured_unix, id",
-            clock_events_relation(&self.conn)
-        ))?;
-        let rows = stmt
+        )?;
+        let events = stmt
             .query_map([], |r| {
                 let ts = r.get::<_, i64>(0)?;
                 let tag = r.get::<_, i64>(1)? as u8;
@@ -691,6 +724,97 @@ impl Store {
                 };
                 Ok((ts, tag, json, captured))
             })?
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        if !has_anchors {
+            return Ok(events);
+        }
+        let mut stmt = self.conn.prepare(
+            "SELECT ring_timestamp, \
+                    '{\"unix_time\":' || unix_time || ',\"source\":\"phone\"}', captured_unix \
+             FROM phone_anchors ORDER BY captured_unix, id",
+        )?;
+        let anchors = stmt
+            .query_map([], |r| Ok((r.get::<_, i64>(0)?, 0x42u8, r.get::<_, String>(1)?, r.get::<_, i64>(2)?)))?
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        Ok(merge_anchors(events, anchors))
+    }
+
+    /// The rows of [`Store::decoded_events`] that `condition` (SQL over `events`) selects, with
+    /// their ids, in no particular order unless `by_capture` asks for `(captured_unix, id)`.
+    /// Phone anchors are not included; see [`Store::anchor_rows`].
+    pub fn decoded_rows(&self, condition: &str, by_capture: bool) -> Result<Vec<DecodedRow>> {
+        let order = if by_capture { " ORDER BY captured_unix, id" } else { "" };
+        let mut stmt = self.conn.prepare(&format!(
+            "SELECT id, ring_timestamp, tag, decoded_json, captured_unix, \
+                    CASE WHEN decoded_json IS NULL THEN body ELSE NULL END \
+             FROM events \
+             WHERE (decoded_json IS NOT NULL OR (tag = 65 AND LENGTH(body) >= 14)) AND ({condition}){order}"
+        ))?;
+        let rows = stmt
+            .query_map([], |r| {
+                let tag = r.get::<_, i64>(2)? as u8;
+                let json = match r.get::<_, Option<String>>(3)? {
+                    Some(s) => s,
+                    None => {
+                        let body = r.get::<_, Option<Vec<u8>>>(5)?.unwrap_or_default();
+                        decode_stored_event(tag, &body, None).unwrap_or_else(|| "{}".to_string())
+                    }
+                };
+                Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?, tag, json, r.get::<_, i64>(4)?))
+            })?
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        Ok(rows)
+    }
+
+    /// The phone anchors as rows of [`Store::decoded_rows`]. Their ids start at
+    /// [`ANCHOR_ID_BASE`], so sorting by `(captured_unix, id)` gives the order of
+    /// [`Store::decoded_events`].
+    pub fn anchor_rows(&self) -> Result<Vec<DecodedRow>> {
+        if clock_events_relation(&self.conn) != "events_with_anchors" {
+            return Ok(Vec::new());
+        }
+        let mut stmt = self.conn.prepare(
+            "SELECT id, ring_timestamp, '{\"unix_time\":' || unix_time || ',\"source\":\"phone\"}', captured_unix \
+             FROM phone_anchors",
+        )?;
+        let rows = stmt
+            .query_map([], |r| {
+                Ok((ANCHOR_ID_BASE + r.get::<_, i64>(0)?, r.get::<_, i64>(1)?, 0x42u8, r.get::<_, String>(2)?, r.get::<_, i64>(3)?))
+            })?
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        Ok(rows)
+    }
+
+    /// One row of integers from a read query (empty when it returns no row), for readers that
+    /// keep state derived from the store. Non-integer columns read as 0.
+    pub fn read_ints(&self, sql: &str) -> Result<Vec<i64>> {
+        let mut stmt = self.conn.prepare(sql)?;
+        let columns = stmt.column_count();
+        let row = stmt
+            .query_row([], |r| {
+                Ok((0..columns).map(|i| r.get::<_, i64>(i).unwrap_or(0)).collect::<Vec<i64>>())
+            })
+            .optional()?;
+        Ok(row.unwrap_or_default())
+    }
+
+    /// Starts a read transaction: every later read of this connection sees the store as it is
+    /// now, while another connection keeps writing.
+    pub fn begin_read(&self) -> Result<()> {
+        self.conn.execute_batch("BEGIN")?;
+        Ok(())
+    }
+
+    /// Raw event bodies of the given tags as `(ring_timestamp_deciseconds, tag, body)`, in
+    /// storage order (the order the ring delivered them). Ring time restarts at a reboot, so a
+    /// `ring_start` (`0x41`) record in the list marks a clock reset.
+    pub fn raw_events(&self, tags: &[u8]) -> Result<Vec<(i64, u8, Vec<u8>)>> {
+        let list = tags.iter().map(|t| t.to_string()).collect::<Vec<_>>().join(",");
+        let mut stmt = self.conn.prepare(&format!(
+            "SELECT ring_timestamp, tag, body FROM events WHERE tag IN ({list}) ORDER BY id"
+        ))?;
+        let rows = stmt
+            .query_map([], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)? as u8, r.get::<_, Vec<u8>>(2)?)))?
             .collect::<std::result::Result<Vec<_>, _>>()?;
         Ok(rows)
     }
@@ -912,6 +1036,35 @@ mod tests {
 
         let counts = store.event_counts("S1").unwrap();
         assert_eq!(counts, vec![("debug_event".to_string(), 1)]);
+    }
+
+    #[test]
+    fn decoded_rows_sorted_with_anchors_match_decoded_events() {
+        let store = Store::open_in_memory().unwrap();
+        for (timestamp, tag) in [(100, 0x42u8), (110, 0x47), (120, 0x61)] {
+            let event = RingEvent {
+                tag,
+                name: "x",
+                timestamp,
+                body: vec![0x24, 1],
+                decoded: Some(serde_json::json!({"unix_time": 1_700_000_000 + timestamp})),
+            };
+            assert!(store.insert_event("S1", &event).unwrap());
+        }
+        store.conn.execute(
+            "INSERT INTO phone_anchors (serial, ring_timestamp, unix_time, captured_unix) VALUES ('S1', 115, 1700000115, 0)",
+            [],
+        ).unwrap();
+        let mut rows = store.decoded_rows("1", false).unwrap();
+        rows.extend(store.anchor_rows().unwrap());
+        rows.sort_by_key(|r| (r.4, r.0));
+        let without_ids: Vec<_> = rows.into_iter().map(|r| (r.1, r.2, r.3, r.4)).collect();
+        assert_eq!(without_ids, store.decoded_events().unwrap());
+
+        let some = store.decoded_rows("tag = 97 AND substr(body, 1, 1) = x'24'", true).unwrap();
+        assert_eq!(some.iter().map(|r| r.1).collect::<Vec<_>>(), [120]);
+        assert_eq!(store.read_ints("SELECT COUNT(*), MAX(id) FROM events").unwrap(), [3, 3]);
+        assert!(store.read_ints("SELECT id FROM events WHERE id > 99").unwrap().is_empty());
     }
 
     #[test]
@@ -1143,6 +1296,40 @@ mod tests {
         assert_eq!(anchor["unix_time"], 1_789_056_420);
         assert_eq!(anchor["source"], "phone");
         assert_eq!(clock_events_relation(&store.conn), "events_with_anchors");
+    }
+
+    #[test]
+    fn decoded_events_merge_matches_the_view_order() {
+        let store = Store::open_in_memory().unwrap();
+        let mut ev = sample_event();
+        ev.tag = 0x42;
+        ev.name = "time_sync";
+        ev.body = vec![1, 2, 3, 4, 0, 0, 0, 0, 0xf6];
+        ev.decoded = Some(serde_json::json!({ "unix_time": 1 }));
+        for ts in [10, 20, 30, 40] {
+            ev.timestamp = ts;
+            store.insert_event("S1", &ev).unwrap();
+        }
+        // Event capture times 100, 100, 200, 300; anchors tie at 100 and 200.
+        store.conn.execute("UPDATE events SET captured_unix = CASE id WHEN 1 THEN 100 WHEN 2 THEN 100 WHEN 3 THEN 200 ELSE 300 END", []).unwrap();
+        for (ts, unix, cap) in [(5, 11, 50), (6, 12, 100), (7, 13, 200), (8, 14, 250), (9, 15, 400)] {
+            store.conn.execute(
+                "INSERT INTO phone_anchors (serial, ring_timestamp, unix_time, captured_unix) VALUES ('S1', ?1, ?2, ?3)",
+                params![ts, unix, cap],
+            ).unwrap();
+        }
+        let mut stmt = store.conn.prepare(
+            "SELECT ring_timestamp, tag, decoded_json, captured_unix FROM events_with_anchors \
+             WHERE decoded_json IS NOT NULL OR (tag = 65 AND LENGTH(body) >= 14) \
+             ORDER BY captured_unix, id",
+        ).unwrap();
+        let expected: Vec<(i64, u8, String, i64)> = stmt
+            .query_map([], |r| Ok((r.get(0)?, r.get::<_, i64>(1)? as u8, r.get(2)?, r.get(3)?)))
+            .unwrap()
+            .map(|r| r.unwrap())
+            .collect();
+        assert_eq!(expected.len(), 9);
+        assert_eq!(store.decoded_events().unwrap(), expected);
     }
 
     #[test]
