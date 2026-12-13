@@ -16,5 +16,8 @@ pub mod sleep;
 pub mod sleep_classifier;
 pub mod sleep_debt;
 pub mod sleepstaging;
+pub mod real_steps;
+pub mod step_counter;
+pub mod steps_motion_decoder;
 pub mod spo2;
 pub mod temperature;
