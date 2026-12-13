@@ -8,3 +8,4 @@ pub mod auth;
 pub mod device;
 pub mod events;
 pub mod protocol;
+pub mod ring_clock;
