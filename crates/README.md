@@ -11,6 +11,9 @@ The code is split by concern - **fetch → interpret → apply** (see
 - **`oura-protocol`** - *interpret (low level)*: packet framing, app-auth (AES),
   request builders, device parsers, and the event-body decoders (bytes → typed
   samples). Pure, no I/O; unit-tested against real captured packets.
+  `oura_protocol::ring_clock` maps a ring timestamp to Unix time across reboots (`RingClock`) and
+  gives the ring's time zone at each instant (`ring_clock::zones::Zones`); see
+  [`docs/ring-clock.md`](../docs/ring-clock.md).
 - **`oura-link`** - *fetch*: the `Transport` trait + `btleplug` BLE, the
   connection/auth handshake, the history-event sync drain, live HR/ACM, features,
   RData. The high-level `OuraClient`.
@@ -18,6 +21,7 @@ The code is split by concern - **fetch → interpret → apply** (see
   ported from Oura's `ecore` engine (HRV, SpO2, baselines, sleep summary, the
   three scores). See [`docs/algorithms/`](../docs/algorithms/README.md).
 - **`oura-store`** - *apply*: SQLite persistence (raw events, readings, sync cursor).
+  `oura_store::ring_clock::ring_clock(db)` builds a `RingClock` straight from a database.
 - **`oura-cli`** - the protocol/debug `oura` binary wiring it together.
 
 ## Build
