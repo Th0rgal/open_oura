@@ -19,7 +19,8 @@ use oura_protocol::events::RingEvent;
 /// synthetic phone `time_sync` (`0x42`) provenance and valid existing JSON.
 /// Version 3 backfills `0x7f` (real steps part 2), `0x73` (EHR trace group),
 /// `feature_session` status names/payloads, and `0x47` regularity.
-pub const DECODER_VERSION: i64 = 3;
+/// Version 4 re-decodes `debug_data` (`0x61`) records with the subtype decoders.
+pub const DECODER_VERSION: i64 = 4;
 
 /// Default number of event rows processed per transaction during `redecode`.
 pub const REDECODE_BATCH_SIZE: usize = 1_000;

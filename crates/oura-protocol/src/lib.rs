@@ -5,6 +5,7 @@
 //! into typed physiological samples. It has no Bluetooth, async, or storage deps,
 //! so it is fully unit-testable.
 pub mod auth;
+pub mod debug_data;
 pub mod device;
 pub mod events;
 pub mod protocol;

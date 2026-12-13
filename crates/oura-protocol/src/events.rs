@@ -1061,40 +1061,156 @@ fn decode_atlas_raw_bioz(body: &[u8]) -> Option<serde_json::Value> {
     Some(serde_json::json!({ "samples": samples, "_status": "unvalidated" }))
 }
 
-/// `debug_data` (tag `0x61`): ASCII when the body is printable, otherwise a binary
-/// DebugData record dispatched on the first byte (subtype). Charging/battery
-/// subtypes are decoded; others are tagged and preserved. UNVALIDATED for the
-/// binary path. From `parse_api_debug_data @ 0x3b0dd4`.
+/// `debug_data` subtype `0x24`: `[0x24, pct, mV (u16 le), flags]`. Bit 1 of `flags` is
+/// `charging`, bit 0 is `in_charger`; bits 2..7 were 0 in all 278 captured events. The
+/// four-byte form has no flags byte. A ring seated on the charger reports `charging`
+/// until full, then `in_charger` alone (100 %). Bit assignment: 5 events with one bit set (docs/algorithms/metrics.md).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct BatteryLevelChanged {
+    pub battery_pct: u8,
+    pub voltage_mv: u16,
+    pub charging: Option<bool>,
+    pub in_charger: Option<bool>,
+}
+
+impl BatteryLevelChanged {
+    /// Parse a `debug_data` body including the subtype byte.
+    pub fn parse(body: &[u8]) -> Option<Self> {
+        if body.len() < 4 || body[0] != 0x24 {
+            return None;
+        }
+        let flags = body.get(4).copied();
+        Some(Self {
+            battery_pct: body[1],
+            voltage_mv: le16(body, 2),
+            charging: flags.map(|f| f & 0b10 != 0),
+            in_charger: flags.map(|f| f & 0b01 != 0),
+        })
+    }
+}
+
+/// Name of a `debug_data` subtype (first body byte), from the dispatch table of the native
+/// `parse_api_debug_data`. Ids the table rejects (3 to 6, 8, 0x0b, 0x13, 0x16, 0x2f, 0x30,
+/// 0x39, 0x3b, 0x40 to 0x49 and above 0x4a) return `None`.
+pub fn debug_subtype_name(subtype: u8) -> Option<&'static str> {
+    Some(match subtype {
+        0x02 => "hr_settings_data",
+        0x07 => "coredump",
+        0x09 => "sleep_statistics",
+        0x0a => "flash_usage_statistics",
+        0x0c => "period_info_statistics",
+        0x0d => "ble_usage_statistics",
+        0x0e => "ble_mode_switch",
+        0x0f => "security_failure",
+        0x10 => "background_dfu_state",
+        0x11 => "charging_time",
+        0x12 => "raw_data_dump",
+        0x14 => "fuel_gauge_statistics",
+        0x15 => "finger_detection",
+        0x17 => "ble_module_error",
+        0x18 => "ble_pairing_completed",
+        0x19 => "bond_information_removed",
+        0x1a => "event_sync_statistics",
+        0x1b => "bootloader_debug_log",
+        0x1c => "crash_dump",
+        0x1d => "crash_dump_event_queue",
+        0x1e => "fuel_gauge_register_dump",
+        0x1f => "ring_hw_information",
+        0x20 => "charging_ended_statistics",
+        0x21 => "fuel_gauge_logging_registers",
+        0x22 => "buffer_wrapped",
+        0x23 => "event_sync_cache_statistics",
+        0x24 => "battery_level_changed",
+        0x25 => "hardware_test_start_values",
+        0x26 => "hardware_test_result_values",
+        0x27 => "charging_ended_statistics_continued",
+        0x28 => "afe_statistics_values",
+        0x29 => "acm_configuration_change",
+        0x2a => "field_test_information",
+        0x2b => "stack_usage_statistics",
+        0x2c => "field_test_mcu_pin_config_info",
+        0x2d => "hardware_test_pin_adc_check_data",
+        0x2e => "hardware_test_adjacent_pin_adc_check_data",
+        0x31 => "hardware_ring_rotation_index_contributor",
+        0x32 => "hardware_test_battery_dcir_test_data_1",
+        0x34 => "hardware_test_battery_dcir_test_data_2",
+        0x33 => "open_afe_ppg_settings_data",
+        0x35 => "ppg_signal_quality_stats",
+        0x36 => "charger_information",
+        0x37 => "raw_ring_battery_voltage",
+        0x38 => "data_reliability_index",
+        0x3a => "hardware_test_external_clock_measurement_data",
+        0x3c => "event_statistics_data",
+        0x3d => "charger_debug_information",
+        0x3e => "low_battery_notification_trigger",
+        0x3f => "daily_drop_sample",
+        0x4a => "fuel_gauge_capacity_delta_statistics",
+        _ => return None,
+    })
+}
+
+fn is_printable(b: &[u8]) -> bool {
+    b.iter().all(|&b| b == 0 || (0x20..0x7f).contains(&b))
+}
+
+/// `debug_data` (tag `0x61`): a subtype byte then a subtype-specific record. The native
+/// `parse_api_debug_data` always dispatches on the subtype, so a body whose subtype is in
+/// [`debug_subtype_name`] is binary even when every byte is printable (for example
+/// `24 20 00 00 00`, battery 32 %, 0 mV). Subtypes without a decoder here keep the raw body
+/// under their native name. Subtype `0x04` is printable text after the subtype byte
+/// (`brx;p;47;65`, `Tsf;<unix>`) that the native table rejects. Other bodies are ASCII when
+/// printable and raw otherwise.
 fn decode_debug_data(body: &[u8]) -> Option<serde_json::Value> {
     if body.is_empty() {
         return None;
     }
-    let printable = body.iter().all(|&b| b == 0 || (0x20..0x7f).contains(&b));
-    if printable {
+    if body[0] == 0x04 && body.len() > 1 && is_printable(&body[1..]) {
+        return decode_ascii(&body[1..]).map(|mut v| {
+            v["kind"] = serde_json::json!("debug_text");
+            v["subtype"] = serde_json::json!(4);
+            v
+        });
+    }
+    if let Some(name) = debug_subtype_name(body[0]) {
+        let sub = body[0];
+        match sub {
+            0x11 if body.len() >= 5 => {
+                return Some(serde_json::json!({
+                    "kind": "charging_time", "subtype": 0x11,
+                    "charging_time": le32(body, 1), "_status": "unvalidated",
+                }));
+            }
+            0x24 => {
+                if let Some(b) = BatteryLevelChanged::parse(body) {
+                    let mut v = serde_json::json!({
+                        "kind": "battery_level_changed", "subtype": 0x24,
+                        "battery_pct": b.battery_pct, "voltage_mv": b.voltage_mv,
+                    });
+                    if let (Some(c), Some(i)) = (b.charging, b.in_charger) {
+                        v["charging"] = serde_json::json!(c);
+                        v["in_charger"] = serde_json::json!(i);
+                    }
+                    return Some(v);
+                }
+            }
+            _ => {
+                if let Some(v) = crate::debug_data::decode(body) {
+                    return Some(v);
+                }
+            }
+        }
+        return Some(serde_json::json!({
+            "kind": "debug_data", "subtype": sub, "name": name,
+            "raw": hex::encode(body), "_status": "unvalidated",
+        }));
+    }
+    if is_printable(body) {
         return decode_ascii(body);
     }
-    match body[0] {
-        0x11 if body.len() >= 5 => Some(serde_json::json!({
-            "kind": "charging_time", "subtype": 0x11,
-            "charging_time": le32(body, 1), "_status": "unvalidated",
-        })),
-        0x24 if body.len() >= 4 => {
-            // VALIDATED on captured data: battery_pct 92-100 (%), voltage 4280-4391 mV.
-            let mut v = serde_json::json!({
-                "kind": "battery_level_changed", "subtype": 0x24,
-                "battery_pct": body[1], "voltage_mv": le16(body, 2),
-            });
-            if body.len() > 4 {
-                v["flag_a"] = serde_json::json!((body[4] >> 1) & 1);
-                v["flag_b"] = serde_json::json!(body[4] & 1);
-            }
-            Some(v)
-        }
-        sub => Some(serde_json::json!({
-            "kind": "debug_data", "subtype": sub,
-            "raw": hex::encode(body), "_status": "unvalidated",
-        })),
-    }
+    Some(serde_json::json!({
+        "kind": "debug_data", "subtype": body[0],
+        "raw": hex::encode(body), "_status": "unvalidated",
+    }))
 }
 
 pub fn event_name(tag: u8) -> &'static str {
@@ -1367,6 +1483,43 @@ mod tests {
         assert_eq!(v["kind"], "battery_level_changed");
         assert_eq!(v["battery_pct"], 95);
         assert_eq!(v["voltage_mv"], 4200);
+        assert!(v.get("charging").is_none());
+    }
+
+    #[test]
+    fn battery_level_changed_charge_flags() {
+        // (flags, charging, in_charger): off charger, contact, charging, full and seated
+        for (flags, charging, in_charger) in
+            [(0u8, false, false), (2, true, false), (3, true, true), (1, false, true)]
+        {
+            let b = BatteryLevelChanged::parse(&[0x24, 90, 0x68, 0x10, flags]).unwrap();
+            assert_eq!((b.charging, b.in_charger), (Some(charging), Some(in_charger)));
+            let v = decode_debug_data(&[0x24, 90, 0x68, 0x10, flags]).unwrap();
+            assert_eq!(v["charging"], charging);
+            assert_eq!(v["in_charger"], in_charger);
+        }
+        assert!(BatteryLevelChanged::parse(&[0x11, 90, 0x68, 0x10, 3]).is_none());
+        assert!(BatteryLevelChanged::parse(&[0x24, 90, 0x68]).is_none());
+    }
+
+    #[test]
+    fn debug_data_dispatches_on_subtype_before_ascii() {
+        // every byte printable, but subtype 0x24 is binary: battery 32 %, 0 mV, no flags
+        let v = decode_debug_data(&[0x24, 0x20, 0, 0, 0]).unwrap();
+        assert_eq!(v["kind"], "battery_level_changed");
+        assert_eq!(v["battery_pct"], 32);
+        assert_eq!(v["charging"], false);
+        // known subtype without a decoder keeps its raw body under the native name
+        let v = decode_debug_data(&[0x28, 1, 2, 3]).unwrap();
+        assert_eq!(v["name"], "afe_statistics_values");
+        assert_eq!(v["raw"], "28010203");
+        // subtype 0x04 is text after the subtype byte
+        let v = decode_debug_data(b"\x04brx;p;47;65").unwrap();
+        assert_eq!(v["kind"], "debug_text");
+        assert_eq!(v["ascii"], "brx;p;47;65");
+        // ids the native table rejects stay raw
+        assert!(debug_subtype_name(0x3b).is_none());
+        assert_ne!(debug_subtype_name(0x32), debug_subtype_name(0x34));
     }
 
     #[test]
