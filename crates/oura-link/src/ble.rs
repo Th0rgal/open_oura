@@ -293,13 +293,29 @@ impl BleTransport {
                 }
             }
 
-            let (write_char, notify_chars) = resolve_oura_characteristics(
-                || peripheral.discover_services(),
-                || peripheral.characteristics(),
-                SERVICES_RESOLVED_TIMEOUT,
-                SERVICES_RESOLVED_POLL_INTERVAL,
-            )
-            .await?;
+            let resolve = || {
+                resolve_oura_characteristics(
+                    || peripheral.discover_services(),
+                    || peripheral.characteristics(),
+                    SERVICES_RESOLVED_TIMEOUT,
+                    SERVICES_RESOLVED_POLL_INTERVAL,
+                )
+            };
+            let mut resolved = resolve().await;
+            // On Windows, btleplug caches the empty list from a failed read. Only a
+            // disconnect clears that cache.
+            if cfg!(windows) && matches!(resolved, Err(Error::CharacteristicNotFound(_))) {
+                peripheral.disconnect().await?;
+                peripheral.connect().await?;
+                resolved = resolve().await;
+                if resolved.is_err() {
+                    eprintln!(
+                        "Cannot read the ring. The Windows pairing can be stale: remove the ring \
+                         in Bluetooth settings, then try again."
+                    );
+                }
+            }
+            let (write_char, notify_chars) = resolved?;
 
             for c in &notify_chars {
                 peripheral.subscribe(c).await?;
