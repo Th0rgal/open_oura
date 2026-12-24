@@ -1,0 +1,2745 @@
+{
+ "count": 45,
+ "files": [
+  {
+   "file": "com/ouraring/core/model/ConfigRequestType.java",
+   "classes": [
+    {
+     "class": "ConfigRequestType",
+     "values": [
+      {
+       "name": "NORMAL",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "PARTIAL",
+       "index": 1,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/core/model/DeviceClass.java",
+   "classes": [
+    {
+     "class": "DeviceClass",
+     "values": [
+      {
+       "name": "LOW",
+       "index": 0,
+       "args": "\"low\""
+      },
+      {
+       "name": "MEDIUM",
+       "index": 1,
+       "args": "\"medium\""
+      },
+      {
+       "name": "HIGH",
+       "index": 2,
+       "args": "\"high\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/core/model/Endpoint.java",
+   "classes": [
+    {
+     "class": "Endpoint",
+     "values": [
+      {
+       "name": "DEVELOPMENT",
+       "index": 0,
+       "args": "perRegion, \"https://ourasandbox.com\", perRegion2, \"https://devs-mlops.ourasandbox.com\", \"https://devs-mlops.ourasandbox."
+      },
+      {
+       "name": "EXPERIMENTAL",
+       "index": 1,
+       "args": "new RegionalUrl.PerRegion(\"api\", \"ourastaging.com\", \"https://api.ourastaging.com\"), \"https://ourastaging.com\", new Regio"
+      },
+      {
+       "name": "STAGING",
+       "index": 2,
+       "args": "new RegionalUrl.PerRegion(\"api\", \"ourastaging.com\", \"https://api.ourastaging.com\"), \"https://ourastaging.com\", new Regio"
+      },
+      {
+       "name": "PRODUCTION",
+       "index": 3,
+       "args": "new RegionalUrl.Fixed(\"https://api.ouraring.com\"), \"https://ouraring.com\", new RegionalUrl.Fixed(\"https://assa.ouraring."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/core/model/FeatureCapabilityId.java",
+   "classes": [
+    {
+     "class": "FeatureCapabilityId",
+     "values": [
+      {
+       "name": "CAP_BACKGROUND_DFU",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "CAP_RESEARCH_DATA",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "CAP_DAYTIME_HR",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "CAP_EXERCISE_HR",
+       "index": 3,
+       "args": "(byte) 3"
+      },
+      {
+       "name": "CAP_SPO2",
+       "index": 4,
+       "args": "(byte) 4"
+      },
+      {
+       "name": "CAP_BUNDLING",
+       "index": 5,
+       "args": "(byte) 5"
+      },
+      {
+       "name": "CAP_ENCRYPTED_API",
+       "index": 6,
+       "args": "(byte) 6"
+      },
+      {
+       "name": "CAP_TAP_TO_TAG",
+       "index": 7,
+       "args": "(byte) 7"
+      },
+      {
+       "name": "CAP_RESTING_HR",
+       "index": 8,
+       "args": "(byte) 8"
+      },
+      {
+       "name": "CAP_APP_AUTH",
+       "index": 9,
+       "args": "(byte) 9"
+      },
+      {
+       "name": "CAP_BLE_MODE",
+       "index": 10,
+       "args": "(byte) 10"
+      },
+      {
+       "name": "CAP_REAL_STEPS",
+       "index": 11,
+       "args": "(byte) 11"
+      },
+      {
+       "name": "CAP_EXPERIMENTAL",
+       "index": 12,
+       "args": "(byte) 12"
+      },
+      {
+       "name": "CAP_CVA_PPG_SAMPLER",
+       "index": 13,
+       "args": "(byte) 13"
+      },
+      {
+       "name": "CAP_CHARGING_CONTROL",
+       "index": 14,
+       "args": "(byte) 14"
+      },
+      {
+       "name": "CAP_GREENLEAF",
+       "index": 15,
+       "args": "(byte) 15"
+      },
+      {
+       "name": "CAP_AMBIENT_LIGHT",
+       "index": 16,
+       "args": "(byte) 16"
+      },
+      {
+       "name": "CAP_SPECIAL_FEATURE",
+       "index": 17,
+       "args": "(byte) 17"
+      },
+      {
+       "name": "CAP_RAW_DATA_SAMPLER",
+       "index": 18,
+       "args": "(byte) 18"
+      },
+      {
+       "name": "CAP_AOHR",
+       "index": 19,
+       "args": "(byte) 19"
+      },
+      {
+       "name": "CAP_ATLAS",
+       "index": 20,
+       "args": "(byte) 21"
+      },
+      {
+       "name": "CAP_LONG_EVENTS",
+       "index": 21,
+       "args": "(byte) 22"
+      },
+      {
+       "name": "CAP_MW_PPG_SAMPLER",
+       "index": 22,
+       "args": "(byte) 25"
+      },
+      {
+       "name": "CAP_EDA",
+       "index": 23,
+       "args": "(byte) 26"
+      },
+      {
+       "name": "CAP_ALERT",
+       "index": 24,
+       "args": "(byte) 27"
+      },
+      {
+       "name": "CAP_RAW_DATA_EVENTS",
+       "index": 25,
+       "args": "(byte) 29"
+      },
+      {
+       "name": "CAP_HR_BROADCASTING",
+       "index": 26,
+       "args": "(byte) 30"
+      },
+      {
+       "name": "CAP_DUTY_CYCLED_ADV",
+       "index": 27,
+       "args": "(byte) 36"
+      },
+      {
+       "name": "CAP_BASALT",
+       "index": 28,
+       "args": "(byte) 39"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/core/model/UnitedState.java",
+   "classes": [
+    {
+     "class": "UnitedState",
+     "values": [
+      {
+       "name": "DC",
+       "index": 7,
+       "args": "yjq.united_states_dc, \"DC\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/core/model/UserAccessRequirements.java",
+   "classes": [
+    {
+     "class": "UserAccessRequirements",
+     "values": [
+      {
+       "name": "ACCESS_TOKEN_MISSING",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "ASSA_DELTA_SYNC_NEEDED",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "ENCRYPTION_KEYS_MISSING",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "FULL_ACCESS",
+       "index": 3,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/core/model/backend/ClientConfigurationService.java",
+   "classes": [
+    {
+     "class": "FirmwareType",
+     "values": [
+      {
+       "name": "APPLICATION",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "BOOTLOADER",
+       "index": 1,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "HardwareType",
+     "values": [
+      {
+       "name": "GEN2",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "GEN2M",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "GEN2X",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "GEN4",
+       "index": 3,
+       "args": ""
+      },
+      {
+       "name": "NOMAD",
+       "index": 4,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "State",
+     "values": [
+      {
+       "name": "PENDING",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "TRIAL",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "MEMBER",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "EXPIRED",
+       "index": 3,
+       "args": ""
+      },
+      {
+       "name": "LIFETIME",
+       "index": 4,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/core/model/backend/FeatureDefinitions.java",
+   "classes": [
+    {
+     "class": "State",
+     "values": [
+      {
+       "name": "REFERENCE",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "FULL",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "INVISIBLE",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "VISIBLE",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "OPEN",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "CLOSED",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "EXPIRED",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "INVISIBLE",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "FULL",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "INVISIBLE",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "BETA",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "FULL",
+       "index": 2,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "AadConfirmInteraction",
+     "values": [
+      {
+       "name": "CONFIRM",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "SAVE",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "CONFIRM_WITH_HAPTIC",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "SAVE_WITH_HAPTIC",
+       "index": 3,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "IrLedIntegrationTime",
+     "values": [
+      {
+       "name": "AFE_MEAS_TINT_14_6_US",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "AFE_MEAS_TINT_29_2_US",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "AFE_MEAS_TINT_58_6_US",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "AFE_MEAS_TINT_117_1_US",
+       "index": 3,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "RedLedIntegrationTime",
+     "values": [
+      {
+       "name": "AFE_MEAS_TINT_14_6_US",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "AFE_MEAS_TINT_29_2_US",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "AFE_MEAS_TINT_58_6_US",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "AFE_MEAS_TINT_117_1_US",
+       "index": 3,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "Spo2SimpleReferenceState",
+     "values": [
+      {
+       "name": "REFERENCE_1_SEC",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "REFERENCE_1_MIN",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "OFF",
+       "index": 2,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "EnableSqliteIntegrityCheck",
+     "values": [
+      {
+       "name": "NEVER",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "ALWAYS",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "ON_ERROR",
+       "index": 2,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "Group",
+     "values": [
+      {
+       "name": "CONTROL",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "EXP1",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "EXP2",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "EXP3",
+       "index": 3,
+       "args": ""
+      },
+      {
+       "name": "EXP4",
+       "index": 4,
+       "args": ""
+      },
+      {
+       "name": "EXP5",
+       "index": 5,
+       "args": ""
+      },
+      {
+       "name": "CONTROL",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "GATE",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "TEST",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "CONTROL",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "EVESTONE",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "EVESTONE_CONTROL",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "EXPLICIT_PREFERENCE",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "CONTROL",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "EXP3",
+       "index": 1,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "MaxDeviceClass",
+     "values": [
+      {
+       "name": "LOW",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "MEDIUM",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "HIGH",
+       "index": 2,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "EnumParam",
+     "values": [
+      {
+       "name": "AAAA",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "BBBB",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "CCC_CCC",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "DDD_DDD_DDD",
+       "index": 3,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "Phase",
+     "values": [
+      {
+       "name": "ONBOARDING",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "PHASE_0",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "PHASE_1",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "PHASE_2",
+       "index": 3,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "OrbUploads",
+     "values": [
+      {
+       "name": "NONE",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "ERRORS_ONLY",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "ALL",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "NONE",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "ERRORS_ONLY",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "ALL",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "NONE",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "ERRORS_ONLY",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "ALL",
+       "index": 2,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "SleepStagingAlgorithm",
+     "values": [
+      {
+       "name": "NSSA",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "OSSA_V3",
+       "index": 1,
+       "args": ""
+      }
+     ]
+    },
+    {
+     "class": "Mode",
+     "values": [
+      {
+       "name": "PRE_GENERATED",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "ON_DEMAND",
+       "index": 1,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/DeviceCategory.java",
+   "classes": [
+    {
+     "class": "DeviceCategory",
+     "values": [
+      {
+       "name": "DEDICATED_SENSOR",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "HEADPHONES",
+       "index": 1,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/FirmwareType.java",
+   "classes": [
+    {
+     "class": "FirmwareType",
+     "values": [
+      {
+       "name": "BOOTLOADER",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "APPLICATION",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "BINARY_APPLICATION",
+       "index": 2,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/FirmwareUpdater$DFUState.java",
+   "classes": [
+    {
+     "class": "FirmwareUpdater$DFUState",
+     "values": [
+      {
+       "name": "IDLE",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "STARTING",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "CONNECTING",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "ENABLING_DFU_MODE",
+       "index": 3,
+       "args": ""
+      },
+      {
+       "name": "UPLOADING",
+       "index": 4,
+       "args": ""
+      },
+      {
+       "name": "VALIDATING",
+       "index": 5,
+       "args": ""
+      },
+      {
+       "name": "DISCONNECTING",
+       "index": 6,
+       "args": ""
+      },
+      {
+       "name": "COMPLETED",
+       "index": 7,
+       "args": ""
+      },
+      {
+       "name": "ABORTED",
+       "index": 8,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/FirmwareUpdater$Error.java",
+   "classes": [
+    {
+     "class": "FirmwareUpdater$Error",
+     "values": [
+      {
+       "name": "OTHER",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "NO_RING_FOUND",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "BLUETOOTH_DISABLED",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "LOCATION_DISABLED",
+       "index": 3,
+       "args": ""
+      },
+      {
+       "name": "LOCATION_PERMISSION_NEEDED",
+       "index": 4,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/JobType.java",
+   "classes": [
+    {
+     "class": "JobType",
+     "values": [
+      {
+       "name": "PERIODIC",
+       "index": 0,
+       "args": "100"
+      },
+      {
+       "name": "RING_CONNECTED_BACKGROUND",
+       "index": 1,
+       "args": "101"
+      },
+      {
+       "name": "WAKE_UP_ALARM",
+       "index": 2,
+       "args": "102"
+      },
+      {
+       "name": "FCM_BSA",
+       "index": 3,
+       "args": "103"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/PriorityType.java",
+   "classes": [
+    {
+     "class": "PriorityType",
+     "values": [
+      {
+       "name": "PRIMARY_RING",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "ACCESSORY",
+       "index": 1,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/RawDataDrainResult$SkipReason.java",
+   "classes": [
+    {
+     "class": "RawDataDrainResult$SkipReason",
+     "values": [
+      {
+       "name": "RAW_DATA_SYNC_OFF",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "LEGACY_SYNC_TRANSPORT",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "RING_DOES_NOT_SUPPORT_RAW_DATA",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "HISTORY_SYNC_NOT_PAUSED",
+       "index": 3,
+       "args": ""
+      },
+      {
+       "name": "RING_NOT_CONNECTED",
+       "index": 4,
+       "args": ""
+      },
+      {
+       "name": "RING_LOCKED",
+       "index": 5,
+       "args": ""
+      },
+      {
+       "name": "RING_MEASURING",
+       "index": 6,
+       "args": ""
+      },
+      {
+       "name": "HISTORY_SYNC_STILL_RUNNING",
+       "index": 7,
+       "args": ""
+      },
+      {
+       "name": "DRAIN_ALREADY_RUNNING",
+       "index": 8,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/RingInfo$Color.java",
+   "classes": [
+    {
+     "class": "RingInfo$Color",
+     "values": [
+      {
+       "name": "UNKNOWN",
+       "index": 0,
+       "args": "-1"
+      },
+      {
+       "name": "GLOSSY_WHITE",
+       "index": 1,
+       "args": "1"
+      },
+      {
+       "name": "GLOSSY_BLACK",
+       "index": 2,
+       "args": "2"
+      },
+      {
+       "name": "STEALTH_BLACK",
+       "index": 3,
+       "args": "3"
+      },
+      {
+       "name": "ROSE",
+       "index": 4,
+       "args": "4"
+      },
+      {
+       "name": "SILVER",
+       "index": 5,
+       "args": "5"
+      },
+      {
+       "name": "MATT_SILVER",
+       "index": 6,
+       "args": "6"
+      },
+      {
+       "name": "GLOSSY_GOLD",
+       "index": 7,
+       "args": "7"
+      },
+      {
+       "name": "MATT_GOLD",
+       "index": 8,
+       "args": "8"
+      },
+      {
+       "name": "BLACK_AND_GOLD",
+       "index": 9,
+       "args": "9"
+      },
+      {
+       "name": "TITANIUM_AND_GOLD",
+       "index": 10,
+       "args": "10"
+      },
+      {
+       "name": "PROTO",
+       "index": 11,
+       "args": "11"
+      },
+      {
+       "name": "BRUSHED_SILVER",
+       "index": 12,
+       "args": "12"
+      },
+      {
+       "name": "MIDNIGHT",
+       "index": 13,
+       "args": "13"
+      },
+      {
+       "name": "PETAL",
+       "index": 14,
+       "args": "14"
+      },
+      {
+       "name": "TIDE",
+       "index": 15,
+       "args": "15"
+      },
+      {
+       "name": "CLOUD",
+       "index": 16,
+       "args": "16"
+      },
+      {
+       "name": "LIGHT_GOLD",
+       "index": 17,
+       "args": "17"
+      },
+      {
+       "name": "DEEP_ROSE",
+       "index": 18,
+       "args": "18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/RingInfo$Design.java",
+   "classes": [
+    {
+     "class": "RingInfo$Design",
+     "values": [
+      {
+       "name": "UNKNOWN",
+       "index": 0,
+       "args": "-1"
+      },
+      {
+       "name": "FRODO",
+       "index": 1,
+       "args": "0"
+      },
+      {
+       "name": "HERITAGE",
+       "index": 2,
+       "args": "1"
+      },
+      {
+       "name": "BALANCE",
+       "index": 3,
+       "args": "2"
+      },
+      {
+       "name": "BALANCE_DIAMOND",
+       "index": 4,
+       "args": "3"
+      },
+      {
+       "name": "GEMMA",
+       "index": 5,
+       "args": "4"
+      },
+      {
+       "name": "GOLLUM_I1",
+       "index": 6,
+       "args": "5"
+      },
+      {
+       "name": "SIMPLE",
+       "index": 7,
+       "args": "6"
+      },
+      {
+       "name": "PROTO",
+       "index": 8,
+       "args": "7"
+      },
+      {
+       "name": "OREO_ORIGINAL",
+       "index": 9,
+       "args": "8"
+      },
+      {
+       "name": "JADE",
+       "index": 10,
+       "args": "9"
+      },
+      {
+       "name": "COOPER",
+       "index": 11,
+       "args": "10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/RingInfo$HardwareType.java",
+   "classes": [
+    {
+     "class": "RingInfo$HardwareType",
+     "values": [
+      {
+       "name": "UNKNOWN",
+       "index": 0,
+       "args": "-1"
+      },
+      {
+       "name": "FRODO",
+       "index": 1,
+       "args": "0"
+      },
+      {
+       "name": "PROTOTYPE",
+       "index": 2,
+       "args": "1"
+      },
+      {
+       "name": "GANDALF_WITH_CYPRESS",
+       "index": 3,
+       "args": "2"
+      },
+      {
+       "name": "GEN2M",
+       "index": 4,
+       "args": "3"
+      },
+      {
+       "name": "GEN2X",
+       "index": 5,
+       "args": "4"
+      },
+      {
+       "name": "GEN4K",
+       "index": 6,
+       "args": "5"
+      },
+      {
+       "name": "GEN4",
+       "index": 7,
+       "args": "6"
+      },
+      {
+       "name": "COOPER",
+       "index": 8,
+       "args": "7"
+      },
+      {
+       "name": "BENTLEY",
+       "index": 9,
+       "args": "8"
+      },
+      {
+       "name": "NOMAD",
+       "index": 10,
+       "args": "9"
+      },
+      {
+       "name": "NOMAD2",
+       "index": 11,
+       "args": "10"
+      },
+      {
+       "name": "SUMMIT",
+       "index": 12,
+       "args": "11"
+      },
+      {
+       "name": "ASTON",
+       "index": 13,
+       "args": "12"
+      },
+      {
+       "name": "FLINT",
+       "index": 14,
+       "args": "13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/RingScanner$ScanMode.java",
+   "classes": [
+    {
+     "class": "RingScanner$ScanMode",
+     "values": [
+      {
+       "name": "LOW_LATENCY",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "LOW_POWER",
+       "index": 1,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/ChargerBatteryState.java",
+   "classes": [
+    {
+     "class": "ChargerBatteryState",
+     "values": [
+      {
+       "name": "BATTERY_CHARGED",
+       "index": 0,
+       "args": "0"
+      },
+      {
+       "name": "LOW_BATTERY_LEVEL",
+       "index": 1,
+       "args": "1"
+      },
+      {
+       "name": "EMPTY_BATTERY_LEVEL",
+       "index": 2,
+       "args": "2"
+      },
+      {
+       "name": "RESET",
+       "index": 3,
+       "args": "255"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/DFUBlockType.java",
+   "classes": [
+    {
+     "class": "DFUBlockType",
+     "values": [
+      {
+       "name": "NONE",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "EIV",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "IMAGE",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "SIGNATURE",
+       "index": 3,
+       "args": "(byte) 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/FeatureMode.java",
+   "classes": [
+    {
+     "class": "FeatureMode",
+     "values": [
+      {
+       "name": "OFF",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "AUTOMATIC",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "REQUESTED",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "CONNECTED_LIVE",
+       "index": 3,
+       "args": "(byte) 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/FeatureRequestResult.java",
+   "classes": [
+    {
+     "class": "FeatureRequestResult",
+     "values": [
+      {
+       "name": "SUCCESS",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "NOT_SUPPORTED",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "NOT_AVAILABLE",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "NOT_IN_FINGER",
+       "index": 3,
+       "args": "(byte) 3"
+      },
+      {
+       "name": "MESSAGE_TOO_SHORT",
+       "index": 4,
+       "args": "(byte) 4"
+      },
+      {
+       "name": "LOW_BATTERY",
+       "index": 5,
+       "args": "(byte) 5"
+      },
+      {
+       "name": "INVALID_PARAM",
+       "index": 6,
+       "args": "(byte) 6"
+      },
+      {
+       "name": "PARAM_OUT_OF_RANGE",
+       "index": 7,
+       "args": "(byte) 33"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/FeatureRequestResultExt.java",
+   "classes": [
+    {
+     "class": "FeatureRequestResultExt",
+     "values": [
+      {
+       "name": "SUCCESS",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "NOT_SUPPORTED",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "NOT_AVAILABLE",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "NOT_IN_FINGER",
+       "index": 3,
+       "args": ""
+      },
+      {
+       "name": "ALREADY_SET",
+       "index": 4,
+       "args": ""
+      },
+      {
+       "name": "MESSAGE_TOO_SHORT",
+       "index": 5,
+       "args": ""
+      },
+      {
+       "name": "LOW_BATTERY",
+       "index": 6,
+       "args": ""
+      },
+      {
+       "name": "INVALID_PARAM",
+       "index": 7,
+       "args": ""
+      },
+      {
+       "name": "PARAM_OUT_OF_RANGE",
+       "index": 8,
+       "args": ""
+      },
+      {
+       "name": "ERROR",
+       "index": 9,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/FeatureState.java",
+   "classes": [
+    {
+     "class": "FeatureState",
+     "values": [
+      {
+       "name": "IDLE",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "SCANNING",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "MEASURING",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "POSTPROCESSING",
+       "index": 3,
+       "args": "(byte) 3"
+      },
+      {
+       "name": "MEASURE_PENDING",
+       "index": 4,
+       "args": "(byte) 4"
+      },
+      {
+       "name": "POST_MEASUREMENT_SCAN",
+       "index": 5,
+       "args": "(byte) 5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/FeatureStatusValue.java",
+   "classes": [
+    {
+     "class": "FeatureStatusValue",
+     "values": [
+      {
+       "name": "OFF",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "ON",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "SEARCHING",
+       "index": 2,
+       "args": ""
+      },
+      {
+       "name": "NO_RELIABLE_PPG_SIGNAL",
+       "index": 3,
+       "args": ""
+      },
+      {
+       "name": "COLD_FINGERS",
+       "index": 4,
+       "args": ""
+      },
+      {
+       "name": "TOO_MUCH_MOVEMENTS",
+       "index": 5,
+       "args": ""
+      },
+      {
+       "name": "IDENTIFYING_SIGNAL",
+       "index": 6,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/IBI$Validity.java",
+   "classes": [
+    {
+     "class": "IBI$Validity",
+     "values": [
+      {
+       "name": "UNKNOWN",
+       "index": 0,
+       "args": "0"
+      },
+      {
+       "name": "VALID",
+       "index": 1,
+       "args": "1"
+      },
+      {
+       "name": "INVALID",
+       "index": 2,
+       "args": "2"
+      },
+      {
+       "name": "CORRECTED",
+       "index": 3,
+       "args": "3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/RDataRequestSubtag.java",
+   "classes": [
+    {
+     "class": "RDataRequestSubtag",
+     "values": [
+      {
+       "name": "UNKNOWN",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "GET_PAGE",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "CONFIGURE",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "STOP",
+       "index": 3,
+       "args": "(byte) 3"
+      },
+      {
+       "name": "CLEAR",
+       "index": 4,
+       "args": "(byte) 4"
+      },
+      {
+       "name": "STATE",
+       "index": 5,
+       "args": "(byte) 5"
+      },
+      {
+       "name": "CHANNEL_CONFIG",
+       "index": 6,
+       "args": "(byte) 6"
+      },
+      {
+       "name": "OPEN_CONFIG_AND_SCHEDULE",
+       "index": 7,
+       "args": "(byte) 7"
+      },
+      {
+       "name": "OPEN_MEASUREMENT_CONFIG",
+       "index": 8,
+       "args": "(byte) 8"
+      },
+      {
+       "name": "OPEN_CONFIG_QUERY",
+       "index": 9,
+       "args": "(byte) 9"
+      },
+      {
+       "name": "GET_VIRTUAL_PAGES",
+       "index": 10,
+       "args": "(byte) 10"
+      },
+      {
+       "name": "CONFIG_QUERY",
+       "index": 11,
+       "args": "(byte) 11"
+      },
+      {
+       "name": "ACK_VIRTUAL_PAGES",
+       "index": 12,
+       "args": "(byte) 12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/RDataStatusCode.java",
+   "classes": [
+    {
+     "class": "RDataStatusCode",
+     "values": [
+      {
+       "name": "SUCCESS",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "BATTERY_LOW",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "INVALID_LENGTH",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "INVALID_SUBTAG",
+       "index": 3,
+       "args": "(byte) 3"
+      },
+      {
+       "name": "INVALID_DATA_TYPE",
+       "index": 4,
+       "args": "(byte) 4"
+      },
+      {
+       "name": "NOT_INITIALIZED",
+       "index": 5,
+       "args": "(byte) 5"
+      },
+      {
+       "name": "NO_DATA",
+       "index": 6,
+       "args": "(byte) 6"
+      },
+      {
+       "name": "RECORDING_ON",
+       "index": 7,
+       "args": "(byte) 7"
+      },
+      {
+       "name": "RECORDING_OFF",
+       "index": 8,
+       "args": "(byte) 8"
+      },
+      {
+       "name": "SYSTEM_ERROR",
+       "index": 9,
+       "args": "(byte) 9"
+      },
+      {
+       "name": "BUSY",
+       "index": 10,
+       "args": "(byte) 10"
+      },
+      {
+       "name": "SYNC_NOT_IDLE",
+       "index": 11,
+       "args": "(byte) 11"
+      },
+      {
+       "name": "MEMORY_FULL",
+       "index": 12,
+       "args": "(byte) 12"
+      },
+      {
+       "name": "TIMEOUT",
+       "index": 13,
+       "args": "(byte) 13"
+      },
+      {
+       "name": "INVALID_CHANNEL_DESCRIPTION",
+       "index": 14,
+       "args": "(byte) 14"
+      },
+      {
+       "name": "INVALID_PARAMETER_VALUE",
+       "index": 15,
+       "args": "(byte) 15"
+      },
+      {
+       "name": "NOT_SUPPORTED",
+       "index": 16,
+       "args": "(byte) 16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/RingChargingStatusSubscriptionResult.java",
+   "classes": [
+    {
+     "class": "RingChargingStatusSubscriptionResult",
+     "values": [
+      {
+       "name": "OK",
+       "index": 0,
+       "args": "0"
+      },
+      {
+       "name": "INVALID_PARAMETER",
+       "index": 1,
+       "args": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/RingLowBatteryState.java",
+   "classes": [
+    {
+     "class": "RingLowBatteryState",
+     "values": [
+      {
+       "name": "LEGACY",
+       "index": 0,
+       "args": "0"
+      },
+      {
+       "name": "LOW_BATTERY_LEVEL",
+       "index": 1,
+       "args": "1"
+      },
+      {
+       "name": "CRITICAL_BATTERY_LEVEL",
+       "index": 2,
+       "args": "2"
+      },
+      {
+       "name": "RESERVED",
+       "index": 3,
+       "args": "3"
+      },
+      {
+       "name": "HIBERNATE_MODE",
+       "index": 4,
+       "args": "4"
+      },
+      {
+       "name": "RESET",
+       "index": 5,
+       "args": "255"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/RingNotificationEvent$DeviceAlertCompleteReason.java",
+   "classes": [
+    {
+     "class": "RingNotificationEvent$DeviceAlertCompleteReason",
+     "values": [
+      {
+       "name": "DURATION_ELAPSED",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "STOPPED_BY_USER",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "UNKNOWN",
+       "index": 2,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/RingNotificationEvents.java",
+   "classes": [
+    {
+     "class": "RingNotificationEvents",
+     "values": [
+      {
+       "name": "LOW_BATTERY",
+       "index": 0,
+       "args": "(short) 1, AnonymousClass1.a"
+      },
+      {
+       "name": "CHARGING_COMPLETED",
+       "index": 1,
+       "args": "(short) 2, AnonymousClass2.a"
+      },
+      {
+       "name": "USER_ACTIVE",
+       "index": 2,
+       "args": "(short) 4, new jaf(new v9s((byte) 23), b)"
+      },
+      {
+       "name": "BACKGROUND_SYNC",
+       "index": 3,
+       "args": "(short) 8, new jaf(new v9s((byte) 24), b)"
+      },
+      {
+       "name": "SITTING_ALERT",
+       "index": 4,
+       "args": "(short) 16, new jaf(new v9s(b2), b)"
+      },
+      {
+       "name": "POWER_STATE_CHANGED",
+       "index": 5,
+       "args": "(short) 32, new s08(b2)"
+      },
+      {
+       "name": "GESTURE",
+       "index": 6,
+       "args": "(short) 128, AnonymousClass7.a"
+      },
+      {
+       "name": "SPECIAL_NOTIFICATION",
+       "index": 7,
+       "args": "(short) 256, AnonymousClass8.a"
+      },
+      {
+       "name": "DEVICE_ALERT_COMPLETE",
+       "index": 8,
+       "args": "(short) 74, new s08((byte) 26)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/domain/SubscriptionMode.java",
+   "classes": [
+    {
+     "class": "SubscriptionMode",
+     "values": [
+      {
+       "name": "OFF",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "STATE",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "LATEST",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "FEATURE_SPECIFIC_DATA",
+       "index": 3,
+       "args": "(byte) 4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/operations/AuthResponse.java",
+   "classes": [
+    {
+     "class": "AuthResponse",
+     "values": [
+      {
+       "name": "SUCCESS",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "FAILURE_AUTHENTICATION_ERROR",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "FAILURE_IN_FACTORY_RESET",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "FAILURE_NOT_ORIGINAL_ONBOARDED_DEVICE",
+       "index": 3,
+       "args": "(byte) 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/operations/DFUActivate.java",
+   "classes": [
+    {
+     "class": "DFUActivateForceFlag",
+     "values": [
+      {
+       "name": "NO_FORCE",
+       "index": 0,
+       "args": "0"
+      },
+      {
+       "name": "IGNORE_BATTERY_LEVEL",
+       "index": 1,
+       "args": "1"
+      },
+      {
+       "name": "IGNORE_SLEEP_STATE",
+       "index": 2,
+       "args": "2"
+      },
+      {
+       "name": "IGNORE_RDATA",
+       "index": 3,
+       "args": "4"
+      },
+      {
+       "name": "IGNORE_WHR_OR_MOMENTS",
+       "index": 4,
+       "args": "8"
+      },
+      {
+       "name": "IGNORE_TIME_SYNC",
+       "index": 5,
+       "args": "16"
+      },
+      {
+       "name": "IGNORE_ALL",
+       "index": 6,
+       "args": "255"
+      }
+     ]
+    },
+    {
+     "class": "Status",
+     "values": [
+      {
+       "name": "SUCCESS",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "INCOMPLETE_IMAGE",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "IMAGE_VALIDATION_FAILED",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "DOWNGRADE_NOT_ALLOWED",
+       "index": 3,
+       "args": "(byte) 3"
+      },
+      {
+       "name": "OTHER_ERROR",
+       "index": 4,
+       "args": "(byte) 4"
+      },
+      {
+       "name": "BATTERY_LOW",
+       "index": 5,
+       "args": "(byte) 5"
+      },
+      {
+       "name": "SLEEP",
+       "index": 6,
+       "args": "(byte) 6"
+      },
+      {
+       "name": "DISABLED",
+       "index": 7,
+       "args": "(byte) 7"
+      },
+      {
+       "name": "RDATA",
+       "index": 8,
+       "args": "(byte) 8"
+      },
+      {
+       "name": "SYNC_TIME",
+       "index": 9,
+       "args": "(byte) 9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/operations/DFUBlockTransfer.java",
+   "classes": [
+    {
+     "class": "Status",
+     "values": [
+      {
+       "name": "SUCCESS",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "BLOCK_TRANSFER_ONGOING",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "INVALID_BLOCK_TYPE",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "FAILURE",
+       "index": 3,
+       "args": "(byte) 3"
+      },
+      {
+       "name": "NOT_STARTED",
+       "index": 4,
+       "args": "(byte) 4"
+      },
+      {
+       "name": "TIMEOUT",
+       "index": 5,
+       "args": "(byte) 5"
+      },
+      {
+       "name": "OTHER_ERROR",
+       "index": 6,
+       "args": "(byte) 6"
+      },
+      {
+       "name": "FEATURE_DISABLED",
+       "index": 7,
+       "args": "(byte) 7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/operations/DFUStart.java",
+   "classes": [
+    {
+     "class": "Status",
+     "values": [
+      {
+       "name": "DOWNLOADED_AND_VERIFIED",
+       "index": 0,
+       "args": "(byte) 0"
+      },
+      {
+       "name": "REQUESTING_BLOCK",
+       "index": 1,
+       "args": "(byte) 1"
+      },
+      {
+       "name": "INCORRECT_STATE",
+       "index": 2,
+       "args": "(byte) 2"
+      },
+      {
+       "name": "OTHER_ERROR",
+       "index": 3,
+       "args": "(byte) 3"
+      },
+      {
+       "name": "FEATURE_DISABLED",
+       "index": 4,
+       "args": "(byte) 4"
+      },
+      {
+       "name": "INCORRECT_RING_TYPE",
+       "index": 5,
+       "args": "(byte) 5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/operations/EntitlementScope.java",
+   "classes": [
+    {
+     "class": "EntitlementScope",
+     "values": [
+      {
+       "name": "LIMITED",
+       "index": 0,
+       "args": "0"
+      },
+      {
+       "name": "UNLOCK",
+       "index": 1,
+       "args": "1"
+      },
+      {
+       "name": "DEBUG_UNLOCK",
+       "index": 2,
+       "args": "2"
+      },
+      {
+       "name": "UNKNOWN",
+       "index": 3,
+       "args": "null"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/operations/RingMode.java",
+   "classes": [
+    {
+     "class": "RingMode",
+     "values": [
+      {
+       "name": "NORMAL",
+       "index": 0,
+       "args": "0"
+      },
+      {
+       "name": "FAST_HR_MEASUREMENT",
+       "index": 1,
+       "args": "1"
+      },
+      {
+       "name": "DEEP_SLEEP",
+       "index": 2,
+       "args": "2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/operations/SecurityApiResult.java",
+   "classes": [
+    {
+     "class": "SecurityApiResult",
+     "values": [
+      {
+       "name": "SUCCESS",
+       "index": 0,
+       "args": "0"
+      },
+      {
+       "name": "NOT_AUTHENTICATED",
+       "index": 1,
+       "args": "1"
+      },
+      {
+       "name": "NOTHING_PENDING",
+       "index": 2,
+       "args": "2"
+      },
+      {
+       "name": "UNSUPPORTED_VERSION",
+       "index": 3,
+       "args": "3"
+      },
+      {
+       "name": "SIGNATURE_NOT_VERIFIED",
+       "index": 4,
+       "args": "4"
+      },
+      {
+       "name": "INTERNAL_ERROR",
+       "index": 5,
+       "args": "6"
+      },
+      {
+       "name": "UNSUPPORTED_SCOPE",
+       "index": 6,
+       "args": "8"
+      },
+      {
+       "name": "INVALID_VALIDITY",
+       "index": 7,
+       "args": "9"
+      },
+      {
+       "name": "INVALID_LENGTH",
+       "index": 8,
+       "args": "10"
+      },
+      {
+       "name": "UNKNOWN",
+       "index": 9,
+       "args": "null"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ourakit/operations/SetManufacturingInfo.java",
+   "classes": [
+    {
+     "class": "Type",
+     "values": [
+      {
+       "name": "TEST",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "PROD",
+       "index": 1,
+       "args": ""
+      },
+      {
+       "name": "PROD_NOMAD_MITIGATION",
+       "index": 2,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ringeventparser/data/RawEventTypes.java",
+   "classes": [
+    {
+     "class": "RawEventTypes",
+     "values": [
+      {
+       "name": "TIME",
+       "index": 0,
+       "args": "new Integer[]{numValueOf, numValueOf2, Integer.valueOf(ringEventType.getTag())}"
+      },
+      {
+       "name": "AMBIENT",
+       "index": 1,
+       "args": "new Integer[]{Integer.valueOf(RingEventType.API_AMBIENT_EVENT.getTag())}"
+      },
+      {
+       "name": "TIMESERIES_DATA",
+       "index": 2,
+       "args": "new Integer[]{numValueOf3, numValueOf4, numValueOf5, numValueOf6, Integer.valueOf(ringEventType2.getTag()), Integer.valu"
+      },
+      {
+       "name": "PPG",
+       "index": 3,
+       "args": "new Integer[]{Integer.valueOf(ringEventType2.getTag()), Integer.valueOf(RingEventType.API_CVA_RAW_PPG_DATA.getTag())}"
+      },
+      {
+       "name": "VESTA",
+       "index": 4,
+       "args": "new Integer[]{Integer.valueOf(ringEventType2.getTag()), Integer.valueOf(RingEventType.API_VESTA_RAW_DATA.getTag())}"
+      },
+      {
+       "name": "FEATURE_SESSION",
+       "index": 5,
+       "args": "new Integer[]{Integer.valueOf(ringEventType2.getTag())}"
+      },
+      {
+       "name": "STATELESS_ACTIVITY_EVENTS",
+       "index": 6,
+       "args": "new Integer[]{Integer.valueOf(RingEventType.API_WEAR_EVENT.getTag()), Integer.valueOf(RingEventType.API_ACTIVITY_INFO.ge"
+      },
+      {
+       "name": "WHR",
+       "index": 7,
+       "args": "new Integer[]{Integer.valueOf(ringEventType2.getTag()), Integer.valueOf(RingEventType.API_EHR_TRACE_EVENT.getTag()), Int"
+      },
+      {
+       "name": "GREEN_IBI",
+       "index": 8,
+       "args": "new Integer[]{Integer.valueOf(ringEventType2.getTag()), Integer.valueOf(RingEventType.API_GREEN_IBI_QUALITY_EVENT.getTag"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ringeventparser/data/RingEventFormat.java",
+   "classes": [
+    {
+     "class": "RingEventFormat",
+     "values": [
+      {
+       "name": "SHORT",
+       "index": 0,
+       "args": ""
+      },
+      {
+       "name": "LONG",
+       "index": 1,
+       "args": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "com/ouraring/ringeventparser/data/RingEventType.java",
+   "classes": [
+    {
+     "class": "RingEventType",
+     "values": [
+      {
+       "name": "API_RING_START_IND",
+       "index": 0,
+       "args": "65"
+      },
+      {
+       "name": "API_TIME_SYNC_IND",
+       "index": 1,
+       "args": "66"
+      },
+      {
+       "name": "API_DEBUG_EVENT_IND",
+       "index": 2,
+       "args": "67"
+      },
+      {
+       "name": "API_IBI_EVENT",
+       "index": 3,
+       "args": "68"
+      },
+      {
+       "name": "API_STATE_CHANGE_IND",
+       "index": 4,
+       "args": "69"
+      },
+      {
+       "name": "API_TEMP_EVENT",
+       "index": 5,
+       "args": "70"
+      },
+      {
+       "name": "API_MOTION_EVENT",
+       "index": 6,
+       "args": "71"
+      },
+      {
+       "name": "API_SLEEP_PERIOD_INFO",
+       "index": 7,
+       "args": "72"
+      },
+      {
+       "name": "API_SLEEP_SUMMARY_1",
+       "index": 8,
+       "args": "73"
+      },
+      {
+       "name": "API_PPG_AMPLITUDE_IND",
+       "index": 9,
+       "args": "74"
+      },
+      {
+       "name": "API_SLEEP_PHASE_INFO",
+       "index": 10,
+       "args": "75"
+      },
+      {
+       "name": "API_SLEEP_SUMMARY_2",
+       "index": 11,
+       "args": "76"
+      },
+      {
+       "name": "API_RING_SLEEP_FEATURE_INFO",
+       "index": 12,
+       "args": "77"
+      },
+      {
+       "name": "API_SLEEP_PHASE_DETAILS",
+       "index": 13,
+       "args": "78"
+      },
+      {
+       "name": "API_SLEEP_SUMMARY_3",
+       "index": 14,
+       "args": "79"
+      },
+      {
+       "name": "API_ACTIVITY_INFO",
+       "index": 15,
+       "args": "80"
+      },
+      {
+       "name": "API_ACTIVITY_SUMMARY_1",
+       "index": 16,
+       "args": "81"
+      },
+      {
+       "name": "API_ACTIVITY_SUMMARY_2",
+       "index": 17,
+       "args": "82"
+      },
+      {
+       "name": "API_WEAR_EVENT",
+       "index": 18,
+       "args": "83"
+      },
+      {
+       "name": "API_RECOVERY_SUMMARY",
+       "index": 19,
+       "args": "84"
+      },
+      {
+       "name": "API_SLEEP_HR",
+       "index": 20,
+       "args": "85"
+      },
+      {
+       "name": "API_ALERT_EVENT",
+       "index": 21,
+       "args": "86"
+      },
+      {
+       "name": "API_RING_SLEEP_FEATURE_INFO_2",
+       "index": 22,
+       "args": "87"
+      },
+      {
+       "name": "API_SLEEP_SUMMARY_4",
+       "index": 23,
+       "args": "88"
+      },
+      {
+       "name": "API_VESTA_EVENT",
+       "index": 24,
+       "args": "89"
+      },
+      {
+       "name": "API_SLEEP_PHASE_DATA",
+       "index": 25,
+       "args": "90"
+      },
+      {
+       "name": "API_BLE_CONNECTION_IND",
+       "index": 26,
+       "args": "91"
+      },
+      {
+       "name": "API_USER_INFO",
+       "index": 27,
+       "args": "92"
+      },
+      {
+       "name": "API_HRV_EVENT",
+       "index": 28,
+       "args": "93"
+      },
+      {
+       "name": "API_SELFTEST_EVENT",
+       "index": 29,
+       "args": "94"
+      },
+      {
+       "name": "API_RAW_ACM_EVENT",
+       "index": 30,
+       "args": "95"
+      },
+      {
+       "name": "API_IBI_AND_AMPLITUDE_EVENT",
+       "index": 31,
+       "args": "96"
+      },
+      {
+       "name": "API_DEBUG_DATA",
+       "index": 32,
+       "args": "97"
+      },
+      {
+       "name": "API_ON_DEMAND_MEAS",
+       "index": 33,
+       "args": "98"
+      },
+      {
+       "name": "API_PPG_PEAK_EVENT",
+       "index": 34,
+       "args": "99"
+      },
+      {
+       "name": "API_RAW_PPG_EVENT",
+       "index": 35,
+       "args": "100"
+      },
+      {
+       "name": "API_ON_DEMAND_SESSION",
+       "index": 36,
+       "args": "101"
+      },
+      {
+       "name": "API_ON_DEMAND_MOTION",
+       "index": 37,
+       "args": "102"
+      },
+      {
+       "name": "API_RAW_PPG_SUMMARY",
+       "index": 38,
+       "args": "103"
+      },
+      {
+       "name": "API_RAW_PPG_DATA",
+       "index": 39,
+       "args": "104"
+      },
+      {
+       "name": "API_TEMP_PERIOD",
+       "index": 40,
+       "args": "105"
+      },
+      {
+       "name": "API_SLEEP_PERIOD_INFO_2",
+       "index": 41,
+       "args": "106"
+      },
+      {
+       "name": "API_MOTION_PERIOD",
+       "index": 42,
+       "args": "107"
+      },
+      {
+       "name": "API_FEATURE_SESSION",
+       "index": 43,
+       "args": "108"
+      },
+      {
+       "name": "API_MEAS_QUALITY_EVENT",
+       "index": 44,
+       "args": "109"
+      },
+      {
+       "name": "API_SPO2_IBI_AND_AMPLITUDE_EVENT",
+       "index": 45,
+       "args": "110"
+      },
+      {
+       "name": "API_SPO2_EVENT",
+       "index": 46,
+       "args": "111"
+      },
+      {
+       "name": "API_SPO2_SMOOTHED_EVENT",
+       "index": 47,
+       "args": "112"
+      },
+      {
+       "name": "API_GREEN_IBI_AND_AMP_EVENT",
+       "index": 48,
+       "args": "113"
+      },
+      {
+       "name": "API_SLEEP_ACM_PERIOD",
+       "index": 49,
+       "args": "114"
+      },
+      {
+       "name": "API_EHR_TRACE_EVENT",
+       "index": 50,
+       "args": "115"
+      },
+      {
+       "name": "API_EHR_ACM_INTENSITY_EVENT",
+       "index": 51,
+       "args": "116"
+      },
+      {
+       "name": "API_SLEEP_TEMP_EVENT",
+       "index": 52,
+       "args": "117"
+      },
+      {
+       "name": "API_BEDTIME_PERIOD",
+       "index": 53,
+       "args": "118"
+      },
+      {
+       "name": "API_SPO2_DC_EVENT",
+       "index": 54,
+       "args": "119"
+      },
+      {
+       "name": "API_SELFTEST_DATA_EVENT",
+       "index": 55,
+       "args": "121"
+      },
+      {
+       "name": "API_TAG_EVENT",
+       "index": 56,
+       "args": "122"
+      },
+      {
+       "name": "API_REAL_STEP_EVENT_FEATURE_ONE",
+       "index": 57,
+       "args": "126"
+      },
+      {
+       "name": "API_REAL_STEP_EVENT_FEATURE_TWO",
+       "index": 58,
+       "args": "127"
+      },
+      {
+       "name": "API_GREEN_IBI_QUALITY_EVENT",
+       "index": 59,
+       "args": "128"
+      },
+      {
+       "name": "API_CVA_RAW_PPG_DATA",
+       "index": 60,
+       "args": "129"
+      },
+      {
+       "name": "API_SCAN_START",
+       "index": 61,
+       "args": "130"
+      },
+      {
+       "name": "API_SCAN_END",
+       "index": 62,
+       "args": "131"
+      },
+      {
+       "name": "API_AMBIENT_EVENT",
+       "index": 63,
+       "args": "132"
+      },
+      {
+       "name": "API_TIME_SYNC_IND_SKIPPED",
+       "index": 64,
+       "args": "133"
+      },
+      {
+       "name": "API_AOHR_EVENT",
+       "index": 65,
+       "args": "134"
+      },
+      {
+       "name": "API_ATLAS_METADATA",
+       "index": 66,
+       "args": "135"
+      },
+      {
+       "name": "API_ATLAS_RAW_BIOZ_DATA",
+       "index": 67,
+       "args": "136"
+      },
+      {
+       "name": "API_SPO2_R_PI_EVENT",
+       "index": 68,
+       "args": "139"
+      },
+      {
+       "name": "API_VESTA_RAW_DATA",
+       "index": 69,
+       "args": "140"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

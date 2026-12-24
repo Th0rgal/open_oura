@@ -1,0 +1,5262 @@
+{
+ "authenticated_count": 669,
+ "unauthenticated_count": 12,
+ "authenticated": [
+  {
+   "class_name": "PlatformSentryPytorchModelsSamplingRate",
+   "fields": [
+    "automaticActivityDetection",
+    "awhrImputation",
+    "awhrProfileSelector",
+    "cumulativeStress",
+    "cva",
+    "cvaCalibrator",
+    "dailyMedians",
+    "dailyShortTermBaselines",
+    "dhrvImputation",
+    "enabled",
+    "energyExpenditure",
+    "halite",
+    "illnessDetection",
+    "mealTiming",
+    "popsicle",
+    "pregnancyBiometrics",
+    "sleepstaging",
+    "stepCounter",
+    "stepsMotionDecoder",
+    "stressDaytimeSensing",
+    "stressResilience",
+    "whr"
+   ]
+  },
+  {
+   "class_name": "ReproductiveFertileWindowRegulatoryValues",
+   "fields": [
+    "dateString",
+    "dateString11",
+    "dateString12",
+    "dateString20",
+    "dateString21",
+    "dateString22",
+    "dateString30",
+    "enabled",
+    "udi",
+    "udi11",
+    "udi12",
+    "udi20",
+    "udi21",
+    "udi22",
+    "udi30",
+    "versionNumber",
+    "versionNumber11",
+    "versionNumber12",
+    "versionNumber20",
+    "versionNumber21",
+    "versionNumber22",
+    "versionNumber30"
+   ]
+  },
+  {
+   "class_name": "SleepSleepHealthStudy",
+   "fields": [
+    "baselineReproductiveHealthSurveyVersion",
+    "baselineSurveyVersion",
+    "dailyCoreCheckShiftSurveyVersion",
+    "dailyCoreCheckSurveyVersion",
+    "dailyReflectionShiftSurveyVersion",
+    "dailyReflectionSurveyVersion",
+    "enabled",
+    "exitSurveyVersion",
+    "liteMoodCheckInSurveyVersion",
+    "morningEmaShiftSurveyVersion",
+    "morningEmaSurveyVersion",
+    "napCheckShiftSurveyVersion",
+    "napCheckSurveyVersion",
+    "productExperienceSurveyVersion",
+    "rusatedSurveyVersion",
+    "sleepDiaryShiftSurveyVersion",
+    "sleepDiarySurveyVersion",
+    "summaryReactionSurveyVersion"
+   ]
+  },
+  {
+   "class_name": "PlatformSentryConfiguration",
+   "fields": [
+    "dashboardCardTracingSampleRate",
+    "dashboardCardViewHolderTracingSampleRate",
+    "enableAppHangTracking",
+    "enableAutoBreadcrumbTracking",
+    "enableAutoPerformanceTracing",
+    "enableCaptureFailedRequests",
+    "enableCrashHandler",
+    "enableDashboardCardTracing",
+    "enableDashboardCardViewHolderTracing",
+    "enableFileIoTracking",
+    "enableMetrics",
+    "enableNetworkBreadcrumbs",
+    "enableNetworkTracking",
+    "enableOutOfMemoryTracking",
+    "enablePrewarmedAppStartTracking",
+    "enableTimeToFullDisplayTracing",
+    "enableUserInteractionTracing",
+    "enableViewcontrollerTracking",
+    "enableWatchdogTerminationTracking",
+    "enabled",
+    "sampleRate"
+   ]
+  },
+  {
+   "class_name": "ActivationAuthenticatedTroubleFindingRing",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivationMagicMoment",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivationOnboardingSurvey",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivationSetupNewRingUpdate",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivationUnlockBodyClock",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivationUnlockCardiovascularAge",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivationUnlockChronotype",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivationUnlockDaytimeStress",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivationUnlockResilience",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityActivityGoalDiscovery",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityActivityScoreIncrease",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityActivityTrends",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityAsyncAssaUploader",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityAsyncTimeseriesUploader",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityFraudReported",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityHighActivityLevelContributorFixes",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityManualWhrWorkItem",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityParallelAssaUploader",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityRawLocationTimeseriesUploads",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityRecalcAggregatesOnSync",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityRecalculateWorkoutMetricsOnHrImport",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityRpe",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityStatelessDebugRecord",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityStepMotionCloudUploads",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "AiprotosMainPlugin",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "AlgoexecWorkItemsObservability",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "BedtimeNoiseEnabled",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityActivateAfterBackgroundSync",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityBentleySummitOnboarding",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityE2eEncryptedDataSync",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityExtendedSyncApi",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityHrBroadcasting",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityIosOptimisedConnectionParameters",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityRdataSampling",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityReconnectOptimization",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityRecreateRingJzlog",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityRemoveBackgroundSyncLimit",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityResetNextSyncTimestamp",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityRingBatteryLevelsThroughCharger",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityRingLock",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityTapToConnect",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityUnifiedRingEventPipeline",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityUnreleasedRingOnboarding",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityUploadRawRingEventsToAssa",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreAuroraEduLayers",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreAuroraOuraLabs",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreAuroraTags",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreBedtimeDetailScreen",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreBedtimeGuidanceCardMidpoint",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreBiometricLock",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreCalendarV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreCooperOnboarding",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreDisableBraze",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreDisableSegmentEvents",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreDiscoveryHubHeroCard",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreExperiments",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreFeatureIntroBundle",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreForceChurnedMode",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreGrammaticalRatingLabels",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreHipaaBraze",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreHomeShortcutsCustomization",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreIosCustomTagNameBackfill",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreIosDetailsZoomTransition",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreIosHeuristicExitReason",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreJetLagPlan",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreMyHealthAssaBackfill",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreMyHealthScoreRealignment",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreMyHealthScoreVariantCalculation",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreSecuritySettingsMembershipHub",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreSleepExperimentsPlugin",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreTrendHighlightV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreTroubleConnectingToRing",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoresensingPeriodicProcessKiller",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoresensingRawDataSamplerConfigApi",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoresensingRawDataStreaming",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowAndroidBatchedRowTimeseriesUploader",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowAndroidUploadersV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowConfigurationAsAService",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsDownloaderV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsRoomStore",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsUploaderV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowJzlogDeleteCorruptedPart",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowPinnedBackgroundUploads",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowRealmToRoomMigrationKeepAlive",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowTimeseriesRoomDownloadableStore",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DesignTagsV2Design",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "EngagementThePulseBlog",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "FirmwareExperimental",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "FutureLiveDataDriving",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "FutureOuraLabs",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "FutureReflections",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "FutureSleepbot",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "GeolocationCountryOfResidence",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "GreenleafAllowTestUi",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "GreenleafEnabled",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthBodytempBaselineRecalculation",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthBreathingRegularityVitals",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthDuplicatedNapDetectionDataClean",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthDynamicChronotype",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthExportSleepStagesToHealthkit",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthFindMyRing",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthGenderCorrectedTemperatureBaseline",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthInsomnia",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthMyHealthHubChartRefactoring",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthNighttimeBreathingSmartPills",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthNssa",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthNssaProcessingPipelineOptimization",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthNssaStoreSleepFeatures",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthSleepDayChronotypeOffsetting",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthSleepRegularityChart",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthSleepScorePlugin",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthSleepViewRefresher",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthSpo2lessBdiUx",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthStatelessDhrStoreReference",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthTimingContributorChronotype",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthViewedDetailsHistoryAnalytics",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthVo2Max",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthAbsoluteBpStudy",
+   "fields": [
+    "enabled",
+    "endSurveyId",
+    "endSurveyPregnantId",
+    "endSurveyPregnantVersion",
+    "endSurveyVersion",
+    "interimSurveyId",
+    "interimSurveyPregnantId",
+    "interimSurveyPregnantVersion",
+    "interimSurveyVersion",
+    "pregnantSurveyId",
+    "pregnantSurveyVersion",
+    "reportPregnancyDuringStudyTemplateId",
+    "reportPregnancyDuringStudyTemplateVersion",
+    "surveyId",
+    "surveyVersion"
+   ]
+  },
+  {
+   "class_name": "HeartHealthCva20",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthCva21",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthCvaCleanupHistoricalOffset",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthCvaRingCalibration",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthCvaUiImprovements",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthEcgStripCompressionPreview",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthHealthRadar",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthHeartCheckin",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthHeartHealthUiImprovementsV1",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthHighLowHrUserStudy",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthIbiTimeseries",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthImportBloodPressure",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthImportVo2max",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthNighttimeBpParity",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthPpgSampler",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthStoreDhrIbi",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthStoreSmoothedCva",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "InsightsDynamicSpotlightV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "InsightsOtaContentUpdates",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "InsightsUseSplitInsightsFiles",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlp1CompanionAdvisorInsights",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlp1CompanionMigration",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlp1SmartPills",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlucoseFeatureTodayTabIntroCard",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlucoseInsightFeedbackGathering",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealAdvisor",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealInsightFeedbackGathering",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealItemsEditing",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealsInsightFeedbackGathering",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicNutritionistReportDiscoveryPlugin",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MomentsAlgoRevamp",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "NexusAlgoIbiCorrection",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "NexusAlgoTemperature",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerBloodGlucoseImportIos",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerConnectedCarePlatform",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerCycleInsightsIntegrationsCarousel",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerDexcom",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerEhrImportV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerExtensions",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerGhcExportHeartRate",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerGhcExportSteps",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerGhcExportWorkoutsSteps",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerGhcNutrition",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerGlp1V2ModelMigrationAdvisor",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerHealthkitExportSteps",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerHealthkitWalkingRunningDistance",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerHealthkitWorkoutImprovements",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerIntegrations",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerNutritionImport",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerPieImportStravaStreamData",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerShareReport",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerShareReportWomenHealth",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerStravaStickers",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerTriggeredBackgroundSleepAnalysis",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdaptiveBedtimeGuidance",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdaptiveJetlagV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisor",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorAcuteImpactsV1",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorCycleBiometrics",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorDataSyncNotification",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorEhrHealthProfile",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorEventCta",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorFeedbackV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorJetlagCta",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorLpmForecast",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorMedicalHandoff",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorPensieveMemoryExtraction",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorPensieveMemoryPreview",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorPushNotifications",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorSessionBoundaries",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorTagDefinitions",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorUnifiedLlmStreaming",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorWebSearch",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorYearInReviewEntry",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachExtendedLookback",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachMarkdownText",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachOpenaiResponsesApi",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachPerimenopauseInsight",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachPromptLimitations",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachSpo2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachStructuredChat",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachUseAgenticDataTools",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachUseContextFilter",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachUseRouter",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachVo2max",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAndroidQuickJsPrecompileBytecode",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationBottomSheetGa",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationChatScrollToTopOnSendEnabled",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationCoachChatDesignV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationEvestoneModalPlatform",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationMarkedMoments",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationMemoriesAsToolCalls",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationOperationParityStageTwo",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationPlanDesignV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationRagAsToolCalls",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationRealtimeNotificationLive",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationRealtimeNotificationScheduling",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationShowCoachAsOverlay",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationTrendsTagEffectsV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationUseMarkdown",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformAppserverSyncDocBalancing",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformAssaBatchDeltaSync",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformAsyncTimeseriesDownloader",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformChatbot",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformDeleteCorruptWorkoutPauses",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformIosAssaDocDownloaderBackground",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformLogout",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformMoiMigrateToken",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformPrimaryDeviceChangeBackupLogout",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformPytorch32Usage",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformSendDeviceTokenToOuraApi",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformSentryFromConfigService",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformTimeseriesErrorHandling",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformTimeseriesRateLimit",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformTimeseriesUploaderV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformTrackRingEventDatabaseCorruption",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformWebviewHelp",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformZendeskBackup",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformZstdTimeseries",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PluginsActivityScore20",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PluginsAgenticInsightPlugin",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PluginsOuraLabsExample",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PluginsRawDataStream",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveBlockLhTagsPopsicle",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveCactus",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveCactusClinicalStudy",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveCactusClinicalStudyOffboarded",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveCycleCategorizedTagging",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveCycleSymptomSmartTagging",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveCyclesSymptomPatterns",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveFertileWindow",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveFertileWindow12FollowUp",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveFertileWindowV11",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveFlatIntentionSelection",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveHormonalContraception",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveHormonalContraceptionLaunchFeedback",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveHormonalContraceptiveSettingsFastFollow1",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveLavandulaPregnancyOffboarding",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveLongshot",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveMenopauseInsightsHub",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveMisImpactLevelsInAssa",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveMyHealthV2CyclesMetricRowUpdate",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePeriodDurationTag",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePeriodLoggingPhase1",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePeriodLoggingPhase2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePillarCycleInsights",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePillarPregnancyInsights",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePopV2Invisible",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePopsicleOrbFileUpload",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePregnancyAwareCycleInsights",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePregnancyInsights",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePregnancyInsights12",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePregnancyInsights13",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePregnancyInsights20",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePregnancyInsights21",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePregnancyInsights22",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePregnancyInsightsV11",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveReproductivePhaseInAssa",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveSkipLastPeriodOnboarding",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveTtcAdvisorInsights",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveTtcAdvisorSmartPills",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveTtcCompanionForHer",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveUpdatedPeriodStart12DayRule",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveV2AlgoNetworkRetries",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ResearchBlockDataDeletionForStudy",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "SensingDiscoveryAtlas",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "SleepBedtimeNoise",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "SleepBsaWidgets",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "SleepSleepHealthV3",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "SocialCirclesMigration",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "StressCumulativeStress",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "StressCumulativeStressWorkItem",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "StressDaytimeStressCalendarExperimental",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "TaggingDiscoveryHub",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "TaggingTagPopulationRewards",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "TaggingTagQuickSettingsTile",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "TaggingTagUiEvolution",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "TrendsUiUpdateV2",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "UxrSprigSdk",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerGhcV2",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "isActiveCaloriesEnabled",
+    "isBloodPressureEnabled",
+    "isDistanceEnabled",
+    "isExerciseEnabled",
+    "isHeartrateEnabled",
+    "isHeightEnabled",
+    "isHrvEnabled",
+    "isPowerEnabled",
+    "isSleepEnabled",
+    "isStepsEnabled",
+    "isTotalCaloriesEnabled",
+    "isVo2MaxEnabled",
+    "isWeightEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivationBrazeUpgraderCardLimit",
+   "fields": [
+    "enabled",
+    "value"
+   ]
+  },
+  {
+   "class_name": "ConnectivityHistoryEventBundling",
+   "fields": [
+    "enabled",
+    "flowControlEnabled"
+   ]
+  },
+  {
+   "class_name": "ActivityAadMaxDailyPredictions",
+   "fields": [
+    "enabled",
+    "maxPredictionsPerActivity"
+   ]
+  },
+  {
+   "class_name": "ActivityActivityAdvisorInsight",
+   "fields": [
+    "enabled",
+    "postWorkoutSummaryEnabled"
+   ]
+  },
+  {
+   "class_name": "ActivityAutomaticWorkoutHeartRate",
+   "fields": [
+    "chartGradientEndPoint",
+    "chartGradientEndZone",
+    "chartGradientStartPoint",
+    "chartGradientStartZone",
+    "chartMissingDataErrorThresholdPercent",
+    "chartMissingDataHideGraphThresholdPercent",
+    "enabled",
+    "healthkitExportEnabled",
+    "minimumBarDuration",
+    "minimumDurationMinutes",
+    "minimumSampleQuality",
+    "orbEnabled",
+    "orbErrorsOnly",
+    "sampleInterval",
+    "thisWeekChartVisible",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityTimeseriesForceUploadSpecificTables",
+   "fields": [
+    "allowedTables",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityWhrV3",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "AlgoexecIosAlgoBackgroundTask",
+   "fields": [
+    "enabled",
+    "idleDebounceSeconds"
+   ]
+  },
+  {
+   "class_name": "ConnectivityAndroidScanBeforeConnect",
+   "fields": [
+    "enabled",
+    "noScanning"
+   ]
+  },
+  {
+   "class_name": "ConnectivityBackgroundClientConfigUpdate",
+   "fields": [
+    "enabled",
+    "intervalMinutes"
+   ]
+  },
+  {
+   "class_name": "ConnectivityBlePrivacyOnboarding",
+   "fields": [
+    "cardEnabled",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityHwPromotionCampaign",
+   "fields": [
+    "campaign",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityPeripheralLocationTracking",
+   "fields": [
+    "bluetoothRangingEnabled",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityRingApiDfu",
+   "fields": [
+    "enabled",
+    "manualUpdate"
+   ]
+  },
+  {
+   "class_name": "ConnectivitySignalStrengthLimits",
+   "fields": [
+    "backgroundSyncRssiLimit",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreMoiMissingTokensRefresh",
+   "fields": [
+    "enabled",
+    "forceReauth"
+   ]
+  },
+  {
+   "class_name": "CoresensingMultiWaveSampling",
+   "fields": [
+    "enabled",
+    "requestedMode"
+   ]
+  },
+  {
+   "class_name": "DataflowTimeseriesBatchUploading",
+   "fields": [
+    "enabled",
+    "overrideMaxUploadCollectionSeries"
+   ]
+  },
+  {
+   "class_name": "DataflowTimeseriesRoomBusyTimeout",
+   "fields": [
+    "enabled",
+    "value"
+   ]
+  },
+  {
+   "class_name": "DataflowTimeseriesRoomQueryParallelism",
+   "fields": [
+    "enabled",
+    "value"
+   ]
+  },
+  {
+   "class_name": "ExploreEnableCdnSoundscapes",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "FutureWellnessForecast",
+   "fields": [
+    "enabled",
+    "ouraLabsEnabled"
+   ]
+  },
+  {
+   "class_name": "HealthAmbientLight",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HealthBackgroundSleepAnalysis",
+   "fields": [
+    "bsaAnalyticsBackgroundEventsTrackingEnabled",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthEcoreBreathingRate",
+   "fields": [
+    "enabled",
+    "state"
+   ]
+  },
+  {
+   "class_name": "HealthNapDetection",
+   "fields": [
+    "autoconfirmNaps",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthResMedNightimeBr",
+   "fields": [
+    "enabled",
+    "url"
+   ]
+  },
+  {
+   "class_name": "HealthSleepnetSpo2",
+   "fields": [
+    "enabled",
+    "state"
+   ]
+  },
+  {
+   "class_name": "HeartHealthBpRadar",
+   "fields": [
+    "alertsVisible",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthRubyCalibration",
+   "fields": [
+    "enabled",
+    "isResearch"
+   ]
+  },
+  {
+   "class_name": "IllnessDetectionIllnessDetection",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "InsightsDynamicSpotlight",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlucoseTracking",
+   "fields": [
+    "enabled",
+    "rolloutDate"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealAdvisorChat",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealLogging",
+   "fields": [
+    "enabled",
+    "rolloutDate"
+   ]
+  },
+  {
+   "class_name": "NexusAlgoCva",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "NexusAlgoSpo2",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerBiomarkersMbpAdvisorInsights",
+   "fields": [
+    "advisorLastModified",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerCorfuInAppConsent",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerDuplicateWorkoutImports",
+   "fields": [
+    "enabled",
+    "overlapWindowMinutes"
+   ]
+  },
+  {
+   "class_name": "PartnerExtapiv2MoiClientApplications",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerOuraOntology",
+   "fields": [
+    "enabled",
+    "version"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorHomeView",
+   "fields": [
+    "diveInButton",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorMhtCompanionHeadlineInsight",
+   "fields": [
+    "enabled",
+    "language"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachGlucose",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachLocalisationPilot",
+   "fields": [
+    "enabled",
+    "languages"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachTagEffects",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachTopics",
+   "fields": [
+    "enabled",
+    "notificationDeliveryJitterEnabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAndroidInsightsSpeedImprovement",
+   "fields": [
+    "daytimeStress",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationLocaleSettings",
+   "fields": [
+    "advisorEnabled",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationNewInsightsCharts",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationPlansGenericWeeklyLlmConfigProfile",
+   "fields": [
+    "enabled",
+    "profile"
+   ]
+  },
+  {
+   "class_name": "PersonalisationPlansJetlagLlmConfigProfile",
+   "fields": [
+    "enabled",
+    "profile"
+   ]
+  },
+  {
+   "class_name": "PersonalisationSpeechToText",
+   "fields": [
+    "enabled",
+    "useGoogleMlkit"
+   ]
+  },
+  {
+   "class_name": "PersonalisationUseUnifiedChartMetrics",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformAndroidAssaDataCaching",
+   "fields": [
+    "enabled",
+    "isRealmQueryAnalyticsEnabled"
+   ]
+  },
+  {
+   "class_name": "PlatformAndroidDataSyncService",
+   "fields": [
+    "enabled",
+    "observeBackgroundSync"
+   ]
+  },
+  {
+   "class_name": "PlatformDeleteCorruptedTimeseriesEntities",
+   "fields": [
+    "delete",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformEcoreContextCompression",
+   "fields": [
+    "compress",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformInsightsDataCaching",
+   "fields": [
+    "enabled",
+    "periodWeeks"
+   ]
+  },
+  {
+   "class_name": "PlatformLowStorageLimit",
+   "fields": [
+    "enabled",
+    "value"
+   ]
+  },
+  {
+   "class_name": "PlatformOtaConfigurationTimeseries",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformProducerMetadata",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformPytorchInternalThreads",
+   "fields": [
+    "enabled",
+    "numThreads"
+   ]
+  },
+  {
+   "class_name": "PlatformRemoteCommand",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveAiCoachCycleInsight",
+   "fields": [
+    "enabled",
+    "personalized"
+   ]
+  },
+  {
+   "class_name": "ReproductiveEdaFieldTest",
+   "fields": [
+    "edaProcessingEnabled",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveLavandulaStudyInFlight",
+   "fields": [
+    "enabled",
+    "rewardUrl"
+   ]
+  },
+  {
+   "class_name": "ReproductiveMenopauseHormoneTherapyCompanion",
+   "fields": [
+    "cvaChartEnabled",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePerimenopauseProviders",
+   "fields": [
+    "enabled",
+    "providerIds"
+   ]
+  },
+  {
+   "class_name": "ReproductivePerimenopauseSurvey",
+   "fields": [
+    "enabled",
+    "rolloutDate"
+   ]
+  },
+  {
+   "class_name": "ReproductivePeriodOvulationPrediction",
+   "fields": [
+    "enabled",
+    "invisibleEnabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePregnancyAwareInsights",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveProfileUpdateReminder",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveReproductiveFoundations",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "SocialCircles",
+   "fields": [
+    "disableBackendCommunication",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "StressDaytimeStress",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "StressResilience",
+   "fields": [
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "TaggingSmartTags",
+   "fields": [
+    "enabled",
+    "presentationStyle"
+   ]
+  },
+  {
+   "class_name": "TaggingTagOverhaul",
+   "fields": [
+    "enabled",
+    "runMigrationEveryAppLaunch"
+   ]
+  },
+  {
+   "class_name": "ActivityPinnedAadModel",
+   "fields": [
+    "_analytics",
+    "allowNonWear",
+    "enableDebugRecords",
+    "enableSplitSegments",
+    "enabled",
+    "keepOldSegments",
+    "maxOccurrencesPerActivity",
+    "minimumConfidenceDeltaSegment",
+    "minimumConfidenceDeltaWorkout",
+    "minimumDurationMinutes",
+    "minimumProbability",
+    "nothingVetoFloor",
+    "orbEnabled",
+    "pastActivitiesWindowDays",
+    "persistRawSegments",
+    "predictedActivityProbabilityThreshold",
+    "version",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformSentryMetrics",
+   "fields": [
+    "dashboardCardSampleRate",
+    "dashboardCardViewHolderSampleRate",
+    "databaseFileSizeSampleRate",
+    "dbQuerySpansSampleRate",
+    "enableAssaSync",
+    "enableDashboardCard",
+    "enableDashboardCardViewHolder",
+    "enableDatabaseFileSize",
+    "enableDbQuerySpans",
+    "enableNexusProcessing",
+    "enableNexusSync",
+    "enablePytorchExecutionTracing",
+    "enableSync",
+    "enableTimeToReadinessInsight",
+    "enableTimeToRingSync",
+    "enableTimeToSleepScore",
+    "enableTimeToStart",
+    "enableTransactionSanitizer",
+    "enabled",
+    "insightsCreateJsApiSampleRate",
+    "insightsGenerateMessagesSampleRate",
+    "insightsGetJsApiSampleRate",
+    "insightsRefreshSampleRate",
+    "metrickitBaselineSampleRate",
+    "nexusProcessingSampleRate",
+    "nexusSyncSampleRate",
+    "pytorchExecutionSampleRate",
+    "syncSampleRate",
+    "timeToSleepSampleRate",
+    "uiProfilingSampleRate"
+   ]
+  },
+  {
+   "class_name": "ActivationUnlockCards",
+   "fields": [
+    "cardiovascularAgeDate",
+    "enabled",
+    "resilienceDate",
+    "stressDate"
+   ]
+  },
+  {
+   "class_name": "ActivityAad20",
+   "fields": [
+    "dismissProbabilityThreshold",
+    "enabled",
+    "highProbabilityThreshold",
+    "lowProbabilityThreshold",
+    "mediumProbabilityThreshold",
+    "minimumDurationMinutes",
+    "minimumMets",
+    "shortActivityMaximumDuration",
+    "shortDurationProbabilityThreshold",
+    "variantName"
+   ]
+  },
+  {
+   "class_name": "ActivityAad30",
+   "fields": [
+    "allowNonWear",
+    "enableAssaRecords",
+    "enableDebugRecords",
+    "enableSplitSegments",
+    "enabled",
+    "keepOldSegments",
+    "minimumDurationMinutes",
+    "minimumProbability",
+    "useBackupModel",
+    "useModelClassificationResults"
+   ]
+  },
+  {
+   "class_name": "ActivityAad31",
+   "fields": [
+    "_analytics",
+    "allowNonWear",
+    "dynamicThresholdsEnabled",
+    "enableDebugRecords",
+    "enableSplitSegments",
+    "enabled",
+    "keepOldSegments",
+    "maxOccurrencesPerActivity",
+    "minimumDurationMinutes",
+    "minimumProbability",
+    "orbEnabled",
+    "pastActivitiesWindowDays",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityAadDelight",
+   "fields": [
+    "_analytics",
+    "elevationVerticalAccuracy",
+    "enabled",
+    "phase1Enabled",
+    "phase2Enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityAadIgnoredActivities",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityAadModel",
+   "fields": [
+    "enabled",
+    "orbEnabled",
+    "orbErrorsOnly"
+   ]
+  },
+  {
+   "class_name": "ActivityAadPersonalization31",
+   "fields": [
+    "_analytics",
+    "allowNonWear",
+    "enableDebugRecords",
+    "enableSplitSegments",
+    "enabled",
+    "keepOldSegments",
+    "maxOccurrencesPerActivity",
+    "minimumDurationMinutes",
+    "minimumProbability",
+    "orbEnabled",
+    "pastActivitiesWindowDays",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityActivityUiImprovements",
+   "fields": [
+    "aadConfirmInteraction",
+    "enabled",
+    "useNewOnboardingActivitySelector"
+   ]
+  },
+  {
+   "class_name": "ActivityAuroraPhase1",
+   "fields": [
+    "enabled",
+    "isActivityAddEnabled",
+    "isActivityEditEnabled"
+   ]
+  },
+  {
+   "class_name": "ActivityCloudAadActivityHistorySettings",
+   "fields": [
+    "_analytics",
+    "allowDuplicates",
+    "allowImports",
+    "allowLabeling",
+    "allowNonWear",
+    "allowOther",
+    "allowUnlikely",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityCooperLiveActivityTrackingFollowup",
+   "fields": [
+    "enabled",
+    "hrArcIsEnabled",
+    "inactivityNotificationIsEnabled",
+    "lockscreenUiIsEnabled",
+    "noGpsRedesignEnabled",
+    "whatsNewCardEnabled"
+   ]
+  },
+  {
+   "class_name": "ActivityEnergyExpenditure",
+   "fields": [
+    "_analytics",
+    "enableDebugRecords",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityEnergyExpenditure21",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityLiveActivityTracking",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityLiveActivityTrackingMap",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityLivePaceConfig",
+   "fields": [
+    "accuracyThresholdM",
+    "averageEmptyStateMaskSeconds",
+    "emaWindowSeconds",
+    "enabled",
+    "paceMinDistanceIntervalM",
+    "paceMinTimeIntervalSeconds",
+    "paceWindowSeconds",
+    "smoothingWindowSize"
+   ]
+  },
+  {
+   "class_name": "ActivityLiveWorkoutRawDataCollection",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityLocationUpdateV2",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityRealSteps",
+   "fields": [
+    "enableEcoreIntegration",
+    "enableStepCounterModel",
+    "enabled",
+    "modelVersion",
+    "stepCountAggregateInterval",
+    "stepsCalulationDaysLimit"
+   ]
+  },
+  {
+   "class_name": "ActivityStatelessActivityScore",
+   "fields": [
+    "editActivityUiEnabled",
+    "enabled",
+    "newSendableConformanceEnabled",
+    "pastDaysEditingLimit",
+    "referenceCalculation",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityStorePhoneBatteryLevel",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityWorkoutSavePipeline",
+   "fields": [
+    "enabled",
+    "explicitSaveLegacyPipelineIsEnabled",
+    "explicitSaveStatelessPipelineIsEnabled",
+    "exportIsEnabled",
+    "importIsEnabled"
+   ]
+  },
+  {
+   "class_name": "AlgoexecPytorchModelMemoryLifecycle",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "releaseAfterTimer",
+    "releaseAfterUse",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "AlgoexecWorkItems",
+   "fields": [
+    "dailySpo2",
+    "enabled",
+    "legacyObservers",
+    "ringSync",
+    "sentrySamplingRate",
+    "spo2Simple",
+    "stepCount",
+    "stepMotion"
+   ]
+  },
+  {
+   "class_name": "ConnectivityAccessoryDataSync",
+   "fields": [
+    "enabled",
+    "storeToAssa",
+    "storeToJzlog"
+   ]
+  },
+  {
+   "class_name": "ConnectivityBleLibrary",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "library"
+   ]
+  },
+  {
+   "class_name": "ConnectivityChargerOnboarding",
+   "fields": [
+    "enabled",
+    "nomad2OnboardingVisible",
+    "summitOnboardingVisible"
+   ]
+  },
+  {
+   "class_name": "ConnectivityConnectionParameters",
+   "fields": [
+    "background",
+    "enabled",
+    "foreground"
+   ]
+  },
+  {
+   "class_name": "ConnectivityExtendedBatteryUx",
+   "fields": [
+    "batteryIndicator",
+    "cardEnabled",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityMinimumFwVersion",
+   "fields": [
+    "cooperForceFwUpdateLimit",
+    "enabled",
+    "nomad2ForceFwUpdateLimit",
+    "nomadForceFwUpdateLimit",
+    "onboardingForceFwUpdateLimit",
+    "oreoForceFwUpdateLimit"
+   ]
+  },
+  {
+   "class_name": "ConnectivityMultiRing",
+   "fields": [
+    "automaticSwitchEnabled",
+    "enabled",
+    "listOfRingsInCcReq"
+   ]
+  },
+  {
+   "class_name": "ConnectivityMyOuraRingView",
+   "fields": [
+    "designV2Enabled",
+    "enabled",
+    "limitChargingToggleVisible"
+   ]
+  },
+  {
+   "class_name": "ConnectivityStateMachinePollingEnhancements",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "operationStuckThresholdMinutes",
+    "preemptEnabled",
+    "queuedOperationsStuckCount",
+    "resetOnStuck",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "CoreAndroidMorningMomentPerf",
+   "fields": [
+    "concurrentInsightBuildSharing",
+    "enabled",
+    "heroCardGateMessageGeneration",
+    "parallelAssaQueriesSampleRate",
+    "shareParallelAssaQueries",
+    "sharedRangeQueries",
+    "singleSpotlightBuild"
+   ]
+  },
+  {
+   "class_name": "CoreAurora",
+   "fields": [
+    "activity",
+    "advisor",
+    "bodyClock",
+    "cycleInsights",
+    "daytimeHeartRate",
+    "daytimeStress",
+    "detailsNavigation",
+    "enabled",
+    "glucose",
+    "heartHealth",
+    "heartHealthHub",
+    "homeShortcuts",
+    "meals",
+    "myHealth",
+    "napDetails",
+    "pregnancyInsights",
+    "readiness",
+    "resilience",
+    "restMode",
+    "settings",
+    "sleep",
+    "sleepHub",
+    "stressHub",
+    "summaryTimeline",
+    "symptomRadar",
+    "tabBar",
+    "today",
+    "vitals"
+   ]
+  },
+  {
+   "class_name": "CoreChatBot",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "sendToken",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "CoreQuarterlyReview",
+   "fields": [
+    "activeQuarter",
+    "activeYear",
+    "enabled",
+    "scheduleAutomatically"
+   ]
+  },
+  {
+   "class_name": "CoreResearchOptIn",
+   "fields": [
+    "enabled",
+    "onboardingEnabled",
+    "settingsEnabled",
+    "startTimestamp",
+    "whatsNewEnabled"
+   ]
+  },
+  {
+   "class_name": "CoreToastView",
+   "fields": [
+    "activity",
+    "discovery",
+    "enabled",
+    "period",
+    "tag"
+   ]
+  },
+  {
+   "class_name": "CoreVitalsV2",
+   "fields": [
+    "doseTrackingCardVisible",
+    "enabled",
+    "hormonalContraceptionCardVisible",
+    "weightTrackingCardVisible"
+   ]
+  },
+  {
+   "class_name": "CoreWidgetsConfig",
+   "fields": [
+    "allowCustomTags",
+    "allowTagWidget",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreYearlyReview",
+   "fields": [
+    "activeYear",
+    "enabled",
+    "proposedValue",
+    "staticMotion"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsRealmToRoomActivity",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "excludedTables",
+    "includedTables",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsRealmToRoomCommon",
+   "fields": [
+    "enabled",
+    "excludedTables",
+    "includedTables"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsRealmToRoomOnboarding",
+   "fields": [
+    "enabled",
+    "excludedTables",
+    "includedTables"
+   ]
+  },
+  {
+   "class_name": "DataflowEventsRoomQueryParallelism",
+   "fields": [
+    "enabled",
+    "value"
+   ]
+  },
+  {
+   "class_name": "DataflowTimeseriesRealmToRoomDataMigrationSplitEnvelopes",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "excludedTables",
+    "includedTables",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HealthEcoreStatelessRrCorrectedIbis",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HealthSleepDebtCalculation",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HealthSleepnetBdi",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "modelVersion",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HealthSpo2",
+   "fields": [
+    "cycleDuration",
+    "cycleStartDelay",
+    "cycleWorkPercentage",
+    "enabled",
+    "irLedIntegrationTime",
+    "irLedIntensity",
+    "redLedIntegrationTime",
+    "redLedIntensity",
+    "spo2SimpleReferenceState"
+   ]
+  },
+  {
+   "class_name": "HeartHealthHalite",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "hypotension",
+    "internalPreviewInfoLink",
+    "isShuttingDown",
+    "revertDiagnosedHypertension",
+    "shutdownDate",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HeartHealthNighttimeBp",
+   "fields": [
+    "_analytics",
+    "compressRequest",
+    "compressResponse",
+    "enabled",
+    "sentrySamplingRate",
+    "timeout",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HeartHealthPpgFoundation",
+   "fields": [
+    "compressRequest",
+    "compressResponse",
+    "enabled",
+    "sentrySamplingRate",
+    "timeout"
+   ]
+  },
+  {
+   "class_name": "HeartHealthVascularAge",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible",
+    "workItemEnabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicDailyMealsInsight",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicDailyMealsNutritionalScoreChart",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlucoseMarketingCardsInMeals",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlucoseMetrics",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "meanGlucoseAssesmentsEnabled",
+    "meanGlucoseEnabled",
+    "variabilityGlucoseAssesmentsEnabled",
+    "variabilityGlucoseEnabled",
+    "visible",
+    "wakingGlucoseAssesmentsEnabled",
+    "wakingGlucoseEnabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlucoseReport",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealLoggingBoost",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "glucoseCardLogMealEnabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealNutritionLevel",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "minNutritionScoreVersion",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealNutritionSummary",
+   "fields": [
+    "enableDailyNutritionSummaries",
+    "enableMealNutritionSummaries",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "MetabolicMetabolic15",
+   "fields": [
+    "_analytics",
+    "enableGlucoseNotification",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerBiomarkersPdfUpload",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "loincVersion",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerCounsel",
+   "fields": [
+    "_analytics",
+    "bpSignalEnabled",
+    "checkinPriceUsd",
+    "cycleInsightsEnabled",
+    "enabled",
+    "gaEnabled",
+    "glp1InsightsEnabled",
+    "ouraLabsEnabled",
+    "shortcutEnabled",
+    "singleVisitPriceUsd",
+    "subscriptionPriceUsd",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerEnhancedImportedWorkouts",
+   "fields": [
+    "enabled",
+    "healthkitExportEnabled",
+    "importedActivityOverlapThresholdRatio",
+    "syncDaysLimit"
+   ]
+  },
+  {
+   "class_name": "PartnerHealthPanelsChartTweaks",
+   "fields": [
+    "autoscalingEnabled",
+    "enabled",
+    "noRangeResultsEnabled",
+    "oneSidedRangesEnabled"
+   ]
+  },
+  {
+   "class_name": "PartnerHealthkitReferenceData",
+   "fields": [
+    "enableHeartRate",
+    "enableSteps",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PartnerSurveyPlatform",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "platformGroupId",
+    "rolloutDate",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdaptiveProfile",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "isWomensHealthSettingsEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorAnalytics",
+   "fields": [
+    "consumptionRate",
+    "enabled",
+    "evalRunnerConfig",
+    "publishRate",
+    "qualityConsumerEnabled",
+    "statsConsumerEnabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorDiscoverabilitySmartPills",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "group"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorOnboardingShort",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorSegmentation",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "segment"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorSupportCta",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorThinkingSteps",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorUnifiedLlmInsights",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachBackendFeatures",
+   "fields": [
+    "enabled",
+    "enabledChainMemoryGen",
+    "enabledChainResponseGen",
+    "useMemoriesV2"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachEnableLlmCaching",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachExperts",
+   "fields": [
+    "conversationHistory",
+    "enabled",
+    "readiness",
+    "readinessContextV2",
+    "sleep",
+    "womensHealth"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachLlmConfigProfile",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "overrides",
+    "profile"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachLlmProvider",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "provider"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachMemoriesV2",
+   "fields": [
+    "enabled",
+    "generate",
+    "use"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachMemoriesV21",
+   "fields": [
+    "enabled",
+    "prediction",
+    "tokenCap",
+    "toolCallsEnabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachMyhealthInsightsLocalization",
+   "fields": [
+    "enabled",
+    "language",
+    "languages"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachResponseLengthGuidance",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "guidance",
+    "guidanceEvestoneCustom"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachWomensHealth",
+   "fields": [
+    "enabled",
+    "enabledCycles",
+    "enabledPregnancy"
+   ]
+  },
+  {
+   "class_name": "PersonalisationEnableCustomTags",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationEvestone",
+   "fields": [
+    "enabled",
+    "isOuraLabsEnabled",
+    "isProductionFlowEnabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationInsightCache",
+   "fields": [
+    "enabled",
+    "enabledForInsightscva",
+    "enabledForResilienceInsights",
+    "enabledForSleepInsights",
+    "enabledForStressInsights"
+   ]
+  },
+  {
+   "class_name": "PersonalisationStreaming",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationThreadsV2",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformAppReviewPrompt",
+   "fields": [
+    "enabled",
+    "inAppReviewAndroidEnabled",
+    "minLaterIntervalDaysAndroid",
+    "minNightlyUsageRatio",
+    "minReadinessScoreAndroid",
+    "minReviewIntervalMonths",
+    "minSleptDaysAndroid"
+   ]
+  },
+  {
+   "class_name": "PlatformApplicationMetrics",
+   "fields": [
+    "androidEnableInsightsJsContextMetrics",
+    "databaseFileSizeSampleRate",
+    "databaseSetupDurationSampleRate",
+    "defaultSampleRate",
+    "enableCloudAlgoFailureCount",
+    "enableDatabaseFileSize",
+    "enableDatabaseSetupDuration",
+    "enableMemoryMetrics",
+    "enableMorningMomentMetrics",
+    "enabled",
+    "memoryMetricsSampleRate"
+   ]
+  },
+  {
+   "class_name": "PlatformAssaDocstoreBatchUpload",
+   "fields": [
+    "enabled",
+    "lowMemoryDeviceMaxUploadBatchSize",
+    "maxUploadBatchSize",
+    "minUploadIntervalSecs"
+   ]
+  },
+  {
+   "class_name": "PlatformCompanionDevicePairing",
+   "fields": [
+    "associationEnabled",
+    "associationServiceEnabled",
+    "enabled",
+    "onboardingAssociationEnabled",
+    "rollback"
+   ]
+  },
+  {
+   "class_name": "PlatformNexus",
+   "fields": [
+    "checkpointAfterBufferedRowsInCollection",
+    "checkpointAfterBufferedRowsTotal",
+    "enableCrashDetection",
+    "enableQueueFlushOnStartup",
+    "enableSqliteDeleteOnFailedIntegrityCheck",
+    "enableSqliteIntegrityCheck",
+    "enableSqliteUpload",
+    "enableSync",
+    "enabled",
+    "forceDisabledAlgos",
+    "forceDisabledEvents",
+    "forceDisabledRingEvents",
+    "logLevel",
+    "nexuslogAbsoluteMaxAge",
+    "syncAutoUploadInterval",
+    "syncBatchMaxCollections",
+    "syncBatchMaxRows",
+    "syncBatchMaxRowsDownload",
+    "syncBatchMaxSeqGapfulOffsetRange",
+    "syncBatchMaxTimeRange"
+   ]
+  },
+  {
+   "class_name": "PlatformOtaConfigurationDocstore",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformPytorchMultithreading",
+   "fields": [
+    "enabled",
+    "maxConcurrency",
+    "minFreeProcessors",
+    "multithreadedModels",
+    "testGroupName"
+   ]
+  },
+  {
+   "class_name": "PlatformRefreshMoiTokens",
+   "fields": [
+    "enabled",
+    "refreshInterval",
+    "tokenExpiryRefreshThreshold"
+   ]
+  },
+  {
+   "class_name": "PlatformRingConfigurationDuplicationDetector",
+   "fields": [
+    "enabled",
+    "threshold",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformSampleRateBoost",
+   "fields": [
+    "_analytics",
+    "boostSampleRate",
+    "boostTraceCountPerType",
+    "boostWindowDays",
+    "boostedTypes",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformTimeseriesPurgeDeleteUnuploaded",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformTimeseriesRoomDebugstore",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveBackfillFertileWindowsInDcm",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveEvestoneEntrypointCycleInsights",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveOuraMidlifeSymptomScale",
+   "fields": [
+    "enabled",
+    "myHealthInsightEnabled",
+    "rolloutDate",
+    "surveyVersion"
+   ]
+  },
+  {
+   "class_name": "ReproductivePartialDataDeletion",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductivePopsicle",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductivePopsiclePytorchLite",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductivePopsicleSaguaro",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveReproductiveFoundationsPhase2",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "SocialCirclesV2",
+   "fields": [
+    "_analytics",
+    "betaFeedback",
+    "enabled",
+    "insights",
+    "relaunch"
+   ]
+  },
+  {
+   "class_name": "StressAstdV1",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "StressTrainingStressScore",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ConnectivityChargingControlProfile",
+   "fields": [
+    "enabled",
+    "profileIdDefault",
+    "profileIdLimited"
+   ]
+  },
+  {
+   "class_name": "ConnectivityDutyCycledAdvertising",
+   "fields": [
+    "advertisementPeriodLength",
+    "dutyLength",
+    "enabled",
+    "powerFsmMask"
+   ]
+  },
+  {
+   "class_name": "DataflowAppSqliteBusyTimeout",
+   "fields": [
+    "busyTimeout",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowIosDirtyDataIndexBackfill",
+   "fields": [
+    "enabled",
+    "timeBudget"
+   ]
+  },
+  {
+   "class_name": "DataflowJzlogTruncation",
+   "fields": [
+    "enabled",
+    "sizeThreshold"
+   ]
+  },
+  {
+   "class_name": "PersonalisationPlanCreation",
+   "fields": [
+    "enabled",
+    "maxWeeklyPlans"
+   ]
+  },
+  {
+   "class_name": "PlatformTimeseriesUploadBalancing",
+   "fields": [
+    "enabled",
+    "maxDelay"
+   ]
+  },
+  {
+   "class_name": "ActivitySlate",
+   "fields": [
+    "enabled",
+    "isOnboardingEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "CoresensingRawDataSync",
+   "fields": [
+    "assaUploadEnabled",
+    "enabled",
+    "eventSyncEnabled"
+   ]
+  },
+  {
+   "class_name": "DataflowUploadTriggering",
+   "fields": [
+    "enabled",
+    "startInBackground",
+    "triggerOnNetworkRestore"
+   ]
+  },
+  {
+   "class_name": "HealthMoonstoneAccess",
+   "fields": [
+    "enabled",
+    "studyActive",
+    "studyExit"
+   ]
+  },
+  {
+   "class_name": "HeartHealthHaliteAccess",
+   "fields": [
+    "enabled",
+    "studyActive",
+    "studyExit"
+   ]
+  },
+  {
+   "class_name": "IllnessDetectionModel",
+   "fields": [
+    "enabled",
+    "orbEnabled",
+    "orbErrorsOnly"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdaptiveInsight",
+   "fields": [
+    "activityAdaptiveInsightEnabled",
+    "enabled",
+    "readinessAdaptiveInsightEnabled"
+   ]
+  },
+  {
+   "class_name": "PlatformDailyMediansModel",
+   "fields": [
+    "enabled",
+    "orbEnabled",
+    "orbErrorsOnly"
+   ]
+  },
+  {
+   "class_name": "PlatformDailyShortTermBaselinesModel",
+   "fields": [
+    "enabled",
+    "orbEnabled",
+    "orbErrorsOnly"
+   ]
+  },
+  {
+   "class_name": "PlatformDhrvImputationModel",
+   "fields": [
+    "enabled",
+    "orbEnabled",
+    "orbErrorsOnly"
+   ]
+  },
+  {
+   "class_name": "PlatformNetworkExecutionTest",
+   "fields": [
+    "enabled",
+    "nssa",
+    "sleepnet"
+   ]
+  },
+  {
+   "class_name": "PlatformNetworkPerformanceTest",
+   "fields": [
+    "enabled",
+    "nssaProcessing",
+    "ringSync"
+   ]
+  },
+  {
+   "class_name": "PlatformStressDaytimeSensingModel",
+   "fields": [
+    "enabled",
+    "orbEnabled",
+    "orbErrorsOnly"
+   ]
+  },
+  {
+   "class_name": "PlatformStressResilienceModel",
+   "fields": [
+    "enabled",
+    "orbEnabled",
+    "orbErrorsOnly"
+   ]
+  },
+  {
+   "class_name": "StressCumulativeStressModel",
+   "fields": [
+    "enabled",
+    "orbEnabled",
+    "orbErrorsOnly"
+   ]
+  },
+  {
+   "class_name": "BehaviorCoachingCoachingMain",
+   "fields": [
+    "enabled",
+    "liveActivity",
+    "weeklyCheckIn"
+   ]
+  },
+  {
+   "class_name": "CoreExperimentsInvitation",
+   "fields": [
+    "duration",
+    "enabled",
+    "identifier"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsRealmToRoomHeartRate",
+   "fields": [
+    "enabled",
+    "excludedTables",
+    "includedTables"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsRealmToRoomResilience",
+   "fields": [
+    "enabled",
+    "excludedTables",
+    "includedTables"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsRealmToRoomStress",
+   "fields": [
+    "enabled",
+    "excludedTables",
+    "includedTables"
+   ]
+  },
+  {
+   "class_name": "DataflowEndToEndDataSyncLog",
+   "fields": [
+    "detailedProgressRecords",
+    "dropProgressRecords",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthCuffReadings",
+   "fields": [
+    "categorization",
+    "enabled",
+    "internationalizationEnabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthCvaPoc",
+   "fields": [
+    "displayedValue",
+    "enabled",
+    "pytorchAlgoEnabled"
+   ]
+  },
+  {
+   "class_name": "ActivityLiveActivityTrackingHrTimeInZones",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityLiveActivityTrackingLiveSplits",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityVo2maxManualSourceEntry",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HeartHealthWillowPlugin",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "IllnessDetectionHealthRadar",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicAllMealsScreen",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlucoseDetailsUpsell",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerCycleInsightsIntegrationsCarouselMira",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerGcalProto",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerGhcImportWeight",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerHealthPanels",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerStravaPartnerAuth",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationPersonalSearchContext",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationPersonalisedConversationStarters",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationPlanExpertGeneration",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationRecommendations",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationRecommendationsCounsel",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationRecommendationsHealthPanels",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityAadSegmentMerger",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityGranite",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityHrSampleGridAlgo",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ConnectivityBackgroundRssiMeasurement",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ConnectivityDemoAccount",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "CoreBorealis",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "CoreJetLagPlanTzNotifications",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "CoresensingDhrvAlgo",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "CoresensingGreenleafAcmSampling",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "EngagementAchievements",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HealthBreathingRegularityV2",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HealthBsaHomeUx",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HealthEcoreHrhrv5minStateless",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "HeartHealthHighLowHr",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicLogMealsNotification",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealInsight",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealSlots",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealWeightQuantification",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealsOnboardingQuestionnaire",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMetabolicHubOuraLabs",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicQuickActionLogMeal",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicSiriMealLogging",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicWeightTracking",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "NavigationNavigationMain",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerConnectedCareConsent",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerCycleInsightsIntegrationsCarousel28health",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorBedtimeReviewInsight",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorColumnLayout",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorDiscoverabilityBottomSheet",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "group"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorInsightContextTool",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorProductInfoTool",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorScheduledCheckins",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachForms",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationBedtimeGuidanceV1",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationConversationTitleGeneration",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationGenericWeeklyAutoLogging",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationInterleavedContentBlocks",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationLpmBedtimeGuidance",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationMarkdownTables",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationMayoContentTool",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationRecommendationsRemote",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "resilience"
+   ]
+  },
+  {
+   "class_name": "PersonalisationSemanticSearch",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformAndroidDeferredPytorchLoad",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PlatformTimeseriesColumnar",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PluginsBedtimeDetectionDemo",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PluginsExperimentalOnDeviceEvestone",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PluginsSleepScore",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveDayWeLearnedOfOvStorage",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveMenopauseFitExperiment",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "group"
+   ]
+  },
+  {
+   "class_name": "ReproductiveWomensHealthUnifiedPillar",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityAdvancedRunWalk",
+   "fields": [
+    "_analytics",
+    "enableCalibration",
+    "enableDebugRecords",
+    "enabled",
+    "modelVersion",
+    "sensorFusionDistancePercentageThreshold",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityAlwaysOnHeartRate",
+   "fields": [
+    "enableLatRequestedAohr",
+    "enableLiveHr",
+    "enableWalkingtestAohr",
+    "enableWorkoutImputation",
+    "enabled",
+    "minimumSampleQuality",
+    "uiVisible"
+   ]
+  },
+  {
+   "class_name": "ActivityAutomaticVo2Max",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "minModelVersion",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityCardioLoad",
+   "fields": [
+    "_analytics",
+    "detailsViewEnabled",
+    "enabled",
+    "minAlgoVersion",
+    "normalizationDivisor",
+    "rollingWindowEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityCloudAadPersonalizedThresholds",
+   "fields": [
+    "_analytics",
+    "enableActivitySettings",
+    "enableGlobalSettings",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ActivityImportedStepsIntegration",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "includeInDailyGoal",
+    "showInWorkoutDetails",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivityLiveHrLabs",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "surveyVersion",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivitySentryFeatureFlagTracking",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "featureFlagChangeTracking",
+    "featureFlagEvaluationTracking",
+    "pluginInstrumentation",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ActivitySnacks",
+   "fields": [
+    "_analytics",
+    "bypassBentleyRequirement",
+    "enabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "AlgoexecCloudCva",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "sentrySamplingRate",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "AlgoexecCloudNssa",
+   "fields": [
+    "_analytics",
+    "compressRequest",
+    "compressResponse",
+    "enabled",
+    "maxDeviceClass",
+    "minInputKb",
+    "raceDelay",
+    "sentrySamplingRate",
+    "timeout",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "AlgoexecCloudSleepnetBdi",
+   "fields": [
+    "_analytics",
+    "compressRequest",
+    "compressResponse",
+    "enabled",
+    "raceDelay",
+    "sentrySamplingRate",
+    "timeout",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "AlgoexecCloudSleepnetMoonstone",
+   "fields": [
+    "_analytics",
+    "compressRequest",
+    "compressResponse",
+    "enabled",
+    "raceDelay",
+    "sentrySamplingRate",
+    "timeout",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "AlgoexecCloudWhr",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "sentrySamplingRate",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "CommonDefinitionChecker",
+   "fields": [
+    "dateParam",
+    "durationParam",
+    "enabled",
+    "enumParam",
+    "fixedPointParam",
+    "integerParam",
+    "stringParam",
+    "timestampParam",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ConnectivityDeviceAlert",
+   "fields": [
+    "audio",
+    "audioPackTransfer",
+    "enabled",
+    "light"
+   ]
+  },
+  {
+   "class_name": "ConnectivityPeripheralScanner",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "version",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "CoreTodayMoreTest",
+   "fields": [
+    "_analytics",
+    "alwaysExpands",
+    "enabled",
+    "group",
+    "startDate"
+   ]
+  },
+  {
+   "class_name": "CoreTouRoadblock",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "isBlocking",
+    "isDeferTouDuringWorkoutsEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsRealmToRoomSleep",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "excludedTables",
+    "includedTables",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "DataflowTimeseriesAndroidDataMigrationDryRun",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "migratedTables",
+    "sentrySampleRate",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "DawnSleepInterventionStudy",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "phase",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "FutureOuraLabsWebPrototypes",
+   "fields": [
+    "enabled",
+    "ouraLabsButtonTitle",
+    "ouraLabsSectionTitle",
+    "url"
+   ]
+  },
+  {
+   "class_name": "GreenleafTimers",
+   "fields": [
+    "authenticationTimeoutHours",
+    "consentTimeoutSeconds",
+    "enabled",
+    "foregroundSyncWaitMilliseconds"
+   ]
+  },
+  {
+   "class_name": "HealthBrainHealth",
+   "fields": [
+    "enabled",
+    "ending",
+    "endingDate",
+    "state",
+    "surveyVersion"
+   ]
+  },
+  {
+   "class_name": "HealthSleepWorkItemPipeline",
+   "fields": [
+    "enabled",
+    "orbUploads",
+    "sleepReferenceEnabled",
+    "sleepStagingAlgorithm"
+   ]
+  },
+  {
+   "class_name": "HealthSleepnetApnea",
+   "fields": [
+    "enabled",
+    "minHighFreqSpo2Perc",
+    "orbUploads",
+    "resmedCardVisible",
+    "spo2SimpleInput",
+    "state"
+   ]
+  },
+  {
+   "class_name": "HealthSleepnetSleep",
+   "fields": [
+    "enabled",
+    "orbUploads",
+    "referenceVisible",
+    "state"
+   ]
+  },
+  {
+   "class_name": "HealthSpo2BiasCorrection",
+   "fields": [
+    "cap",
+    "correction",
+    "correctionRangeMax",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "HealthStatelessBedtimeDetection",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "gatedBedtimeDetectionEnabled",
+    "visible",
+    "workItemsEnabled"
+   ]
+  },
+  {
+   "class_name": "HeartHealthNavigation",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "ouraLabsEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicBodyCompositionImport",
+   "fields": [
+    "bodyFatPercentage",
+    "bodyMass",
+    "enabled",
+    "leanBodyMass"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlp1Companion",
+   "fields": [
+    "advanceSettingsEnabled",
+    "advanceSettingsNewBadge",
+    "advisorChatEnabled",
+    "automaticDoseLogging",
+    "configurableTrendGraphsEnabled",
+    "doseLedgerRevampEnabled",
+    "enabled",
+    "smartTagsFeature",
+    "trendGraphsHighlights",
+    "weightLossWins"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlp1SmartTagsGateExperiment",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "group"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlucoseNotificationsV2",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "mealGlucoseResponseReady",
+    "morningTarInsightEnabled",
+    "tarSpikeEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicGlucoseOnboardingTips",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "modalExperimentEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealAutoTagging",
+   "fields": [
+    "_analytics",
+    "alcoholEnabled",
+    "caffeineEnabled",
+    "enabled",
+    "sugarEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealImageAnalysis",
+   "fields": [
+    "daysUsedInPredictions",
+    "enabled",
+    "partner"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealImageShare",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "glucoseSharingEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealInsightAbTest",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "group"
+   ]
+  },
+  {
+   "class_name": "MetabolicMealsFavoritesRecentsUpgrade",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "smallerPressAreaEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMetabolicHub",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "metabolicScoreEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "MetabolicMetabolicHubScoreSync",
+   "fields": [
+    "backfillEnabled",
+    "enabled",
+    "minScoreVersion",
+    "scoreStartDate"
+   ]
+  },
+  {
+   "class_name": "MetabolicOptInCalorieTracking",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "rangeLowerMultiplier",
+    "rangeUpperMultiplier",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "NexusAlgoDailySleep",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "statelessBreathingRate",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerBiomarkersByod",
+   "fields": [
+    "_analytics",
+    "ehrImportEnabled",
+    "ehrResultsVisible",
+    "enabled",
+    "pdfResultsVisible",
+    "pdfUploadEnabled",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerBiomarkersMetabolicBloodPanel",
+   "fields": [
+    "bloodPanelPrice",
+    "bloodPanelRefundFee",
+    "bloodPanelValuePrice",
+    "enabled",
+    "loincVersion",
+    "medicareSchedulingEnabled",
+    "postResultsSurveyCardEnabled",
+    "postResultsSurveyVersion",
+    "questAppointmentLengthMinutes",
+    "rolloutDate"
+   ]
+  },
+  {
+   "class_name": "PartnerEhrImport",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "ontologyVersion",
+    "recordImportTimeLimitMinutes",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PartnerForceUploadWhrOnCompletion",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible",
+    "workoutExportMetricsEnabled"
+   ]
+  },
+  {
+   "class_name": "PartnerHealthPanelsAccessibleOrdering",
+   "fields": [
+    "enabled",
+    "refundFee",
+    "useLocalAddressValidation",
+    "version"
+   ]
+  },
+  {
+   "class_name": "PartnerNaturalCycles",
+   "fields": [
+    "daysInvisible",
+    "enabled",
+    "group",
+    "url"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorActions",
+   "fields": [
+    "_analytics",
+    "addTag",
+    "editBedtime",
+    "editMyProfile",
+    "enabled",
+    "logActivity",
+    "logCuffReadings",
+    "logGlp1Dose",
+    "logMeal",
+    "logPeriod",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorCalendarContext",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "ouraWorkCalendarsAllowed",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAdvisorTtcInsightsLocalization",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "language",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoach",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "kultuMode",
+    "ouraLabsEnabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachDataAnalyst",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "fastMode",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachGlp1InsightsLocalization",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "language",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachVoting",
+   "fields": [
+    "enabled",
+    "experimentName",
+    "expertModelToolName",
+    "labelA",
+    "labelB",
+    "modelKeyA",
+    "modelKeyB",
+    "sampleRate"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAndroidAdvisorChatBlurSupport",
+   "fields": [
+    "backgroundAlpha",
+    "blurRadius",
+    "dimAmount",
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationEvestoneExperiment",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "group"
+   ]
+  },
+  {
+   "class_name": "PersonalisationOnDeviceLlm",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "useCases",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationPersonalizedReadiness",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "mode",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationPromotedStarter",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "starterId",
+    "starterId2",
+    "starterId3",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "PersonalisationRedesignedFabExperience",
+   "fields": [
+    "enabled",
+    "isAdvisorButtonShownInDetailsView",
+    "isAdvisorInputEnabled",
+    "isConversationStartersEnabled",
+    "isCustomizingMenuItemsEnabled",
+    "isShowAdvisorAsOverlayEnabled"
+   ]
+  },
+  {
+   "class_name": "ReadinessKeystone",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "visible",
+    "workItemEnabled"
+   ]
+  },
+  {
+   "class_name": "ReproductiveCactusDiaryStudyEntrypoint",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "variant",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveCactusRegulatoryValues",
+   "fields": [
+    "dateString",
+    "enabled",
+    "udi",
+    "versionNum"
+   ]
+  },
+  {
+   "class_name": "ReproductiveLavandulaStudy",
+   "fields": [
+    "_analytics",
+    "eligibilitySurveyVersion",
+    "enabled",
+    "enrollmentClosed",
+    "enrollmentOpen",
+    "followUpSurveyVersion",
+    "onboardingSurveyVersion",
+    "visible"
+   ]
+  },
+  {
+   "class_name": "ReproductiveOptOutChoiceExperiment",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "group"
+   ]
+  },
+  {
+   "class_name": "WhContextualDetectCdCycleSymptomFeedback",
+   "fields": [
+    "_analytics",
+    "enabled",
+    "isColdStart",
+    "visible"
+   ]
+  }
+ ],
+ "unauthenticated": [
+  {
+   "class_name": "ActivationUnauthenticatedTroubleFindingRing",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityBentleySummitOnboardingUnauthenticated",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "CoreCooperOnboardingUnauthenticated",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "DataflowDocumentsDownloaderV2Unauthenticated",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ExploreCdnSoundscapes",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "FutureArSizing",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PersonalisationAicoachCycleBiometrics",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformMultiRegionHeader",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "PlatformRingSerialSignupFlow",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ReproductivePartialDataDeletionUnauthenticated",
+   "fields": [
+    "enabled"
+   ]
+  },
+  {
+   "class_name": "ConnectivityCompanionDevicePairingUnauthenticated",
+   "fields": [
+    "enabled",
+    "onboardingAssociationEnabled"
+   ]
+  },
+  {
+   "class_name": "PlatformMoiLoginFlow",
+   "fields": [
+    "enabled",
+    "flowVersion"
+   ]
+  }
+ ]
+}

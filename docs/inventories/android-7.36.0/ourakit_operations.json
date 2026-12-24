@@ -1,0 +1,1153 @@
+{
+ "count": 73,
+ "operations": [
+  {
+   "class": "AuthResponse",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "value"
+   ],
+   "methods": [
+    "valueOf",
+    "values",
+    "getValue",
+    "fromValue"
+   ]
+  },
+  {
+   "class": "Authenticate",
+   "superclass": "RingOperation<AuthResponse>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "CheckSleepAnalysis",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    40
+   ],
+   "fields": [
+    "forceSleepAnalysis"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onError",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "DFUActivate",
+   "superclass": "RingOperation<Status>",
+   "request_tags": [
+    43
+   ],
+   "fields": [
+    "applicationId",
+    "crc32",
+    "forceFlags",
+    "rawValue",
+    "value"
+   ],
+   "methods": [
+    "valueOf",
+    "values",
+    "getRawValue",
+    "getRequest",
+    "getRequestTag",
+    "parseResponse",
+    "getValue",
+    "fromValue"
+   ]
+  },
+  {
+   "class": "DFUBlockTransfer",
+   "superclass": "RingOperation<DFUBlockTransferResponse>",
+   "request_tags": [
+    43
+   ],
+   "fields": [
+    "applicationId",
+    "blockIndex",
+    "blockSize",
+    "blockType",
+    "crc32",
+    "dfuPackets",
+    "numPackets",
+    "requestTag",
+    "status",
+    "value"
+   ],
+   "methods": [
+    "equals",
+    "getBlockIndex",
+    "getBlockType",
+    "getStatus",
+    "hashCode",
+    "toString",
+    "getAuxiliaryPackets",
+    "getRequest",
+    "getRequestTag",
+    "parseResponse",
+    "valueOf",
+    "values",
+    "getValue",
+    "fromValue"
+   ]
+  },
+  {
+   "class": "DFUPacket",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "size",
+    "tag"
+   ],
+   "methods": [
+    "getData"
+   ]
+  },
+  {
+   "class": "DFUReset",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    43
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onError",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "DFUStart",
+   "superclass": "RingOperation<DFUStartResponse>",
+   "request_tags": [
+    43
+   ],
+   "fields": [
+    "applicationId",
+    "crc32",
+    "hardwareTypeAndBlockSizeIndex",
+    "imageLength",
+    "requestTag",
+    "startAddress",
+    "version",
+    "blockIndex",
+    "blockType",
+    "status",
+    "value"
+   ],
+   "methods": [
+    "equals",
+    "getBlockIndex",
+    "getBlockType",
+    "getStatus",
+    "hashCode",
+    "toString",
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onError",
+    "parseResponse",
+    "valueOf",
+    "values",
+    "getValue",
+    "fromValue"
+   ]
+  },
+  {
+   "class": "EnableBundling",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    47
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "EnableFlightMode",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    38
+   ],
+   "fields": [
+    "durationLsb",
+    "durationMsb"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onError",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "EncryptedEnvelope",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "bootCount",
+    "envelopeCounter",
+    "keyId",
+    "lastEventTimestampMs"
+   ],
+   "methods": [
+    "getBootCount",
+    "getEnvelopeCounter",
+    "getFrame",
+    "getKeyId",
+    "getLastEventTimestampMs"
+   ]
+  },
+  {
+   "class": "EncryptedEnvelopeKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "toEncryptedEventBatch"
+   ]
+  },
+  {
+   "class": "EncryptedEventBatch",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "bufferId",
+    "bytesRemaining",
+    "envelopes",
+    "eventCount",
+    "problem",
+    "resultCode",
+    "sleepAnalysisProgress"
+   ],
+   "methods": [
+    "getBufferId",
+    "getBytesRemaining",
+    "getEnvelopes",
+    "getEventCount",
+    "getLastEventTimestampMs",
+    "getProblem",
+    "getResultCode",
+    "getSleepAnalysisProgress"
+   ]
+  },
+  {
+   "class": "EntitlementChallenge",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "result"
+   ],
+   "methods": [
+    "getChallenge",
+    "getResult",
+    "toString"
+   ]
+  },
+  {
+   "class": "EntitlementGrant",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "remainingSeconds",
+    "scope"
+   ],
+   "methods": [
+    "equals",
+    "getRemainingSeconds",
+    "getScope",
+    "hashCode",
+    "toString"
+   ]
+  },
+  {
+   "class": "EntitlementOperationsKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "parseEntitlementStatus"
+   ]
+  },
+  {
+   "class": "EntitlementScope",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "value"
+   ],
+   "methods": [
+    "getEntries",
+    "valueOf",
+    "values",
+    "getValue",
+    "fromValue"
+   ]
+  },
+  {
+   "class": "EntitlementStatus",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "grant",
+    "result"
+   ],
+   "methods": [
+    "equals",
+    "getGrant",
+    "getResult",
+    "hashCode",
+    "toString"
+   ]
+  },
+  {
+   "class": "ExtGetEvent",
+   "superclass": "RingOperation<q7e>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "bufferId",
+    "currentEnvelopeExpectedBytes",
+    "currentEnvelopeReceivedBytes",
+    "envelopeAccumulator",
+    "eventStartTimestampMs",
+    "maxEventsToGet",
+    "rawBuffer",
+    "requestTag",
+    "timeout"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "getTimeout",
+    "onError",
+    "onStarted",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetAuthNonce",
+   "superclass": "RingOperation<byte",
+   "request_tags": [
+    47
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetBatteryLevel",
+   "superclass": "RingOperation<ti3>",
+   "request_tags": [
+    12
+   ],
+   "fields": [
+    "deviceSerialNumber",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onError",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetCapabilities",
+   "superclass": "RingOperation<Map<FeatureCapabilityId, ? extends Integer>>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "capabilities",
+    "currentPageRequest",
+    "expectedPageCount",
+    "numericCapabilities",
+    "requestTag",
+    "requireCompleteReport"
+   ],
+   "methods": [
+    "getCapabilityVersions",
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetDutyCycledAdvDutyCycle",
+   "superclass": "RingOperation<vub>",
+   "request_tags": [
+    47
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetDutyCycledAdvInfo",
+   "superclass": "RingOperation<wub>",
+   "request_tags": [
+    47
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetEntitlementChallenge",
+   "superclass": "SecurityApiOperation<EntitlementChallenge>",
+   "request_tags": [],
+   "fields": [
+    "logPayload"
+   ],
+   "methods": [
+    "getLogPayload",
+    "getPayload",
+    "parseConfirmation"
+   ]
+  },
+  {
+   "class": "GetEntitlementStatus",
+   "superclass": "SecurityApiOperation<EntitlementStatus>",
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "getPayload",
+    "parseConfirmation"
+   ]
+  },
+  {
+   "class": "GetEvent",
+   "superclass": "RingOperation<q7e>",
+   "request_tags": [
+    16
+   ],
+   "fields": [
+    "eventStartTimestamp",
+    "maxEventsToGet",
+    "requestTag",
+    "timeout"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "getTimeout",
+    "onError",
+    "onStarted",
+    "parseResponse",
+    "run"
+   ]
+  },
+  {
+   "class": "GetFeatureLatestValues",
+   "superclass": "RingOperation<tad>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "featureCapabilityId",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetFeatureParam",
+   "superclass": "RingOperation<t7e>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "featureCapabilityId",
+    "paramId",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetFeatureStatus",
+   "superclass": "RingOperation<sbd>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "featureCapabilityId",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetFirmwareVersion",
+   "superclass": "RingOperation<lhd>",
+   "request_tags": [
+    8
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onStarted",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetHrBroadcastingInfo",
+   "superclass": "RingOperation<tkg>",
+   "request_tags": [
+    47
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetProductInfo",
+   "superclass": "RingOperation<swp>",
+   "request_tags": [
+    24
+   ],
+   "fields": [
+    "currentRequest",
+    "hardwareId",
+    "isGandalfOrNewer",
+    "serialNumber"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onError",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "GetProductInfoKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "fromAstonCode",
+    "fromAstonColor",
+    "fromBentleyCode",
+    "fromBentleyColor",
+    "fromCooperCode",
+    "fromCooperColor",
+    "fromFrodoString",
+    "fromGen4Code",
+    "fromGen4Color",
+    "fromId",
+    "fromOldCode",
+    "fromProtoCode",
+    "fromProtoColor"
+   ]
+  },
+  {
+   "class": "InvalidEncryptedEnvelopeException",
+   "superclass": "IllegalArgumentException",
+   "request_tags": [],
+   "fields": [],
+   "methods": []
+  },
+  {
+   "class": "OperationCallback",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "invoke",
+    "onComplete",
+    "onError"
+   ]
+  },
+  {
+   "class": "RDataClear",
+   "superclass": "RingOperation<rnq>",
+   "request_tags": [
+    3
+   ],
+   "fields": [
+    "timeout"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "getTimeout",
+    "parseResponse",
+    "subtag"
+   ]
+  },
+  {
+   "class": "RDataOperationSupport",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "isConfirmationFor"
+   ]
+  },
+  {
+   "class": "RDataStop",
+   "superclass": "RingOperation<rnq>",
+   "request_tags": [
+    3
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse",
+    "subtag"
+   ]
+  },
+  {
+   "class": "ResetMemory",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    26
+   ],
+   "fields": [
+    "TIMEOUT",
+    "bleFactoryReset",
+    "checkResetAllowed",
+    "requestTag",
+    "timeout"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "getTimeout",
+    "onCompleted",
+    "onError",
+    "parseResponse",
+    "tryStartRequest",
+    "m6191getTIMEOUTUwyO8pc"
+   ]
+  },
+  {
+   "class": "RingHistoryEvent",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "invoke"
+   ]
+  },
+  {
+   "class": "RingHistoryEventIllegalArgumentException",
+   "superclass": "IllegalArgumentException",
+   "request_tags": [],
+   "fields": [],
+   "methods": []
+  },
+  {
+   "class": "RingHistoryEventSuspiciousTimestampException",
+   "superclass": "IllegalArgumentException",
+   "request_tags": [],
+   "fields": [],
+   "methods": []
+  },
+  {
+   "class": "RingMode",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "value"
+   ],
+   "methods": [
+    "valueOf",
+    "values",
+    "getValue"
+   ]
+  },
+  {
+   "class": "RingOperation",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "callback",
+    "cancellationPending",
+    "chargerDfuLease",
+    "completion",
+    "logPayload",
+    "processor",
+    "requestInFlight",
+    "timeout"
+   ],
+   "methods": [
+    "cancel",
+    "getAuxiliaryPackets",
+    "getChargerDfuLease",
+    "getCompletion",
+    "getLogPayload",
+    "getProcessor",
+    "getRequest",
+    "getRequestTag",
+    "getTimeout",
+    "onCompleted",
+    "onError",
+    "parseResponse",
+    "parseResponseBytes",
+    "setCallback",
+    "tryStartRequest",
+    "isAuthFailureInd",
+    "onCanceled",
+    "onStarted"
+   ]
+  },
+  {
+   "class": "RingOperationKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "isTerminated"
+   ]
+  },
+  {
+   "class": "RunSelfTest",
+   "superclass": "RingOperation<e4o>",
+   "request_tags": [
+    10
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onError",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SecurityApiOperation",
+   "superclass": null,
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "confirmationTag",
+    "extendedTag",
+    "timeout"
+   ],
+   "methods": [
+    "getPayload",
+    "getRequest",
+    "getRequestTag",
+    "getTimeout",
+    "parseConfirmation",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SecurityApiOperationKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "isSecretSecurityApiConfirmation"
+   ]
+  },
+  {
+   "class": "SecurityApiResult",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "value"
+   ],
+   "methods": [
+    "getEntries",
+    "valueOf",
+    "values",
+    "getValue",
+    "fromValue"
+   ]
+  },
+  {
+   "class": "SecurityApiTags",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "getSECRET_CONFIRMATIONS"
+   ]
+  },
+  {
+   "class": "SetAuthKey",
+   "superclass": "RingOperation<Byte>",
+   "request_tags": [
+    36
+   ],
+   "fields": [
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onError",
+    "parseResponse",
+    "authKeyRingException"
+   ]
+  },
+  {
+   "class": "SetBleMode",
+   "superclass": "RingOperation<Byte>",
+   "request_tags": [
+    22
+   ],
+   "fields": [
+    "bleMode"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SetFeatureMode",
+   "superclass": "RingOperation<FeatureRequestResult>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "featureCapabilityId",
+    "featureMode",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SetFeatureParameters",
+   "superclass": null,
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "featureCapabilityId",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SetFeatureParametersKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "to2ByteArray"
+   ]
+  },
+  {
+   "class": "SetFeatureParametersWithResult",
+   "superclass": "RingOperation<FeatureRequestResult>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "featureCapabilityId",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SetFeatureParametersWithResultKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "packTriggerTiming",
+    "putU24"
+   ]
+  },
+  {
+   "class": "SetFeatureSubscription",
+   "superclass": "RingOperation<FeatureRequestResult>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "featureCapabilityId",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SetManufacturingInfo",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    55
+   ],
+   "fields": [
+    "offset",
+    "requestTag",
+    "size",
+    "type"
+   ],
+   "methods": [
+    "valueOf",
+    "values",
+    "getData",
+    "getRequest",
+    "getRequestTag",
+    "onCanceled",
+    "onCompleted",
+    "onError",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SetNotification",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    28
+   ],
+   "fields": [
+    "notifications",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onError",
+    "parseResponse",
+    "allNotifications"
+   ]
+  },
+  {
+   "class": "SetRealtimeMeasurements",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    6
+   ],
+   "fields": [
+    "data"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SetRealtimeMeasurementsKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "toHexString"
+   ]
+  },
+  {
+   "class": "SetRingChargingStatusSubscription",
+   "superclass": "RingOperation<RingChargingStatusSubscriptionResult>",
+   "request_tags": [
+    47
+   ],
+   "fields": [
+    "enabled",
+    "timeout"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "getTimeout",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SetRingMode",
+   "superclass": "RingOperation<Integer>",
+   "request_tags": [
+    49
+   ],
+   "fields": [
+    "mode",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCanceled",
+    "onCompleted",
+    "onError",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SetRingModeKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "getLogString"
+   ]
+  },
+  {
+   "class": "SingleSubjectCallback",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "done",
+    "subject"
+   ],
+   "methods": [
+    "onComplete",
+    "onError"
+   ]
+  },
+  {
+   "class": "SplitBatch",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [
+    "envelopes",
+    "problem"
+   ],
+   "methods": [
+    "getEnvelopes",
+    "getProblem"
+   ]
+  },
+  {
+   "class": "StartFwUpdate",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    14
+   ],
+   "fields": [
+    "flags"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCanceled",
+    "onCompleted",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SubmitEntitlementToken",
+   "superclass": "SecurityApiOperation<EntitlementStatus>",
+   "request_tags": [],
+   "fields": [
+    "logPayload"
+   ],
+   "methods": [
+    "getLogPayload",
+    "getPayload",
+    "parseConfirmation"
+   ]
+  },
+  {
+   "class": "SyncManufacturingInfo",
+   "superclass": "RingOperation<Boolean>",
+   "request_tags": [
+    57
+   ],
+   "fields": [],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCanceled",
+    "onCompleted",
+    "onError",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "SyncTime",
+   "superclass": "RingOperation<byte",
+   "request_tags": [
+    18
+   ],
+   "fields": [
+    "forceSyncFlag",
+    "requestTag"
+   ],
+   "methods": [
+    "getRequest",
+    "getRequestTag",
+    "onCompleted",
+    "onError",
+    "onStarted",
+    "parseResponse"
+   ]
+  },
+  {
+   "class": "UIntExtKt",
+   "superclass": null,
+   "request_tags": [],
+   "fields": [],
+   "methods": [
+    "getUnsignedInt",
+    "getUnsignedShort",
+    "putUnsignedInt"
+   ]
+  }
+ ]
+}

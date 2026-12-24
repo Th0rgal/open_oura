@@ -74,6 +74,7 @@ State-changing and destructive commands are hidden behind `--include-state` and
   the protocol command reference (requests, responses, auth, features), Ring 3.
 - [`docs/android-app-reversing.md`](docs/android-app-reversing.md): app internals,
   BLE constants, the auth operations, key generation, and nonce encryption.
+- [`docs/android-7.36.0-app-inventory.md`](docs/android-7.36.0-app-inventory.md): static 7.36.0 app inventory (70 `RingEventType` tags, `FeatureCapabilityId` values, event parser message fields, Realm model keys, feature flags, operations).
 - [`docs/data-recovery-map.md`](docs/data-recovery-map.md): what the ring emits vs
   what only the cloud computes.
 - [`docs/sync-orchestration.md`](docs/sync-orchestration.md): when and how the app
