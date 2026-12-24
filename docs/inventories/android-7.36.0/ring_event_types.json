@@ -1,0 +1,356 @@
+{
+ "source_class": "com.ouraring.ringeventparser.data.RingEventType",
+ "count": 70,
+ "events": [
+  {
+   "name": "API_RING_START_IND",
+   "tag": 65,
+   "tag_hex": "0x41"
+  },
+  {
+   "name": "API_TIME_SYNC_IND",
+   "tag": 66,
+   "tag_hex": "0x42"
+  },
+  {
+   "name": "API_DEBUG_EVENT_IND",
+   "tag": 67,
+   "tag_hex": "0x43"
+  },
+  {
+   "name": "API_IBI_EVENT",
+   "tag": 68,
+   "tag_hex": "0x44"
+  },
+  {
+   "name": "API_STATE_CHANGE_IND",
+   "tag": 69,
+   "tag_hex": "0x45"
+  },
+  {
+   "name": "API_TEMP_EVENT",
+   "tag": 70,
+   "tag_hex": "0x46"
+  },
+  {
+   "name": "API_MOTION_EVENT",
+   "tag": 71,
+   "tag_hex": "0x47"
+  },
+  {
+   "name": "API_SLEEP_PERIOD_INFO",
+   "tag": 72,
+   "tag_hex": "0x48"
+  },
+  {
+   "name": "API_SLEEP_SUMMARY_1",
+   "tag": 73,
+   "tag_hex": "0x49"
+  },
+  {
+   "name": "API_PPG_AMPLITUDE_IND",
+   "tag": 74,
+   "tag_hex": "0x4A"
+  },
+  {
+   "name": "API_SLEEP_PHASE_INFO",
+   "tag": 75,
+   "tag_hex": "0x4B"
+  },
+  {
+   "name": "API_SLEEP_SUMMARY_2",
+   "tag": 76,
+   "tag_hex": "0x4C"
+  },
+  {
+   "name": "API_RING_SLEEP_FEATURE_INFO",
+   "tag": 77,
+   "tag_hex": "0x4D"
+  },
+  {
+   "name": "API_SLEEP_PHASE_DETAILS",
+   "tag": 78,
+   "tag_hex": "0x4E"
+  },
+  {
+   "name": "API_SLEEP_SUMMARY_3",
+   "tag": 79,
+   "tag_hex": "0x4F"
+  },
+  {
+   "name": "API_ACTIVITY_INFO",
+   "tag": 80,
+   "tag_hex": "0x50"
+  },
+  {
+   "name": "API_ACTIVITY_SUMMARY_1",
+   "tag": 81,
+   "tag_hex": "0x51"
+  },
+  {
+   "name": "API_ACTIVITY_SUMMARY_2",
+   "tag": 82,
+   "tag_hex": "0x52"
+  },
+  {
+   "name": "API_WEAR_EVENT",
+   "tag": 83,
+   "tag_hex": "0x53"
+  },
+  {
+   "name": "API_RECOVERY_SUMMARY",
+   "tag": 84,
+   "tag_hex": "0x54"
+  },
+  {
+   "name": "API_SLEEP_HR",
+   "tag": 85,
+   "tag_hex": "0x55"
+  },
+  {
+   "name": "API_ALERT_EVENT",
+   "tag": 86,
+   "tag_hex": "0x56"
+  },
+  {
+   "name": "API_RING_SLEEP_FEATURE_INFO_2",
+   "tag": 87,
+   "tag_hex": "0x57"
+  },
+  {
+   "name": "API_SLEEP_SUMMARY_4",
+   "tag": 88,
+   "tag_hex": "0x58"
+  },
+  {
+   "name": "API_VESTA_EVENT",
+   "tag": 89,
+   "tag_hex": "0x59"
+  },
+  {
+   "name": "API_SLEEP_PHASE_DATA",
+   "tag": 90,
+   "tag_hex": "0x5A"
+  },
+  {
+   "name": "API_BLE_CONNECTION_IND",
+   "tag": 91,
+   "tag_hex": "0x5B"
+  },
+  {
+   "name": "API_USER_INFO",
+   "tag": 92,
+   "tag_hex": "0x5C"
+  },
+  {
+   "name": "API_HRV_EVENT",
+   "tag": 93,
+   "tag_hex": "0x5D"
+  },
+  {
+   "name": "API_SELFTEST_EVENT",
+   "tag": 94,
+   "tag_hex": "0x5E"
+  },
+  {
+   "name": "API_RAW_ACM_EVENT",
+   "tag": 95,
+   "tag_hex": "0x5F"
+  },
+  {
+   "name": "API_IBI_AND_AMPLITUDE_EVENT",
+   "tag": 96,
+   "tag_hex": "0x60"
+  },
+  {
+   "name": "API_DEBUG_DATA",
+   "tag": 97,
+   "tag_hex": "0x61"
+  },
+  {
+   "name": "API_ON_DEMAND_MEAS",
+   "tag": 98,
+   "tag_hex": "0x62"
+  },
+  {
+   "name": "API_PPG_PEAK_EVENT",
+   "tag": 99,
+   "tag_hex": "0x63"
+  },
+  {
+   "name": "API_RAW_PPG_EVENT",
+   "tag": 100,
+   "tag_hex": "0x64"
+  },
+  {
+   "name": "API_ON_DEMAND_SESSION",
+   "tag": 101,
+   "tag_hex": "0x65"
+  },
+  {
+   "name": "API_ON_DEMAND_MOTION",
+   "tag": 102,
+   "tag_hex": "0x66"
+  },
+  {
+   "name": "API_RAW_PPG_SUMMARY",
+   "tag": 103,
+   "tag_hex": "0x67"
+  },
+  {
+   "name": "API_RAW_PPG_DATA",
+   "tag": 104,
+   "tag_hex": "0x68"
+  },
+  {
+   "name": "API_TEMP_PERIOD",
+   "tag": 105,
+   "tag_hex": "0x69"
+  },
+  {
+   "name": "API_SLEEP_PERIOD_INFO_2",
+   "tag": 106,
+   "tag_hex": "0x6A"
+  },
+  {
+   "name": "API_MOTION_PERIOD",
+   "tag": 107,
+   "tag_hex": "0x6B"
+  },
+  {
+   "name": "API_FEATURE_SESSION",
+   "tag": 108,
+   "tag_hex": "0x6C"
+  },
+  {
+   "name": "API_MEAS_QUALITY_EVENT",
+   "tag": 109,
+   "tag_hex": "0x6D"
+  },
+  {
+   "name": "API_SPO2_IBI_AND_AMPLITUDE_EVENT",
+   "tag": 110,
+   "tag_hex": "0x6E"
+  },
+  {
+   "name": "API_SPO2_EVENT",
+   "tag": 111,
+   "tag_hex": "0x6F"
+  },
+  {
+   "name": "API_SPO2_SMOOTHED_EVENT",
+   "tag": 112,
+   "tag_hex": "0x70"
+  },
+  {
+   "name": "API_GREEN_IBI_AND_AMP_EVENT",
+   "tag": 113,
+   "tag_hex": "0x71"
+  },
+  {
+   "name": "API_SLEEP_ACM_PERIOD",
+   "tag": 114,
+   "tag_hex": "0x72"
+  },
+  {
+   "name": "API_EHR_TRACE_EVENT",
+   "tag": 115,
+   "tag_hex": "0x73"
+  },
+  {
+   "name": "API_EHR_ACM_INTENSITY_EVENT",
+   "tag": 116,
+   "tag_hex": "0x74"
+  },
+  {
+   "name": "API_SLEEP_TEMP_EVENT",
+   "tag": 117,
+   "tag_hex": "0x75"
+  },
+  {
+   "name": "API_BEDTIME_PERIOD",
+   "tag": 118,
+   "tag_hex": "0x76"
+  },
+  {
+   "name": "API_SPO2_DC_EVENT",
+   "tag": 119,
+   "tag_hex": "0x77"
+  },
+  {
+   "name": "API_SELFTEST_DATA_EVENT",
+   "tag": 121,
+   "tag_hex": "0x79"
+  },
+  {
+   "name": "API_TAG_EVENT",
+   "tag": 122,
+   "tag_hex": "0x7A"
+  },
+  {
+   "name": "API_REAL_STEP_EVENT_FEATURE_ONE",
+   "tag": 126,
+   "tag_hex": "0x7E"
+  },
+  {
+   "name": "API_REAL_STEP_EVENT_FEATURE_TWO",
+   "tag": 127,
+   "tag_hex": "0x7F"
+  },
+  {
+   "name": "API_GREEN_IBI_QUALITY_EVENT",
+   "tag": 128,
+   "tag_hex": "0x80"
+  },
+  {
+   "name": "API_CVA_RAW_PPG_DATA",
+   "tag": 129,
+   "tag_hex": "0x81"
+  },
+  {
+   "name": "API_SCAN_START",
+   "tag": 130,
+   "tag_hex": "0x82"
+  },
+  {
+   "name": "API_SCAN_END",
+   "tag": 131,
+   "tag_hex": "0x83"
+  },
+  {
+   "name": "API_AMBIENT_EVENT",
+   "tag": 132,
+   "tag_hex": "0x84"
+  },
+  {
+   "name": "API_TIME_SYNC_IND_SKIPPED",
+   "tag": 133,
+   "tag_hex": "0x85"
+  },
+  {
+   "name": "API_AOHR_EVENT",
+   "tag": 134,
+   "tag_hex": "0x86"
+  },
+  {
+   "name": "API_ATLAS_METADATA",
+   "tag": 135,
+   "tag_hex": "0x87"
+  },
+  {
+   "name": "API_ATLAS_RAW_BIOZ_DATA",
+   "tag": 136,
+   "tag_hex": "0x88"
+  },
+  {
+   "name": "API_SPO2_R_PI_EVENT",
+   "tag": 139,
+   "tag_hex": "0x8B"
+  },
+  {
+   "name": "API_VESTA_RAW_DATA",
+   "tag": 140,
+   "tag_hex": "0x8C"
+  }
+ ]
+}

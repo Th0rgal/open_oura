@@ -1,0 +1,6127 @@
+{
+ "source_class": "com.ouraring.ringeventparser.Ringeventparser",
+ "count": 176,
+ "messages": [
+  {
+   "name": "DebugDataChargerLinkParams",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "communication_window",
+     "number": 2
+    },
+    {
+     "field": "charging_window",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "LinkParams",
+   "fields": [
+    {
+     "field": "min_mv",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "max_mv",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "avg_mv",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "boost_level",
+     "number": 4,
+     "getter_type": "int"
+    },
+    {
+     "field": "fg_current",
+     "number": 5,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "DebugDataChargerSelfTestResults",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "passed_self_test_mask",
+     "number": 2
+    },
+    {
+     "field": "failed_self_test_mask",
+     "number": 3
+    },
+    {
+     "field": "comm_uart_details",
+     "number": 4
+    },
+    {
+     "field": "coil_control_details",
+     "number": 5
+    },
+    {
+     "field": "usb_voltage_details",
+     "number": 6
+    },
+    {
+     "field": "supply_details",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "CoilControlDetails",
+   "fields": [
+    {
+     "field": "self_test_result",
+     "number": 1,
+     "getter_type": "SelfTestStatus"
+    },
+    {
+     "field": "pin_vboost_en",
+     "number": 2,
+     "getter_type": "PinStatus"
+    },
+    {
+     "field": "pin_coil_switch",
+     "number": 3,
+     "getter_type": "PinStatus"
+    },
+    {
+     "field": "pin_rsense_bypass",
+     "number": 4,
+     "getter_type": "PinStatus"
+    },
+    {
+     "field": "pin_vboost_pwm",
+     "number": 5,
+     "getter_type": "PinStatus"
+    },
+    {
+     "field": "bps_0_cs_0_vboost_0_voltages",
+     "number": 6,
+     "getter_type": "PinVoltages"
+    },
+    {
+     "field": "bps_1_cs_0_vboost_0_voltages",
+     "number": 7,
+     "getter_type": "PinVoltages"
+    },
+    {
+     "field": "bps_1_cs_1_vboost_1_voltages",
+     "number": 8,
+     "getter_type": "PinVoltages"
+    },
+    {
+     "field": "bps_0_cs_1_vboost_1_voltages",
+     "number": 9,
+     "getter_type": "PinVoltages"
+    },
+    {
+     "field": "bps_0_cs_1_vboost_2_voltages",
+     "number": 10,
+     "getter_type": "PinVoltages"
+    }
+   ]
+  },
+  {
+   "name": "IndCommUartDetails",
+   "fields": [
+    {
+     "field": "self_test_result",
+     "number": 1,
+     "getter_type": "SelfTestStatus"
+    },
+    {
+     "field": "vboost_ctrl",
+     "number": 2,
+     "getter_type": "PinStatus"
+    },
+    {
+     "field": "comm_uart_tx",
+     "number": 3,
+     "getter_type": "PinStatus"
+    },
+    {
+     "field": "comm_uart_rx",
+     "number": 4,
+     "getter_type": "PinStatus"
+    },
+    {
+     "field": "comm_uart_rx_adc_out",
+     "number": 5,
+     "getter_type": "PinStatus"
+    }
+   ]
+  },
+  {
+   "name": "PinVoltages",
+   "fields": [
+    {
+     "field": "i_sense_p_mv",
+     "number": 1,
+     "getter_type": "float"
+    },
+    {
+     "field": "i_sense_n_mv",
+     "number": 2,
+     "getter_type": "float"
+    }
+   ]
+  },
+  {
+   "name": "SupplyDetails",
+   "fields": [
+    {
+     "field": "self_test_result",
+     "number": 1,
+     "getter_type": "SelfTestStatus"
+    },
+    {
+     "field": "current_vdd_supply_mask",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "fail_vdd_supply_mask",
+     "number": 3,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "UsbVoltageDetails",
+   "fields": [
+    {
+     "field": "self_test_result",
+     "number": 1,
+     "getter_type": "SelfTestStatus"
+    },
+    {
+     "field": "five_volts_in_p_mv",
+     "number": 2,
+     "getter_type": "float"
+    },
+    {
+     "field": "five_volts_out_n_mv",
+     "number": 3,
+     "getter_type": "float"
+    }
+   ]
+  },
+  {
+   "name": "ActivityInfoEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "step_count",
+     "number": 2
+    },
+    {
+     "field": "met_level1",
+     "number": 3
+    },
+    {
+     "field": "met_level2",
+     "number": 4
+    },
+    {
+     "field": "met_level3",
+     "number": 5
+    },
+    {
+     "field": "met_level4",
+     "number": 6
+    },
+    {
+     "field": "met_level5",
+     "number": 7
+    },
+    {
+     "field": "met_level6",
+     "number": 8
+    },
+    {
+     "field": "met_level7",
+     "number": 9
+    },
+    {
+     "field": "met_level8",
+     "number": 10
+    },
+    {
+     "field": "met_level9",
+     "number": 11
+    },
+    {
+     "field": "met_level10",
+     "number": 12
+    },
+    {
+     "field": "met_level11",
+     "number": 13
+    },
+    {
+     "field": "met_level12",
+     "number": 14
+    },
+    {
+     "field": "met_level13",
+     "number": 15
+    }
+   ]
+  },
+  {
+   "name": "AddActivity",
+   "fields": [
+    {
+     "field": "timestamp_ms_activity_start",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "timestamp_ms_activity_end",
+     "number": 2,
+     "getter_type": "long"
+    },
+    {
+     "field": "origin",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "activity_uuid",
+     "number": 4,
+     "getter_type": "ByteString"
+    },
+    {
+     "field": "activity_type",
+     "number": 5,
+     "getter_type": "int"
+    },
+    {
+     "field": "intensity",
+     "number": 6,
+     "getter_type": "int"
+    },
+    {
+     "field": "label",
+     "number": 7,
+     "getter_type": "String"
+    },
+    {
+     "field": "active_energy",
+     "number": 8,
+     "getter_type": "int"
+    },
+    {
+     "field": "total_distance",
+     "number": 9,
+     "getter_type": "int"
+    },
+    {
+     "field": "swimming_stroke_count",
+     "number": 10,
+     "getter_type": "int"
+    },
+    {
+     "field": "healthkit_source_info",
+     "number": 11,
+     "getter_type": "ByteString"
+    }
+   ]
+  },
+  {
+   "name": "AlertEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "alert_type",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "AmbientEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "value",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "AohrEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "bpm",
+     "number": 2
+    },
+    {
+     "field": "quality",
+     "number": 3
+    },
+    {
+     "field": "algorithm_type",
+     "number": 4
+    },
+    {
+     "field": "sample_interval_ms",
+     "number": 5
+    },
+    {
+     "field": "delay_samples",
+     "number": 6
+    },
+    {
+     "field": "sample_count",
+     "number": 7
+    },
+    {
+     "field": "motion_class",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "name": "AohrSession_v1",
+   "fields": [
+    {
+     "field": "feature_version",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "algorithm_mode",
+     "number": 2,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "AtlasData",
+   "fields": [
+    {
+     "field": "measurement",
+     "number": 1
+    },
+    {
+     "field": "status_events",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "AtlasMeasurement",
+   "fields": [
+    {
+     "field": "feature_session_start_time_ms",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "timestamp_diff_ms",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "stream_index",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "sensor_type",
+     "number": 4,
+     "getter_type": "AtlasSensorType"
+    },
+    {
+     "field": "channel_id",
+     "number": 5,
+     "getter_type": "int"
+    },
+    {
+     "field": "sample_rate",
+     "number": 6,
+     "getter_type": "int"
+    },
+    {
+     "field": "channel_count",
+     "number": 7,
+     "getter_type": "int"
+    },
+    {
+     "field": "sample_values",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "name": "AtlasMetadata",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "feature_session_start_time_ms",
+     "number": 2,
+     "getter_type": "long"
+    },
+    {
+     "field": "stream_index",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "sensor_type",
+     "number": 4,
+     "getter_type": "AtlasSensorType"
+    },
+    {
+     "field": "channel_id",
+     "number": 5,
+     "getter_type": "int"
+    },
+    {
+     "field": "sample_rate",
+     "number": 6,
+     "getter_type": "int"
+    },
+    {
+     "field": "channel_count",
+     "number": 7,
+     "getter_type": "int"
+    },
+    {
+     "field": "raw_data_index",
+     "number": 8,
+     "getter_type": "int"
+    },
+    {
+     "field": "timestamp_diff_ms",
+     "number": 9,
+     "getter_type": "int"
+    },
+    {
+     "field": "subtype",
+     "number": 10,
+     "getter_type": "AtlasMetadataSubtype"
+    },
+    {
+     "field": "config_index",
+     "number": 11,
+     "getter_type": "int"
+    },
+    {
+     "field": "frame_count",
+     "number": 12,
+     "getter_type": "int"
+    },
+    {
+     "field": "end_ts_ms_from_session",
+     "number": 13,
+     "getter_type": "int"
+    },
+    {
+     "field": "status_code",
+     "number": 14,
+     "getter_type": "AtlasStatusCode"
+    },
+    {
+     "field": "status_ts_ms_from_session",
+     "number": 15,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "AtlasRawData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "feature_session_start_time_ms",
+     "number": 2,
+     "getter_type": "long"
+    },
+    {
+     "field": "stream_index",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "sensor_type",
+     "number": 4,
+     "getter_type": "AtlasSensorType"
+    },
+    {
+     "field": "channel_id",
+     "number": 5,
+     "getter_type": "int"
+    },
+    {
+     "field": "sample_rate",
+     "number": 6,
+     "getter_type": "int"
+    },
+    {
+     "field": "channel_count",
+     "number": 7,
+     "getter_type": "int"
+    },
+    {
+     "field": "sample_values",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "name": "AtlasSample",
+   "fields": [
+    {
+     "field": "timestamp_ms",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "sample_value",
+     "number": 2,
+     "getter_type": "float"
+    }
+   ]
+  },
+  {
+   "name": "AtlasSession_v1",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "Version"
+    },
+    {
+     "field": "measurement_start_index",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "measurement_count",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "status_event_start_index",
+     "number": 4,
+     "getter_type": "int"
+    },
+    {
+     "field": "status_event_count",
+     "number": 5,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "AtlasStatusEvent",
+   "fields": [
+    {
+     "field": "timestamp_ms",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "status",
+     "number": 2,
+     "getter_type": "AtlasStatusCode"
+    }
+   ]
+  },
+  {
+   "name": "BedtimePeriod",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "bedtime_start",
+     "number": 2
+    },
+    {
+     "field": "bedtime_end",
+     "number": 3
+    },
+    {
+     "field": "start_timezone_seconds",
+     "number": 4
+    },
+    {
+     "field": "end_timezone_seconds",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "BleConnectionIndConnected",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "peer_addr_type",
+     "number": 2
+    },
+    {
+     "field": "peer_addr",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "BleConnectionIndConnectedExtended",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "peer_addr_type",
+     "number": 2
+    },
+    {
+     "field": "peer_addr",
+     "number": 3
+    },
+    {
+     "field": "connection_handle",
+     "number": 4
+    },
+    {
+     "field": "non_bonded_connection_allowed",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "BleConnectionIndDisconnected",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "average_rssi",
+     "number": 2
+    },
+    {
+     "field": "min_rssi",
+     "number": 3
+    },
+    {
+     "field": "max_rssi",
+     "number": 4
+    },
+    {
+     "field": "sample_count",
+     "number": 5
+    },
+    {
+     "field": "seconds_in_foreground_mode",
+     "number": 6
+    },
+    {
+     "field": "seconds_in_background_mode",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "BleConnectionIndDisconnectedExtended",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "average_rssi",
+     "number": 2
+    },
+    {
+     "field": "seconds_in_foreground_mode",
+     "number": 3
+    },
+    {
+     "field": "seconds_in_background_mode",
+     "number": 4
+    },
+    {
+     "field": "disconnect_reason",
+     "number": 5
+    },
+    {
+     "field": "info_bitfield",
+     "number": 6
+    },
+    {
+     "field": "info_bitfield_b0_event_sync_in_progress",
+     "number": 7
+    },
+    {
+     "field": "info_bitfield_b1_tx_phy",
+     "number": 8
+    },
+    {
+     "field": "info_bitfield_b2_rx_phy",
+     "number": 9
+    },
+    {
+     "field": "info_bitfield_b3_link_encrypted",
+     "number": 10
+    },
+    {
+     "field": "info_bitfield_b4_ble_mode",
+     "number": 11
+    },
+    {
+     "field": "parameter_update_state",
+     "number": 12
+    },
+    {
+     "field": "time_last_parameter_update",
+     "number": 13
+    }
+   ]
+  },
+  {
+   "name": "BleConnectionIndDisconnectedExtended2",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "tx_packet_size",
+     "number": 2
+    },
+    {
+     "field": "rx_packet_size",
+     "number": 3
+    },
+    {
+     "field": "tx_byte_count",
+     "number": 4
+    },
+    {
+     "field": "rx_byte_count",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "BleConnectionIndDisconnectedExtendedLinkQuality",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "connection_event_count",
+     "number": 2
+    },
+    {
+     "field": "crc_error",
+     "number": 3
+    },
+    {
+     "field": "retransmissions",
+     "number": 4
+    },
+    {
+     "field": "missed_connection_events",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "BleConnectionIndRemoteInfo",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ll_version",
+     "number": 2
+    },
+    {
+     "field": "manufacturer_id",
+     "number": 3
+    },
+    {
+     "field": "subversion",
+     "number": 4
+    },
+    {
+     "field": "le_features",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "CorruptionLogEntry",
+   "fields": [
+    {
+     "field": "corruption_start_offset",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "corruption_end_offset",
+     "number": 2,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "CvaPpgSamplerSession_v1",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "Version"
+    },
+    {
+     "field": "sample_rate_hz",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "meas_averaging",
+     "number": 3,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "CvaRawPpgData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "feature_session_start_time_ms",
+     "number": 2,
+     "getter_type": "long"
+    },
+    {
+     "field": "sample_values",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "DaytimeHrSession_v1",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "Version"
+    }
+   ]
+  },
+  {
+   "name": "DaytimeHrSession_v4",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "Version"
+    },
+    {
+     "field": "meditation",
+     "number": 2,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "DebugDataAcmConfigurationChanged",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "accelerometer_mode",
+     "number": 2
+    },
+    {
+     "field": "accelerometer_odr",
+     "number": 3
+    },
+    {
+     "field": "accelerometer_range",
+     "number": 4
+    },
+    {
+     "field": "gyroscope_odr",
+     "number": 5
+    },
+    {
+     "field": "gyroscope_range",
+     "number": 6
+    },
+    {
+     "field": "accelerator_enabled_event_mask",
+     "number": 7
+    },
+    {
+     "field": "requested_fifo_sample_depth",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "name": "DebugDataAfePpgSettings",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ppg_parameter_struct_size",
+     "number": 2
+    },
+    {
+     "field": "first_ppg_parameters",
+     "number": 3
+    },
+    {
+     "field": "second_ppg_parameters",
+     "number": 4
+    },
+    {
+     "field": "third_ppg_parameters",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataAfeSettingsData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "data_type",
+     "number": 2
+    },
+    {
+     "field": "sensor",
+     "number": 3
+    },
+    {
+     "field": "sample_interval_us",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataAfeStatisticsValues",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "total_measurement_count",
+     "number": 2
+    },
+    {
+     "field": "led_0_measurement_count",
+     "number": 3
+    },
+    {
+     "field": "led_1_measurement_count",
+     "number": 4
+    },
+    {
+     "field": "led_2_measurement_count",
+     "number": 5
+    },
+    {
+     "field": "led_3_measurement_count",
+     "number": 6
+    },
+    {
+     "field": "led_4_measurement_count",
+     "number": 7
+    },
+    {
+     "field": "led_5_measurement_count",
+     "number": 8
+    },
+    {
+     "field": "led_6_measurement_count",
+     "number": 9
+    },
+    {
+     "field": "led_7_measurement_count",
+     "number": 10
+    },
+    {
+     "field": "led_8_measurement_count",
+     "number": 11
+    },
+    {
+     "field": "led_9_measurement_count",
+     "number": 12
+    },
+    {
+     "field": "led_10_measurement_count",
+     "number": 13
+    }
+   ]
+  },
+  {
+   "name": "DebugDataAgcSettings",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "channel_desc_id",
+     "number": 2
+    },
+    {
+     "field": "slot",
+     "number": 3
+    },
+    {
+     "field": "agc_version",
+     "number": 4
+    },
+    {
+     "field": "agc_target_level",
+     "number": 5
+    },
+    {
+     "field": "agc_start_deviation_level",
+     "number": 6
+    },
+    {
+     "field": "agc_stop_deviation_level",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "DebugDataBackgroundDFUState",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "dfu_state",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "DebugDataBatteryLevelChanged",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "battery_level",
+     "number": 2
+    },
+    {
+     "field": "battery_voltage",
+     "number": 3
+    },
+    {
+     "field": "in_charger",
+     "number": 4
+    },
+    {
+     "field": "charging",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataBleModeSwitch",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ble_mode",
+     "number": 2
+    },
+    {
+     "field": "state",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "DebugDataBleModuleError",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "module_id",
+     "number": 2
+    },
+    {
+     "field": "line_number",
+     "number": 3
+    },
+    {
+     "field": "error_code",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataBlePairingCompleted",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "bonding_handle",
+     "number": 2
+    },
+    {
+     "field": "error_code",
+     "number": 3
+    },
+    {
+     "field": "bonded",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataBleUsageStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ticks_fast_mode",
+     "number": 2
+    },
+    {
+     "field": "ticks_slow_mode",
+     "number": 3
+    },
+    {
+     "field": "ticks_advertising_mode",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataBondInformationRemoved",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "connection_handle",
+     "number": 2
+    },
+    {
+     "field": "handle_to_keep",
+     "number": 3
+    },
+    {
+     "field": "handle_to_remove",
+     "number": 4
+    },
+    {
+     "field": "number_of_devices",
+     "number": 5
+    },
+    {
+     "field": "error_code",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "name": "DebugDataBootLoaderDebugLog",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "line_number",
+     "number": 2
+    },
+    {
+     "field": "message_type",
+     "number": 3
+    },
+    {
+     "field": "return_value",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataBufferWrapped",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "buffer_id",
+     "number": 2
+    },
+    {
+     "field": "oldest_timestamp",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "DebugDataChargerDebugInformation",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "charger_type",
+     "number": 2
+    },
+    {
+     "field": "self_test_id",
+     "number": 3
+    },
+    {
+     "field": "self_test_wall",
+     "number": 4
+    },
+    {
+     "field": "self_test_nomad",
+     "number": 5
+    },
+    {
+     "field": "data_part_count",
+     "number": 6
+    },
+    {
+     "field": "total_data_length",
+     "number": 7
+    },
+    {
+     "field": "detailed_result_code",
+     "number": 8
+    },
+    {
+     "field": "data",
+     "number": 9
+    },
+    {
+     "field": "psn",
+     "number": 10
+    }
+   ]
+  },
+  {
+   "name": "DebugDataChargerFirmwareAndPSN",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "charger_fw_major",
+     "number": 2
+    },
+    {
+     "field": "charger_fw_minor",
+     "number": 3
+    },
+    {
+     "field": "charger_fw_patch",
+     "number": 4
+    },
+    {
+     "field": "psn",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataChargingEndStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "charging_event_durations",
+     "number": 2
+    },
+    {
+     "field": "estimated_time_in_cc_phage_in_seconds",
+     "number": 3
+    },
+    {
+     "field": "battery_capasity_percentage_start",
+     "number": 4
+    },
+    {
+     "field": "battery_capasity_percentage_end",
+     "number": 5
+    },
+    {
+     "field": "battery_voltage_start_in_mv",
+     "number": 6
+    },
+    {
+     "field": "battery_voltage_end_in_mv",
+     "number": 7
+    },
+    {
+     "field": "charging_ended_reason",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "name": "DebugDataChargingEndStatisticsContinued",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "max_battery_voltage",
+     "number": 2
+    },
+    {
+     "field": "temp_before_charging",
+     "number": 3
+    },
+    {
+     "field": "max_temp_during_charging",
+     "number": 4
+    },
+    {
+     "field": "slope_meas_voltage_start",
+     "number": 5
+    },
+    {
+     "field": "slope_meas_voltage_end",
+     "number": 6
+    },
+    {
+     "field": "slope_meas_duration",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "DebugDataChargingTime",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "charging_time_ms",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "DebugDataCoredump",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "r0",
+     "number": 2
+    },
+    {
+     "field": "r1",
+     "number": 3
+    },
+    {
+     "field": "r2",
+     "number": 4
+    },
+    {
+     "field": "r3",
+     "number": 5
+    },
+    {
+     "field": "r12",
+     "number": 6
+    },
+    {
+     "field": "lr",
+     "number": 7
+    },
+    {
+     "field": "pc",
+     "number": 8
+    },
+    {
+     "field": "xpsr",
+     "number": 9
+    },
+    {
+     "field": "cfsr",
+     "number": 10
+    },
+    {
+     "field": "hfsr",
+     "number": 11
+    },
+    {
+     "field": "shcsr",
+     "number": 12
+    },
+    {
+     "field": "mmfar",
+     "number": 13
+    },
+    {
+     "field": "bfar",
+     "number": 14
+    }
+   ]
+  },
+  {
+   "name": "DebugDataCrashDump",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "assert_source",
+     "number": 2
+    },
+    {
+     "field": "line_number",
+     "number": 3
+    },
+    {
+     "field": "message",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataCrashDumpEventQueue",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "queue_type",
+     "number": 2
+    },
+    {
+     "field": "number_of_free_slots",
+     "number": 3
+    },
+    {
+     "field": "event_id",
+     "number": 4
+    },
+    {
+     "field": "number_of_events",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataDailyDropSample",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "battery_level",
+     "number": 2
+    },
+    {
+     "field": "delta",
+     "number": 3
+    },
+    {
+     "field": "battery_low_limit",
+     "number": 4
+    },
+    {
+     "field": "avg_discharge_rate",
+     "number": 5
+    },
+    {
+     "field": "runtime_estimate",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "name": "DebugDataDataReliabilityIndex",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ir_first_value",
+     "number": 2
+    },
+    {
+     "field": "ir_second_value",
+     "number": 3
+    },
+    {
+     "field": "red_first_value",
+     "number": 4
+    },
+    {
+     "field": "red_second_value",
+     "number": 5
+    },
+    {
+     "field": "green_first_value",
+     "number": 6
+    },
+    {
+     "field": "green_second_value",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "DebugDataEventStatisticsData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "statistics_index",
+     "number": 2
+    },
+    {
+     "field": "event_statistics_type",
+     "number": 3
+    },
+    {
+     "field": "flags",
+     "number": 4
+    },
+    {
+     "field": "queue_jam",
+     "number": 5
+    },
+    {
+     "field": "queue_full",
+     "number": 6
+    },
+    {
+     "field": "event_count",
+     "number": 7
+    },
+    {
+     "field": "event_id_1",
+     "number": 8
+    },
+    {
+     "field": "event_amount_1",
+     "number": 9
+    },
+    {
+     "field": "event_id_2",
+     "number": 10
+    },
+    {
+     "field": "event_amount_2",
+     "number": 11
+    },
+    {
+     "field": "event_id_3",
+     "number": 12
+    },
+    {
+     "field": "event_amount_3",
+     "number": 13
+    }
+   ]
+  },
+  {
+   "name": "DebugDataEventSyncCacheStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "header_read_count_from_cache",
+     "number": 2
+    },
+    {
+     "field": "header_read_count_from_flash",
+     "number": 3
+    },
+    {
+     "field": "event_read_count_from_cache",
+     "number": 4
+    },
+    {
+     "field": "event_read_count_from_flash",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataEventSyncStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "connection_interval",
+     "number": 2
+    },
+    {
+     "field": "synced_bytes_count",
+     "number": 3
+    },
+    {
+     "field": "sync_duration_in_ms",
+     "number": 4
+    },
+    {
+     "field": "mtu",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFailureNotification",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "description",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFieldTestInformation1",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "number_of_hw_tests",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFieldTestInformation2",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "test_index",
+     "number": 2
+    },
+    {
+     "field": "hw_test_identifier",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFieldTestInformation3",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "test_index",
+     "number": 2
+    },
+    {
+     "field": "hw_test_identifier",
+     "number": 3
+    },
+    {
+     "field": "hw_test_result_code",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFieldTestInformation4",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "number_of_tests_ran",
+     "number": 2
+    },
+    {
+     "field": "last_hw_result_code",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFieldTestMcuPinConfigInfo0",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "port",
+     "number": 2
+    },
+    {
+     "field": "info_type",
+     "number": 3
+    },
+    {
+     "field": "gpio_output_buffer_drive_mode",
+     "number": 4
+    },
+    {
+     "field": "gpio_input_buffer_voltage_threshold",
+     "number": 5
+    },
+    {
+     "field": "gpio_output_buffer_slewrate_and_drive_strength",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFieldTestMcuPinConfigInfo1",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "port",
+     "number": 2
+    },
+    {
+     "field": "info_type",
+     "number": 3
+    },
+    {
+     "field": "port_sio_configuration",
+     "number": 4
+    },
+    {
+     "field": "port_interrupt_edge_trigger_and_filter_configuration",
+     "number": 5
+    },
+    {
+     "field": "port_masked_interrupt_status",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFingerDetection",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "average_ir_led2",
+     "number": 2
+    },
+    {
+     "field": "minimum_ir_led2",
+     "number": 3
+    },
+    {
+     "field": "maximum_ir_led2",
+     "number": 4
+    },
+    {
+     "field": "measurement_count",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFlashUsageStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ticks_reading_flash",
+     "number": 2
+    },
+    {
+     "field": "ticks_writing_flash",
+     "number": 3
+    },
+    {
+     "field": "ticks_erasing_flash",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFuelGaugeCapacityDeltaStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "cap_delta_uah",
+     "number": 2
+    },
+    {
+     "field": "avg_current_register",
+     "number": 3
+    },
+    {
+     "field": "avg_v_cell_mv",
+     "number": 4
+    },
+    {
+     "field": "vf_ocv_mv",
+     "number": 5
+    },
+    {
+     "field": "vf_soc_pct",
+     "number": 6
+    },
+    {
+     "field": "version_flags",
+     "number": 7
+    },
+    {
+     "field": "struct_version",
+     "number": 8
+    },
+    {
+     "field": "measurement_reset",
+     "number": 9
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFuelGaugeLoggingRegisters",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "cycles_register",
+     "number": 2
+    },
+    {
+     "field": "full_cap_rep_register",
+     "number": 3
+    },
+    {
+     "field": "full_cap_nom_register",
+     "number": 4
+    },
+    {
+     "field": "learncfg_register",
+     "number": 5
+    },
+    {
+     "field": "vf_soc_register",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFuelGaugeRegisterDump",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "dump_type",
+     "number": 2
+    },
+    {
+     "field": "is_valid",
+     "number": 3
+    },
+    {
+     "field": "struct_version",
+     "number": 4
+    },
+    {
+     "field": "reg_r_combo",
+     "number": 5
+    },
+    {
+     "field": "reg_temp_co",
+     "number": 6
+    },
+    {
+     "field": "reg_full_cap_rep",
+     "number": 7
+    },
+    {
+     "field": "reg_cycles",
+     "number": 8
+    },
+    {
+     "field": "reg_full_cap_num",
+     "number": 9
+    }
+   ]
+  },
+  {
+   "name": "DebugDataFuelGaugeStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "battery_percentage",
+     "number": 2
+    },
+    {
+     "field": "average_battery_voltage",
+     "number": 3
+    },
+    {
+     "field": "average_current_consumption",
+     "number": 4
+    },
+    {
+     "field": "remaining_capacity",
+     "number": 5
+    },
+    {
+     "field": "coulomb_counter",
+     "number": 6
+    },
+    {
+     "field": "layout",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "DebugDataHardwareTestAdjacentPinAdcCheckData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "input_port_number",
+     "number": 2
+    },
+    {
+     "field": "input_pin_number",
+     "number": 3
+    },
+    {
+     "field": "output_port_number",
+     "number": 4
+    },
+    {
+     "field": "output_pin_number",
+     "number": 5
+    },
+    {
+     "field": "test_adc_results_in_mv",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "name": "DebugDataHardwareTestBatteryDcirTestData1",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "battery_dcir_resistance",
+     "number": 2
+    },
+    {
+     "field": "measured_battery_voltage_mv_v1",
+     "number": 3
+    },
+    {
+     "field": "measured_battery_voltage_mv_v2",
+     "number": 4
+    },
+    {
+     "field": "measured_battery_voltage_mv_v3",
+     "number": 5
+    },
+    {
+     "field": "estimator_l2_current_ma",
+     "number": 6
+    },
+    {
+     "field": "vled_voltage_ir_led_mv",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "DebugDataHardwareTestBatteryDcirTestData2",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "battery_current_while_load_on_ma",
+     "number": 2
+    },
+    {
+     "field": "battery_current_while_load_off_ma",
+     "number": 3
+    },
+    {
+     "field": "gauge_measured_soc_percent_at_start",
+     "number": 4
+    },
+    {
+     "field": "battery_temperature_at_start",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataHardwareTestExternalClockMeasurementData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "external_hf_clock_start_retries",
+     "number": 2
+    },
+    {
+     "field": "external_hf_clock_run_failure",
+     "number": 3
+    },
+    {
+     "field": "external_hf_clock_frequency_diff_against_internal_oscillator",
+     "number": 4
+    },
+    {
+     "field": "external_lf_clock_start_retries",
+     "number": 5
+    },
+    {
+     "field": "external_lf_clock_run_failure",
+     "number": 6
+    },
+    {
+     "field": "external_hf_clock_frequency_diff_against_external_lf_oscillator",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "DebugDataHardwareTestPinAdcCheckData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "pin_port_number",
+     "number": 2
+    },
+    {
+     "field": "pin_number",
+     "number": 3
+    },
+    {
+     "field": "adc_check_type",
+     "number": 4
+    },
+    {
+     "field": "first_adc_result_in_mv",
+     "number": 5
+    },
+    {
+     "field": "second_adc_result_in_mv",
+     "number": 6
+    },
+    {
+     "field": "third_adc_result_in_mv",
+     "number": 7
+    },
+    {
+     "field": "fourth_adc_result_in_mv",
+     "number": 8
+    },
+    {
+     "field": "voltage_domain",
+     "number": 9
+    }
+   ]
+  },
+  {
+   "name": "DebugDataHardwareTestResultValues",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "test_id",
+     "number": 2
+    },
+    {
+     "field": "test_duration",
+     "number": 3
+    },
+    {
+     "field": "average_current",
+     "number": 4
+    },
+    {
+     "field": "temperature",
+     "number": 5
+    },
+    {
+     "field": "start_vbat",
+     "number": 6
+    },
+    {
+     "field": "end_vbat",
+     "number": 7
+    },
+    {
+     "field": "minimum_current",
+     "number": 8
+    },
+    {
+     "field": "maximum_current",
+     "number": 9
+    }
+   ]
+  },
+  {
+   "name": "DebugDataHardwareTestStartValues",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "test_id",
+     "number": 2
+    },
+    {
+     "field": "test_duration",
+     "number": 3
+    },
+    {
+     "field": "valid_argument_count",
+     "number": 4
+    },
+    {
+     "field": "argument1",
+     "number": 5
+    },
+    {
+     "field": "argument2",
+     "number": 6
+    },
+    {
+     "field": "meas_window_count",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "DebugDataHrSettingsData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "led_on",
+     "number": 2
+    },
+    {
+     "field": "adc_on",
+     "number": 3
+    },
+    {
+     "field": "period",
+     "number": 4
+    },
+    {
+     "field": "led1_power",
+     "number": 5
+    },
+    {
+     "field": "led2_power",
+     "number": 6
+    },
+    {
+     "field": "gain_setting",
+     "number": 7
+    },
+    {
+     "field": "gain13_setting",
+     "number": 8
+    },
+    {
+     "field": "selected_hr_config",
+     "number": 9
+    },
+    {
+     "field": "amplitude_state",
+     "number": 10
+    }
+   ]
+  },
+  {
+   "name": "DebugDataInterruptStats",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "cpu_context_id",
+     "number": 2
+    },
+    {
+     "field": "irq_entry_count",
+     "number": 3
+    },
+    {
+     "field": "irq_type_1",
+     "number": 4
+    },
+    {
+     "field": "irq_count_1",
+     "number": 5
+    },
+    {
+     "field": "irq_type_2",
+     "number": 6
+    },
+    {
+     "field": "irq_count_2",
+     "number": 7
+    },
+    {
+     "field": "irq_type_3",
+     "number": 8
+    },
+    {
+     "field": "irq_count_3",
+     "number": 9
+    },
+    {
+     "field": "irq_type_4",
+     "number": 10
+    },
+    {
+     "field": "irq_count_4",
+     "number": 11
+    },
+    {
+     "field": "irq_type_5",
+     "number": 12
+    },
+    {
+     "field": "irq_count_5",
+     "number": 13
+    },
+    {
+     "field": "irq_type_6",
+     "number": 14
+    },
+    {
+     "field": "irq_count_6",
+     "number": 15
+    }
+   ]
+  },
+  {
+   "name": "DebugDataLegacySecurityFailure",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "failure_type",
+     "number": 2
+    },
+    {
+     "field": "message_id",
+     "number": 3
+    },
+    {
+     "field": "data_part_length",
+     "number": 4
+    },
+    {
+     "field": "value_part_length",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataLowBatteryNotificationTrigger",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "trigger_id",
+     "number": 2
+    },
+    {
+     "field": "threshold_value",
+     "number": 3
+    },
+    {
+     "field": "triggering_value",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataOpenAfePpgSettingsData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "afe_hwid",
+     "number": 2
+    },
+    {
+     "field": "open_afe_parameters_1",
+     "number": 3
+    },
+    {
+     "field": "open_afe_parameters_2",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataPeriodInfoStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ticks_measuring_last_period",
+     "number": 2
+    },
+    {
+     "field": "systime_spent_in_last_state_s",
+     "number": 3
+    },
+    {
+     "field": "pfsm_state",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugDataPinch",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "code",
+     "number": 2
+    },
+    {
+     "field": "value",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "DebugDataPpgSignalQualityStats",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ppg_measurement_slot_1",
+     "number": 2
+    },
+    {
+     "field": "ppg_measurement_slot_2",
+     "number": 3
+    },
+    {
+     "field": "pd_mask_1",
+     "number": 4
+    },
+    {
+     "field": "pd_mask_2",
+     "number": 5
+    },
+    {
+     "field": "led_channel_description_1",
+     "number": 6
+    },
+    {
+     "field": "led_channel_description_2",
+     "number": 7
+    },
+    {
+     "field": "measurement_duration",
+     "number": 8
+    },
+    {
+     "field": "content_mask",
+     "number": 9
+    },
+    {
+     "field": "dc_value",
+     "number": 10
+    },
+    {
+     "field": "ac_scaler",
+     "number": 11
+    },
+    {
+     "field": "ac_amplitude",
+     "number": 12
+    },
+    {
+     "field": "snr_value",
+     "number": 13
+    },
+    {
+     "field": "coupling_index",
+     "number": 14
+    },
+    {
+     "field": "tune_reason",
+     "number": 15
+    },
+    {
+     "field": "ibi_quality_percentage",
+     "number": 16
+    }
+   ]
+  },
+  {
+   "name": "DebugDataRawDataDump",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "event_index",
+     "number": 2
+    },
+    {
+     "field": "raw_data_bytes",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "DebugDataRawRingBatteryVoltage",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "continued",
+     "number": 2
+    },
+    {
+     "field": "interval_type",
+     "number": 3
+    },
+    {
+     "field": "first_raw_voltage_mv",
+     "number": 4
+    },
+    {
+     "field": "battery_voltage_deltas_mv",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataRingHwInformation",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "hw_version",
+     "number": 2
+    },
+    {
+     "field": "ring_size",
+     "number": 3
+    },
+    {
+     "field": "battery_type",
+     "number": 4
+    },
+    {
+     "field": "acm_type",
+     "number": 5
+    },
+    {
+     "field": "afe_type",
+     "number": 6
+    },
+    {
+     "field": "eflash_type",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "DebugDataRingRotationIndexContributor",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "red_channel_to_pd1_dc_level",
+     "number": 2
+    },
+    {
+     "field": "red_channel_to_pd2_dc_level",
+     "number": 3
+    },
+    {
+     "field": "ir_channel_to_pd1_dc_level",
+     "number": 4
+    },
+    {
+     "field": "ir_channel_to_pd2_dc_level",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataSecurityFailure",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "failure_type",
+     "number": 2
+    },
+    {
+     "field": "bd_handle",
+     "number": 3
+    },
+    {
+     "field": "auth_failure",
+     "number": 4
+    },
+    {
+     "field": "bonded_security_level",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataSleepStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ticks_in_deep_sleep",
+     "number": 2
+    },
+    {
+     "field": "ticks_in_sleep",
+     "number": 3
+    },
+    {
+     "field": "ticks_awake",
+     "number": 4
+    },
+    {
+     "field": "pfsm_state",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "DebugDataStackUsageStatistics",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "cm0p_stack_max_usage",
+     "number": 2
+    },
+    {
+     "field": "cm4_stack_max_usage",
+     "number": 3
+    },
+    {
+     "field": "cm0p_stack_size",
+     "number": 4
+    },
+    {
+     "field": "cm4_stack_size",
+     "number": 5
+    },
+    {
+     "field": "measurement_duration_s",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "name": "DebugEventChargingStatus",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "charging_state",
+     "number": 2
+    },
+    {
+     "field": "charging_validity",
+     "number": 3
+    },
+    {
+     "field": "step_charge",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "DebugEventInd",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "text",
+     "number": 2
+    },
+    {
+     "field": "charging_state",
+     "number": 3
+    },
+    {
+     "field": "charging_validity",
+     "number": 4
+    },
+    {
+     "field": "step_charge",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "EdaMeasurement",
+   "fields": [
+    {
+     "field": "start_time",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "sample",
+     "number": 2
+    },
+    {
+     "field": "eda_session",
+     "number": 3,
+     "getter_type": "EdaSession_v1"
+    }
+   ]
+  },
+  {
+   "name": "EdaRawData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "feature_session_start_time_ms",
+     "number": 2,
+     "getter_type": "long"
+    },
+    {
+     "field": "sample_values",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "EdaRawDataTensor",
+   "fields": [
+    {
+     "field": "measurement",
+     "number": 1
+    }
+   ]
+  },
+  {
+   "name": "EdaSession_v1",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "Version"
+    },
+    {
+     "field": "sample_rate_hz",
+     "number": 2,
+     "getter_type": "float"
+    }
+   ]
+  },
+  {
+   "name": "EditBedtime",
+   "fields": [
+    {
+     "field": "sleepdate_ms",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "sleep_period_id",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "new_bedtime_start_ms",
+     "number": 3,
+     "getter_type": "long"
+    },
+    {
+     "field": "new_bedtime_end_ms",
+     "number": 4,
+     "getter_type": "long"
+    }
+   ]
+  },
+  {
+   "name": "EhrAcmIntensityEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "intensity1",
+     "number": 2
+    },
+    {
+     "field": "intensity2",
+     "number": 3
+    },
+    {
+     "field": "intensity3",
+     "number": 4
+    },
+    {
+     "field": "intensity4",
+     "number": 5
+    },
+    {
+     "field": "intensity5",
+     "number": 6
+    },
+    {
+     "field": "intensity6",
+     "number": 7
+    },
+    {
+     "field": "intensity7",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "name": "EhrTraceEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "message_counter",
+     "number": 2
+    },
+    {
+     "field": "trace_type",
+     "number": 3
+    },
+    {
+     "field": "trace1_freq1",
+     "number": 4
+    },
+    {
+     "field": "trace1_freq2",
+     "number": 5
+    },
+    {
+     "field": "trace1_10_x_pov",
+     "number": 6
+    },
+    {
+     "field": "trace2_freq1",
+     "number": 7
+    },
+    {
+     "field": "trace2_freq2",
+     "number": 8
+    },
+    {
+     "field": "trace2_10_x_pov",
+     "number": 9
+    },
+    {
+     "field": "trace3_freq1",
+     "number": 10
+    },
+    {
+     "field": "trace3_freq2",
+     "number": 11
+    },
+    {
+     "field": "trace3_10_x_pov",
+     "number": 12
+    },
+    {
+     "field": "trace4_freq1",
+     "number": 13
+    },
+    {
+     "field": "trace4_freq2",
+     "number": 14
+    },
+    {
+     "field": "trace4_10_x_pov",
+     "number": 15
+    }
+   ]
+  },
+  {
+   "name": "Event",
+   "fields": [
+    {
+     "field": "ring_start_ind",
+     "number": 1,
+     "getter_type": "RingStartInd"
+    },
+    {
+     "field": "time_sync_ind",
+     "number": 2,
+     "getter_type": "TimeSyncInd"
+    },
+    {
+     "field": "debug_event_ind",
+     "number": 3,
+     "getter_type": "DebugEventInd"
+    },
+    {
+     "field": "sleep_period_info",
+     "number": 4,
+     "getter_type": "SleepPeriodInfo"
+    },
+    {
+     "field": "motion_event",
+     "number": 5,
+     "getter_type": "MotionEvent"
+    },
+    {
+     "field": "bedtime_period",
+     "number": 6,
+     "getter_type": "BedtimePeriod"
+    },
+    {
+     "field": "ibi_and_amplitude_event",
+     "number": 7,
+     "getter_type": "IbiAndAmplitudeEvent"
+    },
+    {
+     "field": "sleep_acm_period",
+     "number": 8,
+     "getter_type": "SleepAcmPeriod"
+    },
+    {
+     "field": "sleep_temp_event",
+     "number": 9,
+     "getter_type": "SleepTempEvent"
+    },
+    {
+     "field": "temp_event",
+     "number": 10,
+     "getter_type": "TempEvent"
+    },
+    {
+     "field": "hrv_event",
+     "number": 11,
+     "getter_type": "HrvEvent"
+    },
+    {
+     "field": "alert_event",
+     "number": 12,
+     "getter_type": "AlertEvent"
+    },
+    {
+     "field": "debug_data_battery_level_changed",
+     "number": 13,
+     "getter_type": "DebugDataBatteryLevelChanged"
+    },
+    {
+     "field": "state_change_ind",
+     "number": 14,
+     "getter_type": "StateChangeInd"
+    },
+    {
+     "field": "real_steps_features",
+     "number": 15,
+     "getter_type": "RealStepsFeatures"
+    },
+    {
+     "field": "feature_session",
+     "number": 16,
+     "getter_type": "FeatureSession"
+    },
+    {
+     "field": "raw_ppg_data",
+     "number": 17,
+     "getter_type": "RawPpgData"
+    },
+    {
+     "field": "wear_event",
+     "number": 18,
+     "getter_type": "WearEvent"
+    },
+    {
+     "field": "activity_info_event",
+     "number": 19,
+     "getter_type": "ActivityInfoEvent"
+    },
+    {
+     "field": "ehr_trace_event",
+     "number": 20,
+     "getter_type": "EhrTraceEvent"
+    },
+    {
+     "field": "ehr_acm_intensity_event",
+     "number": 21,
+     "getter_type": "EhrAcmIntensityEvent"
+    },
+    {
+     "field": "sleep_summary_1",
+     "number": 22,
+     "getter_type": "SleepSummary1"
+    },
+    {
+     "field": "temp_period",
+     "number": 23,
+     "getter_type": "TempPeriod"
+    },
+    {
+     "field": "debug_data_ble_usage_statistics",
+     "number": 24,
+     "getter_type": "DebugDataBleUsageStatistics"
+    },
+    {
+     "field": "debug_data_ble_mode_switch",
+     "number": 25,
+     "getter_type": "DebugDataBleModeSwitch"
+    },
+    {
+     "field": "debug_data_hr_settings_data",
+     "number": 26,
+     "getter_type": "DebugDataHrSettingsData"
+    },
+    {
+     "field": "debug_data_sleep_statistics",
+     "number": 27,
+     "getter_type": "DebugDataSleepStatistics"
+    },
+    {
+     "field": "debug_data_flash_usage_statistics",
+     "number": 28,
+     "getter_type": "DebugDataFlashUsageStatistics"
+    },
+    {
+     "field": "debug_data_period_info_statistics",
+     "number": 29,
+     "getter_type": "DebugDataPeriodInfoStatistics"
+    },
+    {
+     "field": "debug_data_legacy_security_failure",
+     "number": 30,
+     "getter_type": "DebugDataLegacySecurityFailure"
+    },
+    {
+     "field": "debug_data_security_failure",
+     "number": 31,
+     "getter_type": "DebugDataSecurityFailure"
+    },
+    {
+     "field": "debug_data_background_dfu_state",
+     "number": 32,
+     "getter_type": "DebugDataBackgroundDFUState"
+    },
+    {
+     "field": "debug_data_charging_time",
+     "number": 33,
+     "getter_type": "DebugDataChargingTime"
+    },
+    {
+     "field": "debug_data_raw_data_dump",
+     "number": 34,
+     "getter_type": "DebugDataRawDataDump"
+    },
+    {
+     "field": "debug_data_fuel_gauge_statistics",
+     "number": 35,
+     "getter_type": "DebugDataFuelGaugeStatistics"
+    },
+    {
+     "field": "debug_data_finger_detection",
+     "number": 36,
+     "getter_type": "DebugDataFingerDetection"
+    },
+    {
+     "field": "debug_data_afe_ppg_settings",
+     "number": 37,
+     "getter_type": "DebugDataAfePpgSettings"
+    },
+    {
+     "field": "debug_data_ble_module_error",
+     "number": 38,
+     "getter_type": "DebugDataBleModuleError"
+    },
+    {
+     "field": "debug_data_ble_pairing_completed",
+     "number": 39,
+     "getter_type": "DebugDataBlePairingCompleted"
+    },
+    {
+     "field": "debug_data_bond_information_removed",
+     "number": 40,
+     "getter_type": "DebugDataBondInformationRemoved"
+    },
+    {
+     "field": "debug_data_event_sync_statistics",
+     "number": 41,
+     "getter_type": "DebugDataEventSyncStatistics"
+    },
+    {
+     "field": "debug_data_boot_loader_debug_log",
+     "number": 42,
+     "getter_type": "DebugDataBootLoaderDebugLog"
+    },
+    {
+     "field": "debug_data_crash_dump",
+     "number": 43,
+     "getter_type": "DebugDataCrashDump"
+    },
+    {
+     "field": "debug_data_crash_dump_event_queue",
+     "number": 44,
+     "getter_type": "DebugDataCrashDumpEventQueue"
+    },
+    {
+     "field": "debug_data_fuel_gauge_register_dump",
+     "number": 45,
+     "getter_type": "DebugDataFuelGaugeRegisterDump"
+    },
+    {
+     "field": "debug_data_ring_hw_information",
+     "number": 46,
+     "getter_type": "DebugDataRingHwInformation"
+    },
+    {
+     "field": "debug_data_charging_end_statistics",
+     "number": 47,
+     "getter_type": "DebugDataChargingEndStatistics"
+    },
+    {
+     "field": "debug_data_fuel_gauge_logging_registers",
+     "number": 48,
+     "getter_type": "DebugDataFuelGaugeLoggingRegisters"
+    },
+    {
+     "field": "debug_data_buffer_wrapped",
+     "number": 49,
+     "getter_type": "DebugDataBufferWrapped"
+    },
+    {
+     "field": "debug_data_event_sync_cache_statistics",
+     "number": 50,
+     "getter_type": "DebugDataEventSyncCacheStatistics"
+    },
+    {
+     "field": "debug_data_hardware_test_start_values",
+     "number": 51,
+     "getter_type": "DebugDataHardwareTestStartValues"
+    },
+    {
+     "field": "debug_data_charging_end_statistics_continued",
+     "number": 52,
+     "getter_type": "DebugDataChargingEndStatisticsContinued"
+    },
+    {
+     "field": "debug_data_afe_statistics_values",
+     "number": 53,
+     "getter_type": "DebugDataAfeStatisticsValues"
+    },
+    {
+     "field": "debug_data_acm_configuration_changed",
+     "number": 54,
+     "getter_type": "DebugDataAcmConfigurationChanged"
+    },
+    {
+     "field": "debug_data_stack_usage_statistics",
+     "number": 55,
+     "getter_type": "DebugDataStackUsageStatistics"
+    },
+    {
+     "field": "debug_data_field_test_mcu_pin_config_info_0",
+     "number": 56,
+     "getter_type": "DebugDataFieldTestMcuPinConfigInfo0"
+    },
+    {
+     "field": "debug_data_field_test_mcu_pin_config_info_1",
+     "number": 57,
+     "getter_type": "DebugDataFieldTestMcuPinConfigInfo1"
+    },
+    {
+     "field": "debug_data_hardware_test_pin_adc_check_data",
+     "number": 58,
+     "getter_type": "DebugDataHardwareTestPinAdcCheckData"
+    },
+    {
+     "field": "debug_data_hardware_test_adjacent_pin_adc_check_data",
+     "number": 59,
+     "getter_type": "DebugDataHardwareTestAdjacentPinAdcCheckData"
+    },
+    {
+     "field": "debug_data_ring_rotation_index_contributor",
+     "number": 60,
+     "getter_type": "DebugDataRingRotationIndexContributor"
+    },
+    {
+     "field": "debug_data_hardware_test_battery_dcir_test_data1",
+     "number": 61,
+     "getter_type": "DebugDataHardwareTestBatteryDcirTestData1"
+    },
+    {
+     "field": "debug_data_hardware_test_battery_dcir_test_data2",
+     "number": 62,
+     "getter_type": "DebugDataHardwareTestBatteryDcirTestData2"
+    },
+    {
+     "field": "debug_data_ppg_signal_quality_stats",
+     "number": 63,
+     "getter_type": "DebugDataPpgSignalQualityStats"
+    },
+    {
+     "field": "debug_data_charger_firmware_and_psn",
+     "number": 64,
+     "getter_type": "DebugDataChargerFirmwareAndPSN"
+    },
+    {
+     "field": "spo2_event",
+     "number": 65,
+     "getter_type": "Spo2Event"
+    },
+    {
+     "field": "ppg_amplitude_ind",
+     "number": 66,
+     "getter_type": "PpgAmplitudeInd"
+    },
+    {
+     "field": "meas_quality_event",
+     "number": 67,
+     "getter_type": "MeasQualityEvent"
+    },
+    {
+     "field": "ble_connection_ind_connected",
+     "number": 68,
+     "getter_type": "BleConnectionIndConnected"
+    },
+    {
+     "field": "ble_connection_ind_connected_extended",
+     "number": 69,
+     "getter_type": "BleConnectionIndConnectedExtended"
+    },
+    {
+     "field": "ble_connection_ind_disconnected",
+     "number": 70,
+     "getter_type": "BleConnectionIndDisconnected"
+    },
+    {
+     "field": "ble_connection_ind_disconnected_extended",
+     "number": 71,
+     "getter_type": "BleConnectionIndDisconnectedExtended"
+    },
+    {
+     "field": "ble_connection_ind_disconnected_extended2",
+     "number": 72,
+     "getter_type": "BleConnectionIndDisconnectedExtended2"
+    },
+    {
+     "field": "ble_connection_ind_disconnected_extended_link_quality",
+     "number": 73,
+     "getter_type": "BleConnectionIndDisconnectedExtendedLinkQuality"
+    },
+    {
+     "field": "selftest_event",
+     "number": 74,
+     "getter_type": "SelftestEvent"
+    },
+    {
+     "field": "green_ibi_quality_event",
+     "number": 75,
+     "getter_type": "GreenIbiQualityEvent"
+    },
+    {
+     "field": "debug_data_open_afe_ppg_settings_data",
+     "number": 76,
+     "getter_type": "DebugDataOpenAfePpgSettingsData"
+    },
+    {
+     "field": "debug_data_field_test_information1",
+     "number": 77,
+     "getter_type": "DebugDataFieldTestInformation1"
+    },
+    {
+     "field": "debug_data_field_test_information2",
+     "number": 78,
+     "getter_type": "DebugDataFieldTestInformation2"
+    },
+    {
+     "field": "debug_data_field_test_information3",
+     "number": 79,
+     "getter_type": "DebugDataFieldTestInformation3"
+    },
+    {
+     "field": "debug_data_field_test_information4",
+     "number": 80,
+     "getter_type": "DebugDataFieldTestInformation4"
+    },
+    {
+     "field": "debug_data_hardware_test_result_values",
+     "number": 81,
+     "getter_type": "DebugDataHardwareTestResultValues"
+    },
+    {
+     "field": "sleep_summary_2",
+     "number": 82,
+     "getter_type": "SleepSummary2"
+    },
+    {
+     "field": "sleep_summary_3",
+     "number": 83,
+     "getter_type": "SleepSummary3"
+    },
+    {
+     "field": "sleep_summary_4",
+     "number": 84,
+     "getter_type": "SleepSummary4"
+    },
+    {
+     "field": "sleep_phase_details",
+     "number": 85,
+     "getter_type": "SleepPhaseDetails"
+    },
+    {
+     "field": "sleep_phase_data",
+     "number": 86,
+     "getter_type": "SleepPhaseData"
+    },
+    {
+     "field": "selftest_data_event",
+     "number": 87,
+     "getter_type": "SelftestDataEvent"
+    },
+    {
+     "field": "spo2_ibi_and_amplitude_event",
+     "number": 88,
+     "getter_type": "Spo2IbiAndAmplitudeEvent"
+    },
+    {
+     "field": "motion_period",
+     "number": 89,
+     "getter_type": "MotionPeriod"
+    },
+    {
+     "field": "raw_ppg_summary",
+     "number": 90,
+     "getter_type": "RawPpgSummary"
+    },
+    {
+     "field": "debug_data_charger_link_params",
+     "number": 91,
+     "getter_type": "DebugDataChargerLinkParams"
+    },
+    {
+     "field": "debug_data_charger_self_test_results",
+     "number": 92,
+     "getter_type": "DebugDataChargerSelfTestResults"
+    },
+    {
+     "field": "green_ibi_and_amp_event",
+     "number": 93,
+     "getter_type": "GreenIbiAndAmpEvent"
+    },
+    {
+     "field": "cva_raw_ppg_data",
+     "number": 94,
+     "getter_type": "CvaRawPpgData"
+    },
+    {
+     "field": "scan_start",
+     "number": 95,
+     "getter_type": "ScanStart"
+    },
+    {
+     "field": "scan_end",
+     "number": 96,
+     "getter_type": "ScanEnd"
+    },
+    {
+     "field": "on_demand_session",
+     "number": 97,
+     "getter_type": "OnDemandSession"
+    },
+    {
+     "field": "spo2_dc_event",
+     "number": 98,
+     "getter_type": "Spo2DcEvent"
+    },
+    {
+     "field": "on_demand_meas",
+     "number": 99,
+     "getter_type": "OnDemandMeas"
+    },
+    {
+     "field": "old_raw_ppg_data",
+     "number": 100,
+     "getter_type": "OldRawPpgData"
+    },
+    {
+     "field": "on_demand_motion",
+     "number": 101,
+     "getter_type": "OnDemandMotion"
+    },
+    {
+     "field": "spo2_stable_event",
+     "number": 102,
+     "getter_type": "Spo2StableEvent"
+    },
+    {
+     "field": "spo2_combo_data",
+     "number": 103,
+     "getter_type": "Spo2ComboData"
+    },
+    {
+     "field": "ambient_event",
+     "number": 104,
+     "getter_type": "AmbientEvent"
+    },
+    {
+     "field": "debug_data_raw_ring_battery_voltage",
+     "number": 105,
+     "getter_type": "DebugDataRawRingBatteryVoltage"
+    },
+    {
+     "field": "debug_data_data_reliability_index",
+     "number": 106,
+     "getter_type": "DebugDataDataReliabilityIndex"
+    },
+    {
+     "field": "debug_data_hardware_test_external_clock_measurement_data",
+     "number": 107,
+     "getter_type": "DebugDataHardwareTestExternalClockMeasurementData"
+    },
+    {
+     "field": "time_sync_ind_skipped",
+     "number": 108,
+     "getter_type": "TimeSyncIndSkipped"
+    },
+    {
+     "field": "debug_data_low_battery_notification_trigger",
+     "number": 109,
+     "getter_type": "DebugDataLowBatteryNotificationTrigger"
+    },
+    {
+     "field": "debug_data_daily_drop_sample",
+     "number": 110,
+     "getter_type": "DebugDataDailyDropSample"
+    },
+    {
+     "field": "debug_data_charger_debug_information",
+     "number": 111,
+     "getter_type": "DebugDataChargerDebugInformation"
+    },
+    {
+     "field": "debug_event_charging_status",
+     "number": 112,
+     "getter_type": "DebugEventChargingStatus"
+    },
+    {
+     "field": "aohr_event",
+     "number": 113,
+     "getter_type": "AohrEvent"
+    },
+    {
+     "field": "atlas_metadata",
+     "number": 114,
+     "getter_type": "AtlasMetadata"
+    },
+    {
+     "field": "atlas_raw_data",
+     "number": 115,
+     "getter_type": "AtlasRawData"
+    },
+    {
+     "field": "atlas_data",
+     "number": 116,
+     "getter_type": "AtlasData"
+    },
+    {
+     "field": "spo2_r_pi_event",
+     "number": 117,
+     "getter_type": "Spo2RPiEvent"
+    },
+    {
+     "field": "eda_raw_data",
+     "number": 118,
+     "getter_type": "EdaRawData"
+    },
+    {
+     "field": "rdata_page_event",
+     "number": 119,
+     "getter_type": "RdataPageEvent"
+    },
+    {
+     "field": "rdata_session_event",
+     "number": 120,
+     "getter_type": "RdataSessionEvent"
+    },
+    {
+     "field": "debug_data_coredump",
+     "number": 121,
+     "getter_type": "DebugDataCoredump"
+    },
+    {
+     "field": "debug_data_event_statistics_data",
+     "number": 122,
+     "getter_type": "DebugDataEventStatisticsData"
+    },
+    {
+     "field": "debug_data_fuel_gauge_capacity_delta_statistics",
+     "number": 123,
+     "getter_type": "DebugDataFuelGaugeCapacityDeltaStatistics"
+    },
+    {
+     "field": "debug_data_afe_settings_data",
+     "number": 125,
+     "getter_type": "DebugDataAfeSettingsData"
+    },
+    {
+     "field": "debug_data_agc_settings",
+     "number": 126,
+     "getter_type": "DebugDataAgcSettings"
+    },
+    {
+     "field": "debug_data_failure_notification",
+     "number": 127,
+     "getter_type": "DebugDataFailureNotification"
+    },
+    {
+     "field": "debug_data_interrupt_stats",
+     "number": 128,
+     "getter_type": "DebugDataInterruptStats"
+    },
+    {
+     "field": "debug_data_pinch",
+     "number": 129,
+     "getter_type": "DebugDataPinch"
+    },
+    {
+     "field": "firmware_experimental_value",
+     "number": 138,
+     "getter_type": "FirmwareExperimentalValue"
+    },
+    {
+     "field": "ble_connection_ind_remote_info",
+     "number": 173,
+     "getter_type": "BleConnectionIndRemoteInfo"
+    },
+    {
+     "field": "edit_bedtime",
+     "number": 1001,
+     "getter_type": "EditBedtime"
+    },
+    {
+     "field": "add_activity",
+     "number": 1002,
+     "getter_type": "AddActivity"
+    },
+    {
+     "field": "timestamp_utc",
+     "number": 10001,
+     "getter_type": "long"
+    },
+    {
+     "field": "ringtime",
+     "number": 10002,
+     "getter_type": "long"
+    }
+   ]
+  },
+  {
+   "name": "Events",
+   "fields": [
+    {
+     "field": "event",
+     "number": 1
+    }
+   ]
+  },
+  {
+   "name": "ExerciseHrSession_v1",
+   "fields": [
+    {
+     "field": "activity",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "min_hr",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "max_hr",
+     "number": 3,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "ExerciseHrSession_v2",
+   "fields": [
+    {
+     "field": "algorithm_version",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "reserved",
+     "number": 2,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "FeatureSession",
+   "fields": [
+    {
+     "field": "event",
+     "number": 1
+    }
+   ]
+  },
+  {
+   "name": "FeatureSessionEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "capability",
+     "number": 2,
+     "getter_type": "Capability"
+    },
+    {
+     "field": "status",
+     "number": 3,
+     "getter_type": "SessionStatus"
+    },
+    {
+     "field": "exercise_hr_v1",
+     "number": 4,
+     "getter_type": "ExerciseHrSession_v1"
+    },
+    {
+     "field": "exercise_hr_v2",
+     "number": 5,
+     "getter_type": "ExerciseHrSession_v2"
+    },
+    {
+     "field": "spo2",
+     "number": 6,
+     "getter_type": "Spo2Session_v1"
+    },
+    {
+     "field": "daytime_hr",
+     "number": 7,
+     "getter_type": "DaytimeHrSession_v1"
+    },
+    {
+     "field": "real_steps",
+     "number": 8,
+     "getter_type": "RealStepsSession_v1"
+    },
+    {
+     "field": "cva_ppg_sampler",
+     "number": 9,
+     "getter_type": "CvaPpgSamplerSession_v1"
+    },
+    {
+     "field": "resting_hr_v1",
+     "number": 10,
+     "getter_type": "RestingHrSession_v1"
+    },
+    {
+     "field": "spo2_v3",
+     "number": 11,
+     "getter_type": "Spo2Session_v3"
+    },
+    {
+     "field": "resting_hr_v2",
+     "number": 12,
+     "getter_type": "RestingHrSession_v2"
+    },
+    {
+     "field": "daytime_hr_v4",
+     "number": 13,
+     "getter_type": "DaytimeHrSession_v4"
+    },
+    {
+     "field": "raw_data_sampler",
+     "number": 14,
+     "getter_type": "RawDataSamplerSession_v1"
+    },
+    {
+     "field": "atlas_session",
+     "number": 15,
+     "getter_type": "AtlasSession_v1"
+    },
+    {
+     "field": "eda_session",
+     "number": 16,
+     "getter_type": "EdaSession_v1"
+    },
+    {
+     "field": "aohr_session",
+     "number": 17,
+     "getter_type": "AohrSession_v1"
+    },
+    {
+     "field": "mw_ppg_sampler",
+     "number": 18,
+     "getter_type": "MwPpgSamplerSession_v1"
+    },
+    {
+     "field": "resting_hr_v0",
+     "number": 19,
+     "getter_type": "RestingHrSession_v0"
+    }
+   ]
+  },
+  {
+   "name": "FirmwareExperimentalValue",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "ring_time_ms",
+     "number": 2,
+     "getter_type": "long"
+    },
+    {
+     "field": "name",
+     "number": 3,
+     "getter_type": "String"
+    },
+    {
+     "field": "type_code",
+     "number": 4,
+     "getter_type": "int"
+    },
+    {
+     "field": "raw_data",
+     "number": 5,
+     "getter_type": "ByteString"
+    },
+    {
+     "field": "decoded_json",
+     "number": 6,
+     "getter_type": "String"
+    },
+    {
+     "field": "decode_status",
+     "number": 7,
+     "getter_type": "DecodeStatus"
+    }
+   ]
+  },
+  {
+   "name": "FirmwareExperimentalValues",
+   "fields": [
+    {
+     "field": "values",
+     "number": 1
+    }
+   ]
+  },
+  {
+   "name": "GreenIbiAndAmpEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ibi_ms",
+     "number": 2
+    },
+    {
+     "field": "amp",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "GreenIbiQualityEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ibi",
+     "number": 2
+    },
+    {
+     "field": "validity",
+     "number": 3
+    },
+    {
+     "field": "quality",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "HrvEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "average_hr_5min",
+     "number": 2
+    },
+    {
+     "field": "average_rmssd_5min",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "IbiAndAmplitudeEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ibi",
+     "number": 2
+    },
+    {
+     "field": "amp",
+     "number": 3
+    },
+    {
+     "field": "timestamp_original",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "MeasQualityEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "cqi",
+     "number": 2
+    },
+    {
+     "field": "pqi",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "MotionEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "orientation",
+     "number": 2
+    },
+    {
+     "field": "motion_seconds",
+     "number": 3
+    },
+    {
+     "field": "average_x",
+     "number": 4
+    },
+    {
+     "field": "average_y",
+     "number": 5
+    },
+    {
+     "field": "average_z",
+     "number": 6
+    },
+    {
+     "field": "regularity",
+     "number": 7
+    },
+    {
+     "field": "low_intensity",
+     "number": 8
+    },
+    {
+     "field": "high_intensity",
+     "number": 9
+    }
+   ]
+  },
+  {
+   "name": "MotionPeriod",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "event_type",
+     "number": 2
+    },
+    {
+     "field": "sequence_number",
+     "number": 3
+    },
+    {
+     "field": "motion_state_30s",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "MwPpgSamplerSession_v1",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "motion_seconds",
+     "number": 2,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "OldRawPpgData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "period_start_time_ms",
+     "number": 2,
+     "getter_type": "long"
+    },
+    {
+     "field": "sample_values",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "OnDemandMeas",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "skin_temp_celsius_hundreths",
+     "number": 2
+    },
+    {
+     "field": "registered_motion_periods",
+     "number": 3
+    },
+    {
+     "field": "average_hr",
+     "number": 4
+    },
+    {
+     "field": "average_hrv",
+     "number": 5
+    },
+    {
+     "field": "average_breathing_rate_per_minute",
+     "number": 6
+    },
+    {
+     "field": "raw_ppg_sampling_rate",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "OnDemandMotion",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "motion_counts",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "OnDemandSession",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "event_subtype",
+     "number": 2
+    },
+    {
+     "field": "skin_temp_interval_s",
+     "number": 3
+    },
+    {
+     "field": "motion_period_interval_s",
+     "number": 4
+    },
+    {
+     "field": "hr_interval_s",
+     "number": 5
+    },
+    {
+     "field": "hrv_interval_s",
+     "number": 6
+    },
+    {
+     "field": "breathing_rate_interval_s",
+     "number": 7
+    },
+    {
+     "field": "raw_ppg_ppfg_rate_hz",
+     "number": 8
+    },
+    {
+     "field": "max_session_duration_min",
+     "number": 9
+    }
+   ]
+  },
+  {
+   "name": "OpenAfeParameters",
+   "fields": [
+    {
+     "field": "ppg_measurement_slot",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "led_channel_description_id",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "led_current_in_half_ma_resolution",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "ppg1_channel_pd_mask",
+     "number": 4,
+     "getter_type": "PPGChannelPDMask"
+    },
+    {
+     "field": "ppg2_channel_pd_mask",
+     "number": 5,
+     "getter_type": "PPGChannelPDMask"
+    },
+    {
+     "field": "meas_tint",
+     "number": 6,
+     "getter_type": "MEAS_TINT"
+    },
+    {
+     "field": "adc_range",
+     "number": 7,
+     "getter_type": "int"
+    },
+    {
+     "field": "dac_offset",
+     "number": 8,
+     "getter_type": "int"
+    },
+    {
+     "field": "average_in_measurement_sample",
+     "number": 9,
+     "getter_type": "AVER"
+    },
+    {
+     "field": "hr_feature_mask",
+     "number": 10,
+     "getter_type": "int"
+    },
+    {
+     "field": "pd_setlng",
+     "number": 11,
+     "getter_type": "int"
+    },
+    {
+     "field": "led_setlng",
+     "number": 12,
+     "getter_type": "int"
+    },
+    {
+     "field": "led_range",
+     "number": 13,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "PpgAmplitudeInd",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "cv_ppg_amplitude",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "RawDataSamplerSession_v1",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "RawPpgData",
+   "fields": [
+    {
+     "field": "measurement",
+     "number": 1
+    }
+   ]
+  },
+  {
+   "name": "RawPpgMeasurement",
+   "fields": [
+    {
+     "field": "start_time",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "sample",
+     "number": 2
+    },
+    {
+     "field": "cva_ppg_sampler",
+     "number": 3,
+     "getter_type": "CvaPpgSamplerSession_v1"
+    }
+   ]
+  },
+  {
+   "name": "RawPpgSummary",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "period_start_ms",
+     "number": 2
+    },
+    {
+     "field": "selection_criteria",
+     "number": 3
+    },
+    {
+     "field": "ppg_sample_rate_hz",
+     "number": 4
+    },
+    {
+     "field": "sample_scale_factor",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "RdataPageEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "payload",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "RdataSessionEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "session_event_type",
+     "number": 2
+    },
+    {
+     "field": "ring_session_id",
+     "number": 3
+    },
+    {
+     "field": "page_count",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "RealStepsFFTset",
+   "fields": [
+    {
+     "field": "total_amplitude_mg",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "stride_frequency",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "stride_amplitude_frac",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "first_non_locomotor_frequency",
+     "number": 4,
+     "getter_type": "int"
+    },
+    {
+     "field": "first_non_locomotor_amplitude_frac",
+     "number": 5,
+     "getter_type": "int"
+    },
+    {
+     "field": "gait_amplitude_frac",
+     "number": 6,
+     "getter_type": "int"
+    },
+    {
+     "field": "frequency_bin_high_frac",
+     "number": 7,
+     "getter_type": "int"
+    },
+    {
+     "field": "frequency_bin_mid_frac",
+     "number": 8,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "RealStepsFeatures",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "first_fft_set",
+     "number": 2
+    },
+    {
+     "field": "second_fft_set",
+     "number": 3
+    },
+    {
+     "field": "third_fft_set",
+     "number": 4
+    },
+    {
+     "field": "sum_accel_mg_std",
+     "number": 5
+    },
+    {
+     "field": "y_accel_std_ratio",
+     "number": 6
+    },
+    {
+     "field": "z_accel_std_ratio",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "RealStepsSession_v1",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "Version"
+    }
+   ]
+  },
+  {
+   "name": "RepDebugData",
+   "fields": [
+    {
+     "field": "input_corruption_log",
+     "number": 1
+    }
+   ]
+  },
+  {
+   "name": "RestingHrSession_v1",
+   "fields": [
+    {
+     "field": "algorithm_version",
+     "number": 1,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "RestingHrSession_v2",
+   "fields": [
+    {
+     "field": "algorithm_version",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "high_frequency_mode",
+     "number": 2,
+     "getter_type": "boolean"
+    }
+   ]
+  },
+  {
+   "name": "RingData",
+   "fields": [
+    {
+     "field": "ring_start_ind",
+     "number": 1,
+     "getter_type": "RingStartInd"
+    },
+    {
+     "field": "time_sync_ind",
+     "number": 2,
+     "getter_type": "TimeSyncInd"
+    },
+    {
+     "field": "debug_event_ind",
+     "number": 3,
+     "getter_type": "DebugEventInd"
+    },
+    {
+     "field": "sleep_period_info",
+     "number": 4,
+     "getter_type": "SleepPeriodInfo"
+    },
+    {
+     "field": "motion_event",
+     "number": 5,
+     "getter_type": "MotionEvent"
+    },
+    {
+     "field": "bedtime_period",
+     "number": 6,
+     "getter_type": "BedtimePeriod"
+    },
+    {
+     "field": "ibi_and_amplitude_event",
+     "number": 7,
+     "getter_type": "IbiAndAmplitudeEvent"
+    },
+    {
+     "field": "sleep_acm_period",
+     "number": 8,
+     "getter_type": "SleepAcmPeriod"
+    },
+    {
+     "field": "sleep_temp_event",
+     "number": 9,
+     "getter_type": "SleepTempEvent"
+    },
+    {
+     "field": "temp_event",
+     "number": 10,
+     "getter_type": "TempEvent"
+    },
+    {
+     "field": "hrv_event",
+     "number": 11,
+     "getter_type": "HrvEvent"
+    },
+    {
+     "field": "alert_event",
+     "number": 12,
+     "getter_type": "AlertEvent"
+    },
+    {
+     "field": "debug_data_battery_level_changed",
+     "number": 13,
+     "getter_type": "DebugDataBatteryLevelChanged"
+    },
+    {
+     "field": "state_change_ind",
+     "number": 14,
+     "getter_type": "StateChangeInd"
+    },
+    {
+     "field": "real_steps_features",
+     "number": 15,
+     "getter_type": "RealStepsFeatures"
+    },
+    {
+     "field": "feature_session",
+     "number": 16,
+     "getter_type": "FeatureSession"
+    },
+    {
+     "field": "raw_ppg_data",
+     "number": 17,
+     "getter_type": "RawPpgData"
+    },
+    {
+     "field": "wear_event",
+     "number": 18,
+     "getter_type": "WearEvent"
+    },
+    {
+     "field": "activity_info_event",
+     "number": 19,
+     "getter_type": "ActivityInfoEvent"
+    },
+    {
+     "field": "ehr_trace_event",
+     "number": 20,
+     "getter_type": "EhrTraceEvent"
+    },
+    {
+     "field": "ehr_acm_intensity_event",
+     "number": 21,
+     "getter_type": "EhrAcmIntensityEvent"
+    },
+    {
+     "field": "sleep_summary_1",
+     "number": 22,
+     "getter_type": "SleepSummary1"
+    },
+    {
+     "field": "temp_period",
+     "number": 23,
+     "getter_type": "TempPeriod"
+    },
+    {
+     "field": "debug_data_ble_usage_statistics",
+     "number": 24,
+     "getter_type": "DebugDataBleUsageStatistics"
+    },
+    {
+     "field": "debug_data_ble_mode_switch",
+     "number": 25,
+     "getter_type": "DebugDataBleModeSwitch"
+    },
+    {
+     "field": "debug_data_hr_settings_data",
+     "number": 26,
+     "getter_type": "DebugDataHrSettingsData"
+    },
+    {
+     "field": "debug_data_sleep_statistics",
+     "number": 27,
+     "getter_type": "DebugDataSleepStatistics"
+    },
+    {
+     "field": "debug_data_flash_usage_statistics",
+     "number": 28,
+     "getter_type": "DebugDataFlashUsageStatistics"
+    },
+    {
+     "field": "debug_data_period_info_statistics",
+     "number": 29,
+     "getter_type": "DebugDataPeriodInfoStatistics"
+    },
+    {
+     "field": "debug_data_legacy_security_failure",
+     "number": 30,
+     "getter_type": "DebugDataLegacySecurityFailure"
+    },
+    {
+     "field": "debug_data_security_failure",
+     "number": 31,
+     "getter_type": "DebugDataSecurityFailure"
+    },
+    {
+     "field": "debug_data_background_dfu_state",
+     "number": 32,
+     "getter_type": "DebugDataBackgroundDFUState"
+    },
+    {
+     "field": "debug_data_charging_time",
+     "number": 33,
+     "getter_type": "DebugDataChargingTime"
+    },
+    {
+     "field": "debug_data_raw_data_dump",
+     "number": 34,
+     "getter_type": "DebugDataRawDataDump"
+    },
+    {
+     "field": "debug_data_fuel_gauge_statistics",
+     "number": 35,
+     "getter_type": "DebugDataFuelGaugeStatistics"
+    },
+    {
+     "field": "debug_data_finger_detection",
+     "number": 36,
+     "getter_type": "DebugDataFingerDetection"
+    },
+    {
+     "field": "debug_data_afe_ppg_settings",
+     "number": 37,
+     "getter_type": "DebugDataAfePpgSettings"
+    },
+    {
+     "field": "debug_data_ble_module_error",
+     "number": 38,
+     "getter_type": "DebugDataBleModuleError"
+    },
+    {
+     "field": "debug_data_ble_pairing_completed",
+     "number": 39,
+     "getter_type": "DebugDataBlePairingCompleted"
+    },
+    {
+     "field": "debug_data_bond_information_removed",
+     "number": 40,
+     "getter_type": "DebugDataBondInformationRemoved"
+    },
+    {
+     "field": "debug_data_event_sync_statistics",
+     "number": 41,
+     "getter_type": "DebugDataEventSyncStatistics"
+    },
+    {
+     "field": "debug_data_boot_loader_debug_log",
+     "number": 42,
+     "getter_type": "DebugDataBootLoaderDebugLog"
+    },
+    {
+     "field": "debug_data_crash_dump",
+     "number": 43,
+     "getter_type": "DebugDataCrashDump"
+    },
+    {
+     "field": "debug_data_crash_dump_event_queue",
+     "number": 44,
+     "getter_type": "DebugDataCrashDumpEventQueue"
+    },
+    {
+     "field": "debug_data_fuel_gauge_register_dump",
+     "number": 45,
+     "getter_type": "DebugDataFuelGaugeRegisterDump"
+    },
+    {
+     "field": "debug_data_ring_hw_information",
+     "number": 46,
+     "getter_type": "DebugDataRingHwInformation"
+    },
+    {
+     "field": "debug_data_charging_end_statistics",
+     "number": 47,
+     "getter_type": "DebugDataChargingEndStatistics"
+    },
+    {
+     "field": "debug_data_fuel_gauge_logging_registers",
+     "number": 48,
+     "getter_type": "DebugDataFuelGaugeLoggingRegisters"
+    },
+    {
+     "field": "debug_data_buffer_wrapped",
+     "number": 49,
+     "getter_type": "DebugDataBufferWrapped"
+    },
+    {
+     "field": "debug_data_event_sync_cache_statistics",
+     "number": 50,
+     "getter_type": "DebugDataEventSyncCacheStatistics"
+    },
+    {
+     "field": "debug_data_hardware_test_start_values",
+     "number": 51,
+     "getter_type": "DebugDataHardwareTestStartValues"
+    },
+    {
+     "field": "debug_data_charging_end_statistics_continued",
+     "number": 52,
+     "getter_type": "DebugDataChargingEndStatisticsContinued"
+    },
+    {
+     "field": "debug_data_afe_statistics_values",
+     "number": 53,
+     "getter_type": "DebugDataAfeStatisticsValues"
+    },
+    {
+     "field": "debug_data_acm_configuration_changed",
+     "number": 54,
+     "getter_type": "DebugDataAcmConfigurationChanged"
+    },
+    {
+     "field": "debug_data_stack_usage_statistics",
+     "number": 55,
+     "getter_type": "DebugDataStackUsageStatistics"
+    },
+    {
+     "field": "debug_data_field_test_mcu_pin_config_info_0",
+     "number": 56,
+     "getter_type": "DebugDataFieldTestMcuPinConfigInfo0"
+    },
+    {
+     "field": "debug_data_field_test_mcu_pin_config_info_1",
+     "number": 57,
+     "getter_type": "DebugDataFieldTestMcuPinConfigInfo1"
+    },
+    {
+     "field": "debug_data_hardware_test_pin_adc_check_data",
+     "number": 58,
+     "getter_type": "DebugDataHardwareTestPinAdcCheckData"
+    },
+    {
+     "field": "debug_data_hardware_test_adjacent_pin_adc_check_data",
+     "number": 59,
+     "getter_type": "DebugDataHardwareTestAdjacentPinAdcCheckData"
+    },
+    {
+     "field": "debug_data_ring_rotation_index_contributor",
+     "number": 60,
+     "getter_type": "DebugDataRingRotationIndexContributor"
+    },
+    {
+     "field": "debug_data_hardware_test_battery_dcir_test_data1",
+     "number": 61,
+     "getter_type": "DebugDataHardwareTestBatteryDcirTestData1"
+    },
+    {
+     "field": "debug_data_hardware_test_battery_dcir_test_data2",
+     "number": 62,
+     "getter_type": "DebugDataHardwareTestBatteryDcirTestData2"
+    },
+    {
+     "field": "debug_data_ppg_signal_quality_stats",
+     "number": 63,
+     "getter_type": "DebugDataPpgSignalQualityStats"
+    },
+    {
+     "field": "debug_data_charger_firmware_and_psn",
+     "number": 64,
+     "getter_type": "DebugDataChargerFirmwareAndPSN"
+    },
+    {
+     "field": "spo2_event",
+     "number": 65,
+     "getter_type": "Spo2Event"
+    },
+    {
+     "field": "ppg_amplitude_ind",
+     "number": 66,
+     "getter_type": "PpgAmplitudeInd"
+    },
+    {
+     "field": "meas_quality_event",
+     "number": 67,
+     "getter_type": "MeasQualityEvent"
+    },
+    {
+     "field": "ble_connection_ind_connected",
+     "number": 68,
+     "getter_type": "BleConnectionIndConnected"
+    },
+    {
+     "field": "ble_connection_ind_connected_extended",
+     "number": 69,
+     "getter_type": "BleConnectionIndConnectedExtended"
+    },
+    {
+     "field": "ble_connection_ind_disconnected",
+     "number": 70,
+     "getter_type": "BleConnectionIndDisconnected"
+    },
+    {
+     "field": "ble_connection_ind_disconnected_extended",
+     "number": 71,
+     "getter_type": "BleConnectionIndDisconnectedExtended"
+    },
+    {
+     "field": "ble_connection_ind_disconnected_extended2",
+     "number": 72,
+     "getter_type": "BleConnectionIndDisconnectedExtended2"
+    },
+    {
+     "field": "ble_connection_ind_disconnected_extended_link_quality",
+     "number": 73,
+     "getter_type": "BleConnectionIndDisconnectedExtendedLinkQuality"
+    },
+    {
+     "field": "selftest_event",
+     "number": 74,
+     "getter_type": "SelftestEvent"
+    },
+    {
+     "field": "green_ibi_quality_event",
+     "number": 75,
+     "getter_type": "GreenIbiQualityEvent"
+    },
+    {
+     "field": "debug_data_open_afe_ppg_settings_data",
+     "number": 76,
+     "getter_type": "DebugDataOpenAfePpgSettingsData"
+    },
+    {
+     "field": "debug_data_field_test_information1",
+     "number": 77,
+     "getter_type": "DebugDataFieldTestInformation1"
+    },
+    {
+     "field": "debug_data_field_test_information2",
+     "number": 78,
+     "getter_type": "DebugDataFieldTestInformation2"
+    },
+    {
+     "field": "debug_data_field_test_information3",
+     "number": 79,
+     "getter_type": "DebugDataFieldTestInformation3"
+    },
+    {
+     "field": "debug_data_field_test_information4",
+     "number": 80,
+     "getter_type": "DebugDataFieldTestInformation4"
+    },
+    {
+     "field": "debug_data_hardware_test_result_values",
+     "number": 81,
+     "getter_type": "DebugDataHardwareTestResultValues"
+    },
+    {
+     "field": "sleep_summary_2",
+     "number": 82,
+     "getter_type": "SleepSummary2"
+    },
+    {
+     "field": "sleep_summary_3",
+     "number": 83,
+     "getter_type": "SleepSummary3"
+    },
+    {
+     "field": "sleep_summary_4",
+     "number": 84,
+     "getter_type": "SleepSummary4"
+    },
+    {
+     "field": "sleep_phase_details",
+     "number": 85,
+     "getter_type": "SleepPhaseDetails"
+    },
+    {
+     "field": "sleep_phase_data",
+     "number": 86,
+     "getter_type": "SleepPhaseData"
+    },
+    {
+     "field": "selftest_data_event",
+     "number": 87,
+     "getter_type": "SelftestDataEvent"
+    },
+    {
+     "field": "spo2_ibi_and_amplitude_event",
+     "number": 88,
+     "getter_type": "Spo2IbiAndAmplitudeEvent"
+    },
+    {
+     "field": "motion_period",
+     "number": 89,
+     "getter_type": "MotionPeriod"
+    },
+    {
+     "field": "raw_ppg_summary",
+     "number": 90,
+     "getter_type": "RawPpgSummary"
+    },
+    {
+     "field": "debug_data_charger_link_params",
+     "number": 91,
+     "getter_type": "DebugDataChargerLinkParams"
+    },
+    {
+     "field": "debug_data_charger_self_test_results",
+     "number": 92,
+     "getter_type": "DebugDataChargerSelfTestResults"
+    },
+    {
+     "field": "green_ibi_and_amp_event",
+     "number": 93,
+     "getter_type": "GreenIbiAndAmpEvent"
+    },
+    {
+     "field": "scan_start",
+     "number": 95,
+     "getter_type": "ScanStart"
+    },
+    {
+     "field": "scan_end",
+     "number": 96,
+     "getter_type": "ScanEnd"
+    },
+    {
+     "field": "on_demand_session",
+     "number": 97,
+     "getter_type": "OnDemandSession"
+    },
+    {
+     "field": "on_demand_meas",
+     "number": 99,
+     "getter_type": "OnDemandMeas"
+    },
+    {
+     "field": "on_demand_motion",
+     "number": 101,
+     "getter_type": "OnDemandMotion"
+    },
+    {
+     "field": "spo2_stable_event",
+     "number": 102,
+     "getter_type": "Spo2StableEvent"
+    },
+    {
+     "field": "spo2_combo_data",
+     "number": 103,
+     "getter_type": "Spo2ComboData"
+    },
+    {
+     "field": "ambient_event",
+     "number": 104,
+     "getter_type": "AmbientEvent"
+    },
+    {
+     "field": "debug_data_raw_ring_battery_voltage",
+     "number": 105,
+     "getter_type": "DebugDataRawRingBatteryVoltage"
+    },
+    {
+     "field": "debug_data_data_reliability_index",
+     "number": 106,
+     "getter_type": "DebugDataDataReliabilityIndex"
+    },
+    {
+     "field": "debug_data_hardware_test_external_clock_measurement_data",
+     "number": 107,
+     "getter_type": "DebugDataHardwareTestExternalClockMeasurementData"
+    },
+    {
+     "field": "time_sync_ind_skipped",
+     "number": 108,
+     "getter_type": "TimeSyncIndSkipped"
+    },
+    {
+     "field": "debug_data_low_battery_notification_trigger",
+     "number": 109,
+     "getter_type": "DebugDataLowBatteryNotificationTrigger"
+    },
+    {
+     "field": "debug_data_daily_drop_sample",
+     "number": 110,
+     "getter_type": "DebugDataDailyDropSample"
+    },
+    {
+     "field": "debug_data_charger_debug_information",
+     "number": 111,
+     "getter_type": "DebugDataChargerDebugInformation"
+    },
+    {
+     "field": "debug_event_charging_status",
+     "number": 112,
+     "getter_type": "DebugEventChargingStatus"
+    },
+    {
+     "field": "aohr_event",
+     "number": 113,
+     "getter_type": "AohrEvent"
+    },
+    {
+     "field": "atlas_metadata",
+     "number": 114,
+     "getter_type": "AtlasMetadata"
+    },
+    {
+     "field": "atlas_raw_data",
+     "number": 115,
+     "getter_type": "AtlasRawData"
+    },
+    {
+     "field": "atlas_data",
+     "number": 116,
+     "getter_type": "AtlasData"
+    },
+    {
+     "field": "spo2_r_pi_event",
+     "number": 117,
+     "getter_type": "Spo2RPiEvent"
+    },
+    {
+     "field": "eda_raw_data",
+     "number": 118,
+     "getter_type": "EdaRawDataTensor"
+    },
+    {
+     "field": "rdata_page_event",
+     "number": 119,
+     "getter_type": "RdataPageEvent"
+    },
+    {
+     "field": "rdata_session_event",
+     "number": 120,
+     "getter_type": "RdataSessionEvent"
+    },
+    {
+     "field": "debug_data_coredump",
+     "number": 121,
+     "getter_type": "DebugDataCoredump"
+    },
+    {
+     "field": "debug_data_event_statistics_data",
+     "number": 122,
+     "getter_type": "DebugDataEventStatisticsData"
+    },
+    {
+     "field": "debug_data_fuel_gauge_capacity_delta_statistics",
+     "number": 123,
+     "getter_type": "DebugDataFuelGaugeCapacityDeltaStatistics"
+    },
+    {
+     "field": "debug_data_afe_settings_data",
+     "number": 125,
+     "getter_type": "DebugDataAfeSettingsData"
+    },
+    {
+     "field": "debug_data_agc_settings",
+     "number": 126,
+     "getter_type": "DebugDataAgcSettings"
+    },
+    {
+     "field": "debug_data_failure_notification",
+     "number": 127,
+     "getter_type": "DebugDataFailureNotification"
+    },
+    {
+     "field": "debug_data_interrupt_stats",
+     "number": 128,
+     "getter_type": "DebugDataInterruptStats"
+    },
+    {
+     "field": "debug_data_pinch",
+     "number": 129,
+     "getter_type": "DebugDataPinch"
+    },
+    {
+     "field": "firmware_experimental_value",
+     "number": 138,
+     "getter_type": "FirmwareExperimentalValues"
+    },
+    {
+     "field": "ble_connection_ind_remote_info",
+     "number": 173,
+     "getter_type": "BleConnectionIndRemoteInfo"
+    },
+    {
+     "field": "events",
+     "number": 1000,
+     "getter_type": "Events"
+    },
+    {
+     "field": "rep_debug_data",
+     "number": 2000,
+     "getter_type": "RepDebugData"
+    },
+    {
+     "field": "exception_log",
+     "number": 3000
+    }
+   ]
+  },
+  {
+   "name": "RingStartInd",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "resetreas_bit_map",
+     "number": 2
+    },
+    {
+     "field": "hard_fault_indicator",
+     "number": 3
+    },
+    {
+     "field": "ring_firmware_version_major",
+     "number": 4
+    },
+    {
+     "field": "ring_firmware_version_middle",
+     "number": 5
+    },
+    {
+     "field": "ring_firmware_version_minor",
+     "number": 6
+    },
+    {
+     "field": "ring_bootloader_version_major",
+     "number": 7
+    },
+    {
+     "field": "ring_bootloader_version_middle",
+     "number": 8
+    },
+    {
+     "field": "ring_bootloader_version_minor",
+     "number": 9
+    },
+    {
+     "field": "ring_api_version_major",
+     "number": 10
+    },
+    {
+     "field": "ring_api_version_middle",
+     "number": 11
+    },
+    {
+     "field": "ring_api_version_minor",
+     "number": 12
+    },
+    {
+     "field": "ring_factory_reset_state",
+     "number": 13
+    },
+    {
+     "field": "ring_debug_fw_used",
+     "number": 14
+    },
+    {
+     "field": "ring_type",
+     "number": 15
+    }
+   ]
+  },
+  {
+   "name": "ScanEnd",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "success_code",
+     "number": 2
+    },
+    {
+     "field": "scan_duration_sec",
+     "number": 3
+    },
+    {
+     "field": "slot",
+     "number": 4
+    },
+    {
+     "field": "slot_2",
+     "number": 5
+    },
+    {
+     "field": "slot_3",
+     "number": 6
+    },
+    {
+     "field": "slot_4",
+     "number": 7
+    },
+    {
+     "field": "channel_id",
+     "number": 8
+    },
+    {
+     "field": "channel_id_2",
+     "number": 9
+    },
+    {
+     "field": "channel_id_3",
+     "number": 10
+    },
+    {
+     "field": "channel_id_4",
+     "number": 11
+    },
+    {
+     "field": "pd_mask",
+     "number": 12
+    },
+    {
+     "field": "pd_mask_2",
+     "number": 13
+    },
+    {
+     "field": "pd_mask_3",
+     "number": 14
+    },
+    {
+     "field": "pd_mask_4",
+     "number": 15
+    }
+   ]
+  },
+  {
+   "name": "ScanStart",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "triggering_feature",
+     "number": 2
+    },
+    {
+     "field": "trigger_reason",
+     "number": 3
+    },
+    {
+     "field": "classification_metric",
+     "number": 4
+    },
+    {
+     "field": "candidate_slot_1",
+     "number": 5
+    },
+    {
+     "field": "candidate_slot_2",
+     "number": 6
+    },
+    {
+     "field": "candidate_slot_3",
+     "number": 7
+    },
+    {
+     "field": "candidate_slot_4",
+     "number": 8
+    },
+    {
+     "field": "candidate_slot_5",
+     "number": 9
+    },
+    {
+     "field": "candidate_slot_6",
+     "number": 10
+    }
+   ]
+  },
+  {
+   "name": "SelftestData",
+   "fields": [
+    {
+     "field": "pmic",
+     "number": 1,
+     "getter_type": "SelftestData_PMIC"
+    },
+    {
+     "field": "afe",
+     "number": 2,
+     "getter_type": "SelftestData_AFE"
+    },
+    {
+     "field": "temp_crosscheck",
+     "number": 3,
+     "getter_type": "SelftestData_TempCrosscheck"
+    },
+    {
+     "field": "clock",
+     "number": 4,
+     "getter_type": "SelftestData_Clock"
+    },
+    {
+     "field": "empty",
+     "number": 5,
+     "getter_type": "SelftestData_Empty"
+    }
+   ]
+  },
+  {
+   "name": "SelftestDataEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "executed_test",
+     "number": 2
+    },
+    {
+     "field": "failed_test",
+     "number": 3
+    },
+    {
+     "field": "result",
+     "number": 4
+    },
+    {
+     "field": "selftest_id",
+     "number": 5
+    },
+    {
+     "field": "detailed_id",
+     "number": 6
+    },
+    {
+     "field": "detailed_data",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "SelftestData_AFE",
+   "fields": [
+    {
+     "field": "part_id",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "led_pd_samples",
+     "number": 2
+    },
+    {
+     "field": "ecg_samples",
+     "number": 3
+    },
+    {
+     "field": "bioz_samples",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "SelftestData_Clock",
+   "fields": [
+    {
+     "field": "part_id",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "source",
+     "number": 2,
+     "getter_type": "ClockSource"
+    }
+   ]
+  },
+  {
+   "name": "SelftestData_PMIC",
+   "fields": [
+    {
+     "field": "part_id",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "register_0",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "register_1",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "register_2",
+     "number": 4,
+     "getter_type": "int"
+    },
+    {
+     "field": "register_3",
+     "number": 5,
+     "getter_type": "int"
+    },
+    {
+     "field": "fault_bits",
+     "number": 6,
+     "getter_type": "int"
+    },
+    {
+     "field": "temp_centidegree",
+     "number": 7,
+     "getter_type": "int"
+    },
+    {
+     "field": "vled_mv",
+     "number": 8,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "SelftestData_TempCrosscheck",
+   "fields": [
+    {
+     "field": "part_id",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "reference_temp",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "accelerometer_temp",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "fuel_gauge_temp",
+     "number": 4,
+     "getter_type": "int"
+    },
+    {
+     "field": "cpu_temp",
+     "number": 5,
+     "getter_type": "int"
+    },
+    {
+     "field": "pmic_temp",
+     "number": 6,
+     "getter_type": "int"
+    },
+    {
+     "field": "ntc1_temp",
+     "number": 7,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "SelftestEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "passed_test",
+     "number": 2
+    },
+    {
+     "field": "failed_test",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "SleepAcmPeriod",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "tmean",
+     "number": 2
+    },
+    {
+     "field": "max",
+     "number": 3
+    },
+    {
+     "field": "iqr",
+     "number": 4
+    },
+    {
+     "field": "mad_tmean",
+     "number": 5
+    },
+    {
+     "field": "mad_max",
+     "number": 6
+    },
+    {
+     "field": "mad_iqr",
+     "number": 7
+    }
+   ]
+  },
+  {
+   "name": "SleepPeriodInfo",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "average_hr",
+     "number": 2
+    },
+    {
+     "field": "hr_trend",
+     "number": 3
+    },
+    {
+     "field": "mzci",
+     "number": 4
+    },
+    {
+     "field": "dzci",
+     "number": 5
+    },
+    {
+     "field": "breath",
+     "number": 6
+    },
+    {
+     "field": "breath_v",
+     "number": 7
+    },
+    {
+     "field": "motion_count",
+     "number": 8
+    },
+    {
+     "field": "sleep_state",
+     "number": 9
+    },
+    {
+     "field": "cv",
+     "number": 10
+    }
+   ]
+  },
+  {
+   "name": "SleepPhaseData",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "start_time",
+     "number": 2
+    },
+    {
+     "field": "sleep_phases",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "SleepPhaseDetails",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "start_time",
+     "number": 2
+    },
+    {
+     "field": "sleep_phases",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "SleepSummary1",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "bedtime_start",
+     "number": 2
+    },
+    {
+     "field": "bedtime_end",
+     "number": 3
+    },
+    {
+     "field": "start_timezone_seconds",
+     "number": 4
+    },
+    {
+     "field": "end_timezone_seconds",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "SleepSummary2",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "wake_time_30s_periods",
+     "number": 2
+    },
+    {
+     "field": "rem_sleep_time_30s_periods",
+     "number": 3
+    },
+    {
+     "field": "light_sleep_time_30s_periods",
+     "number": 4
+    },
+    {
+     "field": "deep_sleep_time_30s_periods",
+     "number": 5
+    },
+    {
+     "field": "time_of_lowest_hr_30s_period",
+     "number": 6
+    },
+    {
+     "field": "lowest_hr_during_night",
+     "number": 7
+    },
+    {
+     "field": "sleep_quality_score",
+     "number": 8
+    },
+    {
+     "field": "wake_up_count",
+     "number": 9
+    },
+    {
+     "field": "sleep_onset_latency_30s_periods",
+     "number": 10
+    }
+   ]
+  },
+  {
+   "name": "SleepSummary3",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "average_breath_rate",
+     "number": 2
+    },
+    {
+     "field": "std_dev_breath_rate",
+     "number": 3
+    },
+    {
+     "field": "average_heart_rate",
+     "number": 4
+    },
+    {
+     "field": "midpoint_of_sleep",
+     "number": 5
+    },
+    {
+     "field": "highest_temperature",
+     "number": 6
+    },
+    {
+     "field": "restless_period_count",
+     "number": 7
+    },
+    {
+     "field": "got_up_count",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "name": "SleepSummary4",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "sleep_score_contrib",
+     "number": 2
+    },
+    {
+     "field": "deep_sleep_score_contrib",
+     "number": 3
+    },
+    {
+     "field": "rem_sleep_score_contrib",
+     "number": 4
+    },
+    {
+     "field": "sleep_efficiency_score_contrib",
+     "number": 5
+    },
+    {
+     "field": "sleep_latency_score_contrib",
+     "number": 6
+    },
+    {
+     "field": "sleep_disturbances_score_contrib",
+     "number": 7
+    },
+    {
+     "field": "circadian_alignment_score_contrib",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "name": "SleepTempEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "temp",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "Spo2ComboData",
+   "fields": [
+    {
+     "field": "event",
+     "number": 1
+    }
+   ]
+  },
+  {
+   "name": "Spo2ComboEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1,
+     "getter_type": "long"
+    },
+    {
+     "field": "items",
+     "number": 2
+    },
+    {
+     "field": "flush",
+     "number": 3,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "Spo2DcEvent",
+   "fields": [
+    {
+     "field": "channel_index",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "beat_index",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "timestamp",
+     "number": 3,
+     "getter_type": "long"
+    },
+    {
+     "field": "dc",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "Spo2Event",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "beat_offset",
+     "number": 2
+    },
+    {
+     "field": "beat_index",
+     "number": 3
+    },
+    {
+     "field": "spo2_value",
+     "number": 4
+    },
+    {
+     "field": "timestamp_fixed",
+     "number": 5
+    },
+    {
+     "field": "flush",
+     "number": 6
+    }
+   ]
+  },
+  {
+   "name": "Spo2IbiAndAmplitudeEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ibi_ms",
+     "number": 2
+    },
+    {
+     "field": "amp",
+     "number": 3
+    },
+    {
+     "field": "beat_index",
+     "number": 4
+    },
+    {
+     "field": "channel_id",
+     "number": 5
+    }
+   ]
+  },
+  {
+   "name": "Spo2Item",
+   "fields": [
+    {
+     "field": "red_dc",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "ir_dc",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "ir_amplitude",
+     "number": 3,
+     "getter_type": "int"
+    },
+    {
+     "field": "ir_pulse_count",
+     "number": 4,
+     "getter_type": "int"
+    },
+    {
+     "field": "spo2",
+     "number": 5,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "Spo2RPiEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "r_value",
+     "number": 2
+    },
+    {
+     "field": "ir_pi",
+     "number": 3
+    },
+    {
+     "field": "timestamp_original",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "Spo2Session_v1",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "Version"
+    }
+   ]
+  },
+  {
+   "name": "Spo2Session_v3",
+   "fields": [
+    {
+     "field": "version",
+     "number": 1,
+     "getter_type": "Version"
+    },
+    {
+     "field": "high_frequency_mode",
+     "number": 2,
+     "getter_type": "boolean"
+    }
+   ]
+  },
+  {
+   "name": "Spo2StableEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "spo2_avg",
+     "number": 2
+    },
+    {
+     "field": "duration_seconds",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "StateChangeInd",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "state",
+     "number": 2
+    },
+    {
+     "field": "text",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "TempEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "temp1",
+     "number": 2
+    },
+    {
+     "field": "temp2",
+     "number": 3
+    },
+    {
+     "field": "temp3",
+     "number": 4
+    },
+    {
+     "field": "temp4",
+     "number": 5
+    },
+    {
+     "field": "temp5",
+     "number": 6
+    },
+    {
+     "field": "temp6",
+     "number": 7
+    },
+    {
+     "field": "temp7",
+     "number": 8
+    }
+   ]
+  },
+  {
+   "name": "TempPeriod",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "temp",
+     "number": 2
+    }
+   ]
+  },
+  {
+   "name": "TimeSyncInd",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ring_time",
+     "number": 2
+    },
+    {
+     "field": "timezone_seconds",
+     "number": 3
+    }
+   ]
+  },
+  {
+   "name": "TimeSyncIndSkipped",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "ring_time",
+     "number": 2
+    },
+    {
+     "field": "timezone_seconds",
+     "number": 3
+    },
+    {
+     "field": "skip_reason",
+     "number": 4
+    }
+   ]
+  },
+  {
+   "name": "Version",
+   "fields": [
+    {
+     "field": "major",
+     "number": 1,
+     "getter_type": "int"
+    },
+    {
+     "field": "middle",
+     "number": 2,
+     "getter_type": "int"
+    },
+    {
+     "field": "minor",
+     "number": 3,
+     "getter_type": "int"
+    }
+   ]
+  },
+  {
+   "name": "WearEvent",
+   "fields": [
+    {
+     "field": "timestamp",
+     "number": 1
+    },
+    {
+     "field": "state",
+     "number": 2
+    },
+    {
+     "field": "text",
+     "number": 3
+    }
+   ]
+  }
+ ]
+}

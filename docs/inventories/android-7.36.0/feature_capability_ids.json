@@ -1,0 +1,151 @@
+{
+ "source_class": "com.ouraring.core.model.FeatureCapabilityId",
+ "count": 29,
+ "capabilities": [
+  {
+   "name": "CAP_BACKGROUND_DFU",
+   "value": 0,
+   "value_hex": "0x00"
+  },
+  {
+   "name": "CAP_RESEARCH_DATA",
+   "value": 1,
+   "value_hex": "0x01"
+  },
+  {
+   "name": "CAP_DAYTIME_HR",
+   "value": 2,
+   "value_hex": "0x02"
+  },
+  {
+   "name": "CAP_EXERCISE_HR",
+   "value": 3,
+   "value_hex": "0x03"
+  },
+  {
+   "name": "CAP_SPO2",
+   "value": 4,
+   "value_hex": "0x04"
+  },
+  {
+   "name": "CAP_BUNDLING",
+   "value": 5,
+   "value_hex": "0x05"
+  },
+  {
+   "name": "CAP_ENCRYPTED_API",
+   "value": 6,
+   "value_hex": "0x06"
+  },
+  {
+   "name": "CAP_TAP_TO_TAG",
+   "value": 7,
+   "value_hex": "0x07"
+  },
+  {
+   "name": "CAP_RESTING_HR",
+   "value": 8,
+   "value_hex": "0x08"
+  },
+  {
+   "name": "CAP_APP_AUTH",
+   "value": 9,
+   "value_hex": "0x09"
+  },
+  {
+   "name": "CAP_BLE_MODE",
+   "value": 10,
+   "value_hex": "0x0A"
+  },
+  {
+   "name": "CAP_REAL_STEPS",
+   "value": 11,
+   "value_hex": "0x0B"
+  },
+  {
+   "name": "CAP_EXPERIMENTAL",
+   "value": 12,
+   "value_hex": "0x0C"
+  },
+  {
+   "name": "CAP_CVA_PPG_SAMPLER",
+   "value": 13,
+   "value_hex": "0x0D"
+  },
+  {
+   "name": "CAP_CHARGING_CONTROL",
+   "value": 14,
+   "value_hex": "0x0E"
+  },
+  {
+   "name": "CAP_GREENLEAF",
+   "value": 15,
+   "value_hex": "0x0F"
+  },
+  {
+   "name": "CAP_AMBIENT_LIGHT",
+   "value": 16,
+   "value_hex": "0x10"
+  },
+  {
+   "name": "CAP_SPECIAL_FEATURE",
+   "value": 17,
+   "value_hex": "0x11"
+  },
+  {
+   "name": "CAP_RAW_DATA_SAMPLER",
+   "value": 18,
+   "value_hex": "0x12"
+  },
+  {
+   "name": "CAP_AOHR",
+   "value": 19,
+   "value_hex": "0x13"
+  },
+  {
+   "name": "CAP_ATLAS",
+   "value": 21,
+   "value_hex": "0x15"
+  },
+  {
+   "name": "CAP_LONG_EVENTS",
+   "value": 22,
+   "value_hex": "0x16"
+  },
+  {
+   "name": "CAP_MW_PPG_SAMPLER",
+   "value": 25,
+   "value_hex": "0x19"
+  },
+  {
+   "name": "CAP_EDA",
+   "value": 26,
+   "value_hex": "0x1A"
+  },
+  {
+   "name": "CAP_ALERT",
+   "value": 27,
+   "value_hex": "0x1B"
+  },
+  {
+   "name": "CAP_RAW_DATA_EVENTS",
+   "value": 29,
+   "value_hex": "0x1D"
+  },
+  {
+   "name": "CAP_HR_BROADCASTING",
+   "value": 30,
+   "value_hex": "0x1E"
+  },
+  {
+   "name": "CAP_DUTY_CYCLED_ADV",
+   "value": 36,
+   "value_hex": "0x24"
+  },
+  {
+   "name": "CAP_BASALT",
+   "value": 39,
+   "value_hex": "0x27"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "source_class": "com.ouraring.ringeventparser.data.RawEventTypes",
+ "count": 9,
+ "groups": [
+  {
+   "name": "TIME",
+   "index": 0,
+   "events": [
+    "API_TIME_SYNC_IND",
+    "API_DEBUG_EVENT_IND",
+    "API_RING_START_IND"
+   ]
+  },
+  {
+   "name": "AMBIENT",
+   "index": 1,
+   "events": [
+    "API_AMBIENT_EVENT"
+   ]
+  },
+  {
+   "name": "TIMESERIES_DATA",
+   "index": 2,
+   "events": [
+    "API_DEBUG_DATA",
+    "API_STATE_CHANGE_IND",
+    "API_BLE_CONNECTION_IND",
+    "API_IBI_AND_AMPLITUDE_EVENT",
+    "API_FEATURE_SESSION",
+    "API_SELFTEST_DATA_EVENT",
+    "API_SCAN_START",
+    "API_SCAN_END",
+    "API_RING_START_IND"
+   ]
+  },
+  {
+   "name": "PPG",
+   "index": 3,
+   "events": [
+    "API_FEATURE_SESSION",
+    "API_CVA_RAW_PPG_DATA"
+   ]
+  },
+  {
+   "name": "VESTA",
+   "index": 4,
+   "events": [
+    "API_FEATURE_SESSION",
+    "API_VESTA_RAW_DATA"
+   ]
+  },
+  {
+   "name": "FEATURE_SESSION",
+   "index": 5,
+   "events": [
+    "API_FEATURE_SESSION"
+   ]
+  },
+  {
+   "name": "STATELESS_ACTIVITY_EVENTS",
+   "index": 6,
+   "events": [
+    "API_WEAR_EVENT",
+    "API_ACTIVITY_INFO",
+    "API_ALERT_EVENT"
+   ]
+  },
+  {
+   "name": "WHR",
+   "index": 7,
+   "events": [
+    "API_FEATURE_SESSION",
+    "API_EHR_TRACE_EVENT",
+    "API_EHR_ACM_INTENSITY_EVENT"
+   ]
+  },
+  {
+   "name": "GREEN_IBI",
+   "index": 8,
+   "events": [
+    "API_FEATURE_SESSION",
+    "API_GREEN_IBI_QUALITY_EVENT"
+   ]
+  }
+ ]
+}
