@@ -1,12 +1,12 @@
 # Oura Android 7.36.0 app inventory (static)
 
-Static identifiers and schema names extracted from the Oura Android app 7.36.0 (versionCode 261208040), package `com.ouraring.oura`, `base.apk` SHA-256 `55cb7648ef02790ec6c4845f32e3a40f6886152fc63650ee9794793a1d5ad727`. No Oura code is included here; these are class/field/enum facts observed after JADX decompilation. Complements [`android-app-reversing.md`](../android-app-reversing.md), [`ring-features.md`](../ring-features.md), and `tools/oura_protocol.py`.
+Static identifiers and schema names extracted from the Oura Android app 7.36.0 (versionCode 261208040), package `com.ouraring.oura`, `base.apk` SHA-256 `55cb7648ef02790ec6c4845f32e3a40f6886152fc63650ee9794793a1d5ad727`. No Oura code is included here; these are class/field/enum facts observed after JADX decompilation. Complements [`android-app-reversing.md`](android-app-reversing.md), [`ring-features.md`](ring-features.md), and `tools/oura_protocol.py`.
 
-Artifacts in this directory are generated from the decompiled app and the README tables are derived from them. Treat names as app-internal identifiers, not as proof of runtime behavior.
+The JSON files in [`inventories/android-7.36.0/`](inventories/android-7.36.0/) are generated from the decompiled app, and the tables below are derived from them. Only ring-facing names are kept; app screens, server models and feature flags are left out. Treat names as app-internal identifiers, not as proof of runtime behavior.
 
-## Fresh event tags not in upstream `EVENT_TAGS`
+## Event tags missing from the Python tool
 
-The app `RingEventType` enum has 70 entries (0x41–0x8C). These 8 tags are absent from `tools/oura_protocol.py` as of this writing:
+The app `RingEventType` enum has 70 entries (0x41–0x8C). These 8 are absent from `EVENT_TAGS` in `tools/oura_protocol.py`. The Rust decoder (`crates/oura-protocol/src/events.rs`) already handles all of them except `0x8C`.
 
 | tag | `RingEventType` |
 |---|---|
@@ -19,7 +19,7 @@ The app `RingEventType` enum has 70 entries (0x41–0x8C). These 8 tags are abse
 | `0x8B` (139) | `API_SPO2_R_PI_EVENT` |
 | `0x8C` (140) | `API_VESTA_RAW_DATA` |
 
-Notable name mismatch: `0x59` is `API_VESTA_EVENT` in 7.36.0, while upstream names it `eda_event`. Both `Eda*` and `Vesta*` parser model classes exist; runtime mapping needs verification.
+Notable name mismatch: `0x59` is `API_VESTA_EVENT` in 7.36.0, while `EVENT_TAGS` names it `eda_event` and the Rust decoder labels its samples `ambient`. Both `Eda*` and `Vesta*` parser model classes exist; runtime mapping needs verification.
 
 ## RingEventType (`com.ouraring.ringeventparser.data.RingEventType`)
 
@@ -96,7 +96,7 @@ Notable name mismatch: `0x59` is `API_VESTA_EVENT` in 7.36.0, while upstream nam
 | `0x8B` | 139 | `API_SPO2_R_PI_EVENT` |
 | `0x8C` | 140 | `API_VESTA_RAW_DATA` |
 
-Source JSON: [`ring_event_types.json`](ring_event_types.json) (70 entries).
+Source JSON: [`ring_event_types.json`](inventories/android-7.36.0/ring_event_types.json) (70 entries).
 
 ## FeatureCapabilityId (`com.ouraring.core.model.FeatureCapabilityId`)
 
@@ -132,7 +132,7 @@ Source JSON: [`ring_event_types.json`](ring_event_types.json) (70 entries).
 | 36 (`0x24`) | `CAP_DUTY_CYCLED_ADV` |
 | 39 (`0x27`) | `CAP_BASALT` |
 
-Source JSON: [`feature_capability_ids.json`](feature_capability_ids.json) (29 entries).
+Source JSON: [`feature_capability_ids.json`](inventories/android-7.36.0/feature_capability_ids.json) (29 entries).
 
 ## RawEventTypes groups (`com.ouraring.ringeventparser.data.RawEventTypes`)
 
@@ -146,7 +146,7 @@ Source JSON: [`feature_capability_ids.json`](feature_capability_ids.json) (29 en
 - **WHR**: `API_FEATURE_SESSION`, `API_EHR_TRACE_EVENT`, `API_EHR_ACM_INTENSITY_EVENT`
 - **GREEN_IBI**: `API_FEATURE_SESSION`, `API_GREEN_IBI_QUALITY_EVENT`
 
-Source JSON: [`raw_event_types.json`](raw_event_types.json).
+Source JSON: [`raw_event_types.json`](inventories/android-7.36.0/raw_event_types.json).
 
 ## Event parser wire messages (`Ringeventparser` protobuf-like classes)
 
@@ -154,27 +154,13 @@ The decompiled `com.ouraring.ringeventparser.Ringeventparser` holds 176 message 
 
 `IbiAndAmplitudeEvent`: timestamp=1, ibi=2, amp=3, timestamp_original=4
 
-Full message/field-number map: [`ring_event_parser_messages.json`](ring_event_parser_messages.json).
-
-## Realm/state model field names (`com.ouraring.core.realm.model.dist.android.*Fields`)
-
-227 model field-schema classes, 2552 snake_case keys; e.g. `AADActivityHistoryFeatureSet`: `behavior_id`, `day`, `end_time`, `end_time_tz`, `id`, `job_runner_version`, `meta.updated_at`, `meta.version`, `payload_version`, `producer_timestamp`, `source_collection`, `source_collection_record_id`, `start_time`, `start_time_tz`.
-
-Full map: [`realm_model_fields.json`](realm_model_fields.json).
-
-## Backend feature definitions (`FeatureDefinitions`)
-
-669 authenticated feature-flag classes and 12 unauthenticated classes, with their property names. Source JSON: [`feature_definitions.json`](feature_definitions.json).
-
-## App server models (`AppServerModels`)
-
-586 nested classes; 292 classes carry enum-like literal/index/value constants (e.g. hardware types, product/colour values, server enums). Source JSON: [`app_server_models.json`](app_server_models.json).
+Full message/field-number map: [`ring_event_parser_messages.json`](inventories/android-7.36.0/ring_event_parser_messages.json).
 
 ## OuraKit operations/enums
 
 73 operation-side classes; request tags observed: `Authenticate`=47, `CheckSleepAnalysis`=40, `DFUActivate`=43, `DFUBlockTransfer`=43, `DFUReset`=43, `DFUStart`=43, `EnableBundling`=47, `EnableFlightMode`=38, `ExtGetEvent`=47, `GetAuthNonce`=47, `GetBatteryLevel`=12, `GetCapabilities`=47, `GetDutyCycledAdvDutyCycle`=47, `GetDutyCycledAdvInfo`=47, `GetEvent`=16, `GetFeatureLatestValues`=47, `GetFeatureParam`=47, `GetFeatureStatus`=47, `GetFirmwareVersion`=8, `GetHrBroadcastingInfo`=47, `GetProductInfo`=24, `RDataClear`=3, `RDataStop`=3, `ResetMemory`=26, `RunSelfTest`=10, `SecurityApiOperation`=47, `SetAuthKey`=36, `SetBleMode`=22, `SetFeatureMode`=47, `SetFeatureParameters`=47, `SetFeatureParametersWithResult`=47, `SetFeatureSubscription`=47, `SetManufacturingInfo`=55, `SetNotification`=28, `SetRealtimeMeasurements`=6, `SetRingChargingStatusSubscription`=47, `SetRingMode`=49, `StartFwUpdate`=14, `SyncManufacturingInfo`=57, `SyncTime`=18.
 
-Source JSON: [`ourakit_operations.json`](ourakit_operations.json). Other enums (capabilities, RingInfo color/design/hardware type, FeatureMode/FeatureRequestResult, RDataRequestSubtag, etc.) are in [`enums.json`](enums.json).
+Source JSON: [`ourakit_operations.json`](inventories/android-7.36.0/ourakit_operations.json). Other ring enums (capabilities, RingInfo color/design/hardware type, FeatureMode/FeatureRequestResult, RDataRequestSubtag, etc.) are in [`enums.json`](inventories/android-7.36.0/enums.json).
 
 ## Caveats
 
