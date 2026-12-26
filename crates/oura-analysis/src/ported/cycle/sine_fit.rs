@@ -51,7 +51,13 @@ pub fn fit(ys: &[f32]) -> Sine {
     let chi = norm(&solver.residuals);
     let variance = chi * chi / (data.len() - N) as f64 * solver.covariance_diagonal(2);
     let [amplitude, frequency, phase, offset] = solver.x.map(|v| v as f32);
-    Sine { amplitude, frequency, phase, offset, phase_variance: variance as f32 }
+    Sine {
+        amplitude,
+        frequency,
+        phase,
+        offset,
+        phase_variance: variance as f32,
+    }
 }
 
 /// Non-constant Fourier bin with the largest magnitude, 0 for a flat series.
@@ -99,12 +105,22 @@ struct Solver<'a> {
 impl<'a> Solver<'a> {
     fn new(data: &'a [f64], x: Vector) -> Self {
         let zero = || vec![0.0; data.len()];
-        Solver { data, x, residuals: zero(), r: [zero(), zero(), zero(), zero()], pivot: [0, 1, 2, 3] }
+        Solver {
+            data,
+            x,
+            residuals: zero(),
+            r: [zero(), zero(), zero(), zero()],
+            pivot: [0, 1, 2, 3],
+        }
     }
 
     fn residuals_at(&self, [amplitude, frequency, phase, offset]: Vector) -> Vec<f64> {
         let model = |i: usize| amplitude.mul_add(frequency.mul_add(i as f64, phase).sin(), offset);
-        self.data.iter().enumerate().map(|(i, y)| y - model(i)).collect()
+        self.data
+            .iter()
+            .enumerate()
+            .map(|(i, y)| y - model(i))
+            .collect()
     }
 
     fn jacobian(&mut self) {
@@ -180,7 +196,11 @@ impl<'a> Solver<'a> {
             if first {
                 scale = columns.map(|c| if c == 0.0 { 1.0 } else { c });
                 xnorm = norm(&scaled(&scale, &self.x));
-                radius = if xnorm == 0.0 { STEP_FACTOR } else { STEP_FACTOR * xnorm };
+                radius = if xnorm == 0.0 {
+                    STEP_FACTOR
+                } else {
+                    STEP_FACTOR * xnorm
+                };
             }
             let mut work = self.residuals.clone();
             let mut qtf = [0.0; N];
@@ -197,7 +217,8 @@ impl<'a> Solver<'a> {
                 for j in 0..N {
                     let column = columns[self.pivot[j]];
                     if column != 0.0 {
-                        let sum = (0..=j).fold(0.0f64, |s, i| self.r[j][i].mul_add(qtf[i] / fnorm, s));
+                        let sum =
+                            (0..=j).fold(0.0f64, |s, i| self.r[j][i].mul_add(qtf[i] / fnorm, s));
                         gradient = gradient.max((sum / column).abs());
                     }
                 }
@@ -218,7 +239,11 @@ impl<'a> Solver<'a> {
                 evaluations += 1;
                 let fnorm1 = norm(&residuals);
                 let ratio = fnorm1 / fnorm;
-                let actual = if 0.1 * fnorm1 < fnorm { ratio.mul_add(-ratio, 1.0) } else { -1.0 };
+                let actual = if 0.1 * fnorm1 < fnorm {
+                    ratio.mul_add(-ratio, 1.0)
+                } else {
+                    -1.0
+                };
                 let mut linear = [0.0; N];
                 for j in 0..N {
                     add_scaled(&mut linear[..=j], step[self.pivot[j]], &self.r[j][..=j]);
@@ -227,9 +252,17 @@ impl<'a> Solver<'a> {
                 let t2 = lambda.sqrt() * pnorm / fnorm;
                 let predicted = t1.mul_add(t1, t2 * t2 / 0.5);
                 let slope = -t1.mul_add(t1, t2 * t2);
-                let gain = if predicted == 0.0 { 0.0 } else { actual / predicted };
+                let gain = if predicted == 0.0 {
+                    0.0
+                } else {
+                    actual / predicted
+                };
                 if gain <= 0.25 {
-                    let mut shrink = if actual >= 0.0 { 0.5 } else { 0.5 * slope / 0.5f64.mul_add(actual, slope) };
+                    let mut shrink = if actual >= 0.0 {
+                        0.5
+                    } else {
+                        0.5 * slope / 0.5f64.mul_add(actual, slope)
+                    };
                     if 0.1 * fnorm1 >= fnorm || shrink < 0.1 {
                         shrink = 0.1;
                     }
@@ -246,7 +279,9 @@ impl<'a> Solver<'a> {
                     fnorm = fnorm1;
                     first = false;
                 }
-                let small = |tolerance: f64| actual.abs() <= tolerance && predicted <= tolerance && 0.5 * gain <= 1.0;
+                let small = |tolerance: f64| {
+                    actual.abs() <= tolerance && predicted <= tolerance && 0.5 * gain <= 1.0
+                };
                 if small(TOLERANCE)
                     || radius <= TOLERANCE * xnorm
                     || evaluations >= MAX_EVALUATIONS
@@ -317,7 +352,10 @@ impl<'a> Solver<'a> {
             dxnorm = norm(&dx);
             let before = excess;
             excess = dxnorm - radius;
-            if excess.abs() <= 0.1 * radius || (lower == 0.0 && excess <= before && before < 0.0) || iteration == 10 {
+            if excess.abs() <= 0.1 * radius
+                || (lower == 0.0 && excess <= before && before < 0.0)
+                || iteration == 10
+            {
                 break;
             }
             let mut w = self.scaled_direction(scale, &dx, dxnorm);
@@ -355,8 +393,9 @@ impl<'a> Solver<'a> {
     /// MINPACK `qrsolv`: solve with a diagonal block appended, by Givens rotations.
     /// Returns the solution, the lower triangle of S and its diagonal.
     fn damped(&self, damping: &Vector, qtf: &Vector) -> (Vector, [Vector; N], Vector) {
-        let mut s: [Vector; N] =
-            std::array::from_fn(|j| std::array::from_fn(|i| if i >= j { self.r[i][j] } else { 0.0 }));
+        let mut s: [Vector; N] = std::array::from_fn(|j| {
+            std::array::from_fn(|i| if i >= j { self.r[i][j] } else { 0.0 })
+        });
         let mut work = *qtf;
         let mut diagonal = [0.0; N];
         for j in 0..N {
@@ -425,5 +464,7 @@ fn dot(a: &[f64], b: &[f64]) -> f64 {
 }
 
 fn add_scaled(a: &mut [f64], k: f64, b: &[f64]) {
-    a.iter_mut().zip(b).for_each(|(x, y)| *x = k.mul_add(*y, *x));
+    a.iter_mut()
+        .zip(b)
+        .for_each(|(x, y)| *x = k.mul_add(*y, *x));
 }

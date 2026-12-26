@@ -74,7 +74,11 @@ fn check(json: &str) {
     }
     for (i, c) in reference.periods.iter().enumerate() {
         let nights: Vec<CycleNight> = (0..c.times.len())
-            .map(|k| CycleNight { time: c.times[k], heart_rate: c.heart_rates[k], temperature: c.temperatures[k] })
+            .map(|k| CycleNight {
+                time: c.times[k],
+                heart_rate: c.heart_rates[k],
+                temperature: c.temperatures[k],
+            })
             .collect();
         let got = next_period(&PeriodInput {
             today: c.today,
@@ -90,7 +94,12 @@ fn check(json: &str) {
         }
     }
     let total = reference.day_types.len() + reference.periods.len();
-    assert!(wrong.is_empty(), "{} of {total} differ:\n{}", wrong.len(), wrong[..wrong.len().min(25)].join("\n"));
+    assert!(
+        wrong.is_empty(),
+        "{} of {total} differ:\n{}",
+        wrong.len(),
+        wrong[..wrong.len().min(25)].join("\n")
+    );
 }
 
 #[test]

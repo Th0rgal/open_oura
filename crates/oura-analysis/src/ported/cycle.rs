@@ -85,7 +85,9 @@ fn temperature_contributor(centi: u16, mean_x8: i16, spread_x8: i16) -> i32 {
 /// before it. It is not reported when tonight is too warm for the luteal phase to explain.
 pub fn day_type(input: &DayTypeInput) -> DayType {
     let bpm = |v: Option<i16>| v.map(|x| x as f32 / 8.0);
-    let hr_mean = mean(std::iter::once(bpm(input.heart_rate)).chain(input.heart_rates.iter().map(|v| bpm(*v))));
+    let hr_mean = mean(
+        std::iter::once(bpm(input.heart_rate)).chain(input.heart_rates.iter().map(|v| bpm(*v))),
+    );
     if let (Some(hr), Some(m)) = (bpm(input.heart_rate), hr_mean) {
         if hr - m > HR_EXCESS {
             return DayType::Unknown;
@@ -113,7 +115,11 @@ pub fn day_type(input: &DayTypeInput) -> DayType {
     let mut nights = [None; 15];
     nights[0] = tonight;
     nights[1..].copy_from_slice(&history[..14]);
-    let (Some(a), Some(b), Some(c)) = (median5(&nights), median5(&nights[5..]), median5(&nights[10..])) else {
+    let (Some(a), Some(b), Some(c)) = (
+        median5(&nights),
+        median5(&nights[5..]),
+        median5(&nights[10..]),
+    ) else {
         return DayType::Unknown;
     };
 
@@ -206,7 +212,12 @@ fn calendar_date(today: i64, last: i64, rest: i64, length: i32) -> i64 {
 }
 
 /// Days × values, newest first. Returns the number of days covered (wrapping at 256).
-fn day_grid(nights: &[CycleNight], lead: i64, temps: &mut [Option<f32>; GRID], hrs: &mut [Option<f32>; 90]) -> u8 {
+fn day_grid(
+    nights: &[CycleNight],
+    lead: i64,
+    temps: &mut [Option<f32>; GRID],
+    hrs: &mut [Option<f32>; 90],
+) -> u8 {
     let mut day = (lead / DAY).clamp(0, 90) as u32;
     if day >= 90 {
         return 90;
@@ -257,7 +268,9 @@ fn smoothed(temps: &mut [Option<f32>; GRID], hrs: &[Option<f32>; 90]) -> [f32; F
 
 /// Days from today to the first peak of the fitted wave at or after `offset`.
 fn next_peak(fit: &sine_fit::Sine, offset: i32, count: usize) -> i32 {
-    let wave: Vec<f32> = (0..count).map(|i| fit.at((offset + (FIT_DAYS + i) as i32) as f32)).collect();
+    let wave: Vec<f32> = (0..count)
+        .map(|i| fit.at((offset + (FIT_DAYS + i) as i32) as f32))
+        .collect();
     let peak = wave.windows(3).position(|w| w[0] < w[1] && w[2] < w[1]);
     let index = match peak {
         Some(i) => i + 1,
@@ -270,7 +283,11 @@ fn next_peak(fit: &sine_fit::Sine, offset: i32, count: usize) -> i32 {
 /// Predict the next period from recent temperatures, or from the calendar
 /// when there is too little data or no believable wave.
 pub fn next_period(input: &PeriodInput) -> PeriodPrediction {
-    let length = if input.cycle_length == 0 { 28 } else { input.cycle_length as i32 };
+    let length = if input.cycle_length == 0 {
+        28
+    } else {
+        input.cycle_length as i32
+    };
     let nights = &input.nights[..input.nights.len().min(89)];
 
     // Work at the newest night's time of day.
@@ -283,11 +300,21 @@ pub fn next_period(input: &PeriodInput) -> PeriodPrediction {
 
     let calendar = || {
         if last <= 0 {
-            return PeriodPrediction { days: 0, date: 0, method: PeriodMethod::Unavailable, fit_variance: 0 };
+            return PeriodPrediction {
+                days: 0,
+                date: 0,
+                method: PeriodMethod::Unavailable,
+                fit_variance: 0,
+            };
         }
         let date = calendar_date(today, last, last_rest, length) + last_rest;
         let days = (date as i32).wrapping_sub(today as i32) / DAY as i32;
-        PeriodPrediction { days, date, method: PeriodMethod::Calendar, fit_variance: 0 }
+        PeriodPrediction {
+            days,
+            date,
+            method: PeriodMethod::Calendar,
+            fit_variance: 0,
+        }
     };
     if nights.len() < MIN_NIGHTS {
         return calendar();
@@ -302,8 +329,10 @@ pub fn next_period(input: &PeriodInput) -> PeriodPrediction {
 
     let previous_rest = since_origin(input.previous_prediction);
     let mut previous = input.previous_prediction - previous_rest;
-    let from_temperature =
-        matches!(input.previous_method, PeriodMethod::Temperature | PeriodMethod::KeptTemperature);
+    let from_temperature = matches!(
+        input.previous_method,
+        PeriodMethod::Temperature | PeriodMethod::KeptTemperature
+    );
     let last_days = days_to(last) as i16;
     let mut due = 0i32;
     if last != 0 {
@@ -312,8 +341,17 @@ pub fn next_period(input: &PeriodInput) -> PeriodPrediction {
         }
         let days = days_to(previous) as i16 as i32;
         if (-14..=6).contains(&days) && last_days < -14 {
-            let method = if from_temperature { PeriodMethod::Temperature } else { PeriodMethod::Calendar };
-            return PeriodPrediction { days, date: previous + previous_rest, method, fit_variance: 0 };
+            let method = if from_temperature {
+                PeriodMethod::Temperature
+            } else {
+                PeriodMethod::Calendar
+            };
+            return PeriodPrediction {
+                days,
+                date: previous + previous_rest,
+                method,
+                fit_variance: 0,
+            };
         }
         if days >= (length as f32 * 1.5).round() as i32 {
             return calendar();
@@ -328,7 +366,12 @@ pub fn next_period(input: &PeriodInput) -> PeriodPrediction {
             return calendar();
         }
         let date = previous + previous_rest;
-        return PeriodPrediction { days, date, method: PeriodMethod::KeptTemperature, fit_variance: 0 };
+        return PeriodPrediction {
+            days,
+            date,
+            method: PeriodMethod::KeptTemperature,
+            fit_variance: 0,
+        };
     }
 
     // Unless a period is already due within this cycle, skip half a cycle ahead.
@@ -357,7 +400,8 @@ mod tests {
             .map(|i| CycleNight {
                 time: TODAY - i * DAY,
                 heart_rate: 440,
-                temperature: (25.0 * (std::f64::consts::TAU * -i as f64 / period).sin()).round() as i16,
+                temperature: (25.0 * (std::f64::consts::TAU * -i as f64 / period).sin()).round()
+                    as i16,
             })
             .collect()
     }
@@ -384,7 +428,10 @@ mod tests {
     #[test]
     fn calendar_counts_from_the_last_period() {
         let p = predict(&[]);
-        assert_eq!((p.days, p.date, p.method), (18, TODAY + 18 * DAY, PeriodMethod::Calendar));
+        assert_eq!(
+            (p.days, p.date, p.method),
+            (18, TODAY + 18 * DAY, PeriodMethod::Calendar)
+        );
     }
 
     #[test]
