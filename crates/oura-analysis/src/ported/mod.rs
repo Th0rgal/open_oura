@@ -8,6 +8,7 @@
 //! is flagged in the module docs and in `docs/algorithms/`.
 
 pub mod baseline;
+pub mod cycle;
 pub mod ibi_correction;
 pub mod hrv;
 pub mod metabolic;
