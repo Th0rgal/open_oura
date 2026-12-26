@@ -62,7 +62,7 @@ pub fn fit(ys: &[f32]) -> Sine {
 
 /// Non-constant Fourier bin with the largest magnitude, 0 for a flat series.
 ///
-/// ecore uses a single-precision FFT. When bins tie exactly, as for one missing night in
+/// ecore uses a single-precision FFT. When bins tie exactly, as for a long gap in
 /// an otherwise constant series, its choice comes from rounding and is not reproduced.
 fn strongest_bin(ys: &[f32]) -> usize {
     let n = ys.len();

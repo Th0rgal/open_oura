@@ -1,7 +1,7 @@
 //! Menstrual-cycle rules: the nightly day type and the next-period date. Ported from
 //! `cycle_tracking_calculate @ 0xedfa8` and `cycle_prediction_calculate @ 0xec5c8`
 //! (Android 7.36.0), with `fit_sin @ 0x11e8b4` and `sine_from_range @ 0x11e284`.
-//! Addresses are ELF offsets. The curve fit is in [`sine_fit`].
+//! Addresses are ELF offsets. The curve fit is in `sine_fit`.
 //! See `docs/algorithms/cycle.md`.
 //!
 //! These are Oura's rules, reproduced for interoperability. They are not birth
@@ -148,7 +148,7 @@ pub enum PeriodMethod {
     Temperature = 1,
     /// The fit was rejected and the earlier temperature-based date kept.
     KeptTemperature = 2,
-    /// No last period to count from.
+    /// No last period to count from, or a time that is not in Unix seconds.
     Unavailable = 3,
 }
 
@@ -157,14 +157,15 @@ pub enum PeriodMethod {
 pub struct CycleNight {
     /// Unix seconds.
     pub time: i64,
-    /// Average heart rate, bpm × 8.
+    /// Average heart rate, bpm × 8. There is no missing value: 0 counts as a reading.
     pub heart_rate: u32,
     /// centi-°C; a deviation or an absolute temperature.
     pub temperature: i16,
 }
 
 /// Inputs of [`next_period`]. Times are Unix seconds; ecore expects each at the
-/// same time of day.
+/// same time of day. Use 00:00 UTC: ecore removes the newest night's time of day before
+/// it tests for 0, so with any other time a 0 below is taken as a date.
 #[derive(Clone, Debug)]
 pub struct PeriodInput<'a> {
     pub today: i64,
@@ -175,13 +176,14 @@ pub struct PeriodInput<'a> {
     pub previous_method: PeriodMethod,
     /// Usual cycle length in days, 0 for ecore's default.
     pub cycle_length: u8,
-    /// Newest first. ecore ignores the oldest of a long history.
+    /// Newest first, one per day; the order is not checked. ecore ignores the oldest of a
+    /// long history.
     pub nights: &'a [CycleNight],
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PeriodPrediction {
-    /// Days from today, negative when overdue.
+    /// Days from today, negative when overdue. Also 0 when unavailable, so check `method`.
     pub days: i32,
     /// Unix seconds, 0 when unavailable.
     pub date: i64,
@@ -196,6 +198,7 @@ const GRID: usize = 65; // days of temperature kept
 const FIT_DAYS: usize = 60;
 const FREQUENCY: std::ops::RangeInclusive<f32> = 0.18..=0.3; // radians per day
 const PEAK_TO_PERIOD: i32 = 5; // days
+const MAX_TIME: u64 = 1 << 40; // seconds; milliseconds and nanoseconds land above it
 
 /// The first multiple of the cycle length after today, counted from the last period.
 /// `rest` is the last period's time of day, which the overdue test includes.
@@ -289,6 +292,21 @@ pub fn next_period(input: &PeriodInput) -> PeriodPrediction {
         input.cycle_length as i32
     };
     let nights = &input.nights[..input.nights.len().min(89)];
+    let unavailable = PeriodPrediction {
+        days: 0,
+        date: 0,
+        method: PeriodMethod::Unavailable,
+        fit_variance: 0,
+    };
+    // Not in ecore: keeps the date arithmetic below from overflowing.
+    let plausible = |t: i64| t.unsigned_abs() < MAX_TIME;
+    if ![input.today, input.last_period, input.previous_prediction]
+        .into_iter()
+        .chain(nights.iter().map(|n| n.time))
+        .all(plausible)
+    {
+        return unavailable;
+    }
 
     // Work at the newest night's time of day.
     let origin = nights.first().map(|n| n.time);
@@ -300,12 +318,7 @@ pub fn next_period(input: &PeriodInput) -> PeriodPrediction {
 
     let calendar = || {
         if last <= 0 {
-            return PeriodPrediction {
-                days: 0,
-                date: 0,
-                method: PeriodMethod::Unavailable,
-                fit_variance: 0,
-            };
+            return unavailable;
         }
         let date = calendar_date(today, last, last_rest, length) + last_rest;
         let days = (date as i32).wrapping_sub(today as i32) / DAY as i32;
@@ -374,7 +387,7 @@ pub fn next_period(input: &PeriodInput) -> PeriodPrediction {
         };
     }
 
-    // Unless a period is already due within this cycle, skip half a cycle ahead.
+    // Start today if the expected date is 5 days to a cycle away, else half a cycle ahead.
     let (offset, count) = if due < 5 || length <= due {
         ((length as f32 / 2.0).round() as i32, length + 4)
     } else {
@@ -432,6 +445,43 @@ mod tests {
             (p.days, p.date, p.method),
             (18, TODAY + 18 * DAY, PeriodMethod::Calendar)
         );
+    }
+
+    #[test]
+    fn times_not_in_seconds_are_unavailable() {
+        let good = PeriodInput {
+            today: TODAY,
+            last_period: TODAY - 10 * DAY,
+            previous_prediction: TODAY + 18 * DAY,
+            previous_method: PeriodMethod::Calendar,
+            cycle_length: 28,
+            nights: &wave(28.0, 90),
+        };
+        assert_ne!(next_period(&good).method, PeriodMethod::Unavailable);
+        for bad in [i64::MIN, i64::MAX, TODAY * 1_000, TODAY * 1_000_000_000] {
+            let mut nights = good.nights.to_vec();
+            nights[40].time = bad;
+            for input in [
+                PeriodInput {
+                    today: bad,
+                    ..good.clone()
+                },
+                PeriodInput {
+                    last_period: bad,
+                    ..good.clone()
+                },
+                PeriodInput {
+                    previous_prediction: bad,
+                    ..good.clone()
+                },
+                PeriodInput {
+                    nights: &nights,
+                    ..good.clone()
+                },
+            ] {
+                assert_eq!(next_period(&input).method, PeriodMethod::Unavailable);
+            }
+        }
     }
 
     #[test]

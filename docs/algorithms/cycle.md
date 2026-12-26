@@ -27,16 +27,24 @@ Readiness.
 1. Fewer than 30 nights, or less than 55 days covered: use the calendar, which is the
    last period plus whole cycle lengths (default 28 days). An overdue date is kept for
    14 days.
-2. Keep the earlier date, or the calendar date if there is none, when it is 14 days ago
-   to 6 days ahead and the last period began more than 14 days ago.
+2. The expected date is the previous prediction, or the calendar date if there is none.
+   Keep it when it is 14 days ago to 6 days ahead and the last period began more than 14
+   days ago. When it is 1.5 cycles or more ahead, use the calendar.
 3. Drop nights with heart rate 5 bpm or more above the 30-night mean, fill gaps of up to
-   two nights, and take a 5-night running median over 60 days.
+   two nights, and take a 5-night running median over 60 days. A window with no nights
+   counts as 0 °C, so with absolute temperatures a gap of a week can spoil the fit.
 4. Fit `offset + amplitude · sin(frequency · day + phase)` (`fit_sin @ 0x11e8b4`). The
    strongest Fourier bin is the starting guess; MINPACK's `lmder1` refines it.
 5. Accept 0.18–0.30 rad/day, a cycle of 20.9–34.9 days. Otherwise keep the earlier
    temperature-based date or use the calendar.
-6. Evaluate the wave ahead (`sine_from_range @ 0x11e284`), starting half a cycle from
-   now unless a period is due sooner. The period is 5 days after the first peak.
+6. Evaluate the wave ahead (`sine_from_range @ 0x11e284`), starting today if the expected
+   date is at least 5 days but less than a cycle away, otherwise half a cycle from now.
+   The period is 5 days after the first peak.
+
+Stamp nights at 00:00 UTC. ecore removes the newest night's time of day before it tests
+for a missing last period or previous prediction (0), so with any other time it takes the
+0 as a date. The port does the same. It differs on purpose in one way: times too large to be Unix
+seconds return `Unavailable`.
 
 The half cycle and the 1.5-cycle limit round to nearest, and the count of whole cycles
 rounds down. Decompilers show all three as plain integer casts.
@@ -55,7 +63,8 @@ in this repo.
 All 32 have the same temperature on every night. Their Fourier bins tie, and Oura's
 choice comes from single-precision rounding. The other 119,968 next-period cases match
 in days, date, method and fit variance. Of the 112,314 with varying temperatures, 31,922
-used the fit and none differ.
+used the fit and none differ. A second run of the same size on new inputs gave 0 and 39
+differences, again only where every night has the same temperature.
 
 `crates/oura-analysis/fixtures/cycle-android-7.36.0.json` holds a small separate set recorded
 the same way, which the normal tests run. It has generated values only: no personal data
@@ -65,5 +74,7 @@ and no Oura code.
 cargo test -p oura-analysis --locked --test cycle_reference
 ```
 
-This shows agreement with Oura's library, not accuracy on real cycles. `sin` and `cos`
+This shows agreement with Oura's library, not accuracy on real cycles. On 150 simulated
+people, Oura's next-period rule was about 3.0 days off on average and the calendar alone
+2.1; that depends on how the cycles were simulated. `sin` and `cos`
 came from the host's math library, so a phone could differ in the last bit.
