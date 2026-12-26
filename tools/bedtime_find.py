@@ -357,22 +357,34 @@ class Out:
     """Output vector of 24-byte entries plus the push filter state."""
 
     def __init__(self, previous):
-        mx, fl = 0, 0
-        for _, e, _ in previous:
-            if e > mx:
-                mx, fl = e, 1
-        self.st_end, self.st_has = mx, fl
+        self.known = [(s, e) for s, e, _ in previous if s != 0 and e > s]
+        self.st_end = max((e for _, e in self.known), default=0)
+        self.st_has = bool(self.known)
         self.v = []
 
     def push(self, start, end, flag):
-        if start == 0 or end == 0:
+        if start == 0 or end <= start:
             return
-        if self.st_has and ((self.st_end + 900_000) & M64) > end:
+        # Grow over every known period it overlaps, until nothing changes.
+        lo, hi, joined = start, end, None
+        while True:
+            before = (lo, hi)
+            for s, e in self.known:
+                if lo < e and s < hi:
+                    joined = (min(joined[0], s), max(joined[1], e)) if joined else (s, e)
+                    lo, hi = min(lo, s), max(hi, e)
+            if (lo, hi) == before:
+                break
+        # Report it only if it ends at least 15 minutes later than what is known.
+        known_end = joined[1] if joined else self.st_end if self.st_has else None
+        if known_end is not None and hi < ((known_end + 900_000) & M64):
             return
-        s_adj = (end - 54_000_000) & M64 if ((start + 54_000_000) & M64) < end else start
-        self.v.append([s_adj, end, flag & 1])
-        self.st_end = end
-        self.st_has = 1
+        s_adj = (hi - 54_000_000) & M64 if ((lo + 54_000_000) & M64) < hi else lo
+        if joined and s_adj > joined[0]:
+            return
+        self.v.append([s_adj, hi, flag & 1])
+        self.st_end = max(self.st_end, hi)
+        self.st_has = True
 
 
 def find(M, T, temp, hr, previous, naps, state_out=None):
@@ -584,10 +596,17 @@ def find(M, T, temp, hr, previous, naps, state_out=None):
         if e[0] > cur[1]:
             res.append(cur)
             cur = list(e)
-        else:
-            if e[1] > cur[1]:
-                cur[1] = e[1]
-            cur[2] = 1 if (cur[2] | e[2]) else 0
+            continue
+        if e[1] > cur[1]:
+            # Joining must not cut the start of a known period off the 15 h limit.
+            s = e[1] - 54_000_000 if ((cur[0] + 54_000_000) & M64) < e[1] else cur[0]
+            if any(p[0] < e[1] and cur[0] < p[1] and s > p[0] for p in out.known):
+                if e[0] == cur[1] and (e[1] - e[0] >= 900_000 or e[2]):
+                    res.append(cur)
+                    cur = list(e)
+                continue
+            cur[1] = e[1]
+        cur[2] = 1 if (cur[2] | e[2]) else 0
     res.append(cur)
     for e in res:
         if ((e[0] + 54_000_000) & M64) < e[1]:

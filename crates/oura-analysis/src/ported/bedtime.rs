@@ -463,40 +463,60 @@ fn estimate_end(st: &State, ts: u64, hint: u64) -> u64 {
 struct Out {
     st_end: u64,
     st_has: bool,
+    known: Vec<(u64, u64)>,
     v: Vec<(u64, u64, u8)>,
 }
 
 impl Out {
     fn new(previous: &[PreviousBedtime]) -> Self {
-        let mut mx = 0;
-        let mut has = false;
-        for p in previous {
-            if p.end_ms > mx {
-                mx = p.end_ms;
-                has = true;
-            }
-        }
+        let known: Vec<(u64, u64)> = previous
+            .iter()
+            .filter(|p| p.start_ms != 0 && p.end_ms > p.start_ms)
+            .map(|p| (p.start_ms, p.end_ms))
+            .collect();
         Out {
-            st_end: mx,
-            st_has: has,
+            st_end: known.iter().map(|p| p.1).max().unwrap_or(0),
+            st_has: !known.is_empty(),
+            known,
             v: Vec::new(),
         }
     }
 
     fn push(&mut self, start: u64, end: u64, flag: u8) {
-        if start == 0 || end == 0 {
+        if start == 0 || end <= start {
             return;
         }
-        if self.st_has && self.st_end.wrapping_add(900_000) > end {
+        // Grow over every known period it overlaps, until nothing changes.
+        let (mut lo, mut hi) = (start, end);
+        let mut joined: Option<(u64, u64)> = None;
+        loop {
+            let before = (lo, hi);
+            for &(s, e) in &self.known {
+                if lo < e && s < hi {
+                    joined = Some(joined.map_or((s, e), |(a, b)| (a.min(s), b.max(e))));
+                    lo = lo.min(s);
+                    hi = hi.max(e);
+                }
+            }
+            if (lo, hi) == before {
+                break;
+            }
+        }
+        // Report it only if it ends at least 15 minutes later than what is known.
+        let known_end = joined.map(|j| j.1).or(self.st_has.then_some(self.st_end));
+        if known_end.is_some_and(|k| hi < k.wrapping_add(900_000)) {
             return;
         }
-        let s_adj = if start.wrapping_add(54_000_000) < end {
-            end.wrapping_sub(54_000_000)
+        let s_adj = if lo.wrapping_add(54_000_000) < hi {
+            hi.wrapping_sub(54_000_000)
         } else {
-            start
+            lo
         };
-        self.v.push((s_adj, end, flag & 1));
-        self.st_end = end;
+        if joined.is_some_and(|j| s_adj > j.0) {
+            return;
+        }
+        self.v.push((s_adj, hi, flag & 1));
+        self.st_end = self.st_end.max(hi);
         self.st_has = true;
     }
 }
@@ -774,12 +794,21 @@ fn find(
         if e.0 > cur.1 {
             res.push(cur);
             cur = e;
-        } else {
-            if e.1 > cur.1 {
-                cur.1 = e.1;
-            }
-            cur.2 = u8::from(cur.2 | e.2 != 0);
+            continue;
         }
+        if e.1 > cur.1 {
+            // Joining must not cut the start of a known period off the 15 h limit.
+            let s = if cur.0.wrapping_add(54_000_000) < e.1 { e.1 - 54_000_000 } else { cur.0 };
+            if out.known.iter().any(|p| p.0 < e.1 && cur.0 < p.1 && s > p.0) {
+                if e.0 == cur.1 && (e.1 - e.0 >= 900_000 || e.2 != 0) {
+                    res.push(cur);
+                    cur = e;
+                }
+                continue;
+            }
+            cur.1 = e.1;
+        }
+        cur.2 = u8::from(cur.2 | e.2 != 0);
     }
     res.push(cur);
     res.iter()
