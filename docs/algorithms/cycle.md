@@ -43,7 +43,9 @@ rounds down. Decompilers show all three as plain integer casts.
 
 ## Evidence
 
-The library was run in an arm64 emulator on generated inputs and its answers recorded.
+A one-time check when this was ported (December 2026): the library was run in an arm64
+emulator on generated inputs and its answers compared with the port. The generator is not
+in this repo.
 
 | Rule | Cases | Different |
 | --- | --- | --- |
@@ -55,8 +57,9 @@ choice comes from single-precision rounding. The other 119,968 next-period cases
 in days, date, method and fit variance. Of the 112,314 with varying temperatures, 31,922
 used the fit and none differ.
 
-`crates/oura-analysis/fixtures/cycle-android-7.36.0.json` holds 270 of these cases. It
-has generated values only: no personal data and no Oura code.
+`crates/oura-analysis/fixtures/cycle-android-7.36.0.json` holds a small separate set recorded
+the same way, which the normal tests run. It has generated values only: no personal data
+and no Oura code.
 
 ```sh
 cargo test -p oura-analysis --locked --test cycle_reference

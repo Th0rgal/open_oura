@@ -11,7 +11,7 @@ mod sine_fit;
 
 const DAY: i64 = 86_400;
 const HR_WINDOW: usize = 30;
-const HR_EXCESS: f32 = 5.0; // bpm above the 30-night mean
+const HR_EXCESS: f32 = 5.0; // bpm above the recent mean
 
 /// Result of [`day_type`]. The discriminants are ecore's.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -81,8 +81,8 @@ fn temperature_contributor(centi: u16, mean_x8: i16, spread_x8: i16) -> i32 {
     score.round().clamp(1.0, 100.0) as i32
 }
 
-/// Classify tonight. A warm phase is a rise of the 5-night median deviation over the
-/// two medians before it; it is reported only while it would lower Readiness.
+/// Classify tonight. A warm phase is a rise of the median deviation over the two medians
+/// before it. It is not reported when tonight is too warm for the luteal phase to explain.
 pub fn day_type(input: &DayTypeInput) -> DayType {
     let bpm = |v: Option<i16>| v.map(|x| x as f32 / 8.0);
     let hr_mean = mean(std::iter::once(bpm(input.heart_rate)).chain(input.heart_rates.iter().map(|v| bpm(*v))));
@@ -92,7 +92,7 @@ pub fn day_type(input: &DayTypeInput) -> DayType {
         }
     }
 
-    // Gaps of up to two nights take the next older value.
+    // Short gaps take the next older value.
     let mut history = input.deviations.map(|v| v.map(|x| x as f32 / 100.0));
     let long_gap = history[0].is_none() && history[1].is_none();
     let mut filled = 0;
@@ -125,7 +125,7 @@ pub fn day_type(input: &DayTypeInput) -> DayType {
     if !warm || !tonight.is_some_and(|t| t > 0.05) {
         return DayType::Normal;
     }
-    // Would Readiness still be lowered with 0.20 °C taken off?
+    // Too warm if the contributor stays low even with typical luteal warmth taken off.
     let lowered = (input.temperature as u16).wrapping_sub(20);
     match temperature_contributor(lowered, input.baseline_mean, input.baseline_spread) {
         1..=69 => DayType::Normal,
@@ -167,9 +167,9 @@ pub struct PeriodInput<'a> {
     /// Date returned by the previous call, 0 if none.
     pub previous_prediction: i64,
     pub previous_method: PeriodMethod,
-    /// Usual cycle length in days, 0 for the default of 28.
+    /// Usual cycle length in days, 0 for ecore's default.
     pub cycle_length: u8,
-    /// Newest first. Only the first 89 are read.
+    /// Newest first. ecore ignores the oldest of a long history.
     pub nights: &'a [CycleNight],
 }
 
@@ -196,7 +196,7 @@ const PEAK_TO_PERIOD: i32 = 5; // days
 fn calendar_date(today: i64, last: i64, rest: i64, length: i32) -> i64 {
     let cycles = (((today - last) / DAY) as f32 / length as f32).floor() as i32;
     let next = last + (length + length * cycles) as i64 * DAY;
-    // An overdue period stays on its missed date for the first 14 days.
+    // A recently missed date is kept.
     let overdue = ((next + rest - today) / DAY) as i32 - length > -15;
     if today - last >= 15 * DAY && overdue {
         last + (length * cycles) as i64 * DAY
@@ -235,7 +235,7 @@ fn day_grid(nights: &[CycleNight], lead: i64, temps: &mut [Option<f32>; GRID], h
 fn smoothed(temps: &mut [Option<f32>; GRID], hrs: &[Option<f32>; 90]) -> [f32; FIT_DAYS] {
     let mut hr_mean = None;
     for d in 0..GRID {
-        // Past day 60 the window would leave the grid, so the last mean is reused.
+        // Later windows would leave the grid, so the last mean is reused.
         if d < FIT_DAYS {
             hr_mean = mean(hrs[d..d + HR_WINDOW].iter().copied());
         }
@@ -267,7 +267,7 @@ fn next_peak(fit: &sine_fit::Sine, offset: i32, count: usize) -> i32 {
     offset + index as i32
 }
 
-/// Predict the next period from up to 60 days of temperature, or from the calendar
+/// Predict the next period from recent temperatures, or from the calendar
 /// when there is too little data or no believable wave.
 pub fn next_period(input: &PeriodInput) -> PeriodPrediction {
     let length = if input.cycle_length == 0 { 28 } else { input.cycle_length as i32 };
