@@ -25,14 +25,15 @@ each is ported; this index is the status table.
 | --- | --- | --- | --- |
 | HRV (RMSSD) | `hrv @ 0x1e7984` (`sqrt(mean(diff(ibi)^2))`) | `oura-analysis::hrv` | ✅ ported + tested; validated on overnight IBI (RMSSD ~101 ms) |
 | SpO2 (simple) | `spo2_simple_calculate @ 0x22ad50` (`a+b·R+c·R²`, clamp 0–120) | `oura-analysis::spo2` | ✅ ported + tested; needs per-device {a,b,c} |
-| Personal baseline | `baseline_update_lt_mean_and_dev @ 0xe1aa8` (Android 7.26.0; int16 ×8, outlier policy, configured per-metric limits) | `oura-analysis::baseline` | ✅ current configured update + original unclamped EMA; [scope and generated references](baselines.md) |
+| Personal baseline | - | `oura-analysis::baseline` | ✅ ported + tested: asymmetric EMA that anneals by age (int16 ×8), per-item clamp tables and outlier clipping (`Baseline::update_ecore_with_config`); see [baselines.md](baselines.md) |
 | Nightly temperature + baseline | `nightly_temperature_calculate @ 0x10c9e4` (Android 7.26.0; 7-sample median → 30-sample windows → second-highest maximum, counting ties), baseline subtraction | `oura-analysis::temperature` | ✅ aggregation ported + tested on generated controls; [version scope and evidence](temperature.md) |
 | Breathing rate | `breathing_rate_calculate_averages @ 0x27342c` (IBI→RR @4 Hz→12-tap IIR) | - | ◐ IIR coefficients recovered; 4 Hz resample kernel unresolved - deferred |
 | Sleep durations / efficiency / latency | `calculate_sleep_score_numerical @ 0x1f4444` (decodes 30 s nibble stages) | `oura-analysis::sleep` | ✅ decode+summary ported (aggregation reconstructed) |
 | Sleep score + contributors | `ecore_sleep_score_calculate @ 0x1f5c20`; limits `…_init_limits_v2 @ 0x1f5b20` (from age byte) | - | ◐ limits + sleep_timing recovered; contributor mapper `FUN_001f5e64` not in export - needs re-decompile |
 | Sleep debt | `sleep_debt_calculate @ 0x215658` | `oura-analysis::sleep_debt` | ✅ ported + tested |
-| Readiness score + contributors | `readiness_calculate @ 0x20897c`, `recovery_legacy_run @ 0x20b258` | - | ◐ legacy contributor formulas recovered; weight tables `0x17bff8`/`0x17bfdc` + modern `FUN_002094e0` need .rodata dump + re-decompile |
-| Rest/recovery mode | `rest_recovery_* @ 0x20bf38…` | - | ⏳ to port |
+| Readiness score + contributors | - | `oura-analysis::readiness` | ✅ implemented: classic eight-contributor score with baselines, temperature and rest-mode caps, and the grouped second readiness |
+| Rest/recovery mode | - | `oura-analysis::rest_recovery` | ✅ implemented: period to state, recovery days, ring-event state machine, 30-period history |
+| Sleep regularity | - | `oura-analysis::sri` | ✅ implemented: 15 day rows of 144 ten-minute slots, weighted index |
 | Activity score + contributors | `get_activity_score_raw @ 0x1d5788` (per-contributor pw-interp, Y=[0,25,95,100]); combiner `@ 0x1d781c` | - | ◐ contributor curves + X-tables recovered; final-combiner divisor ambiguous - needs careful re-read |
 | Activity targets / cals / MET | `actinfo_target_to_cal @ 0x1cd2c8`, `actinfo_update_5_min_classification @ 0x1cd640` | `oura-analysis::metabolic` | ◐ VO2max/BMR/steps→m ported+tested; MET-class ordering + calorie/step regression best-effort |
 | Cycle prediction / tracking | `cycle_prediction_calculate @ 0x1e2864`, `cycle_tracking_calculate @ 0x1e4244` | - | ◐ day-type thresholds + 0.18–0.30 sine band recovered; fit_sin/sine_from_range unresolved - deferred |
