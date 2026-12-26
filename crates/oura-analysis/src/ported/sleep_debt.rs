@@ -14,8 +14,8 @@ impl Default for SleepDebtConfig {
     fn default() -> Self {
         Self {
             min_valid_days: 5,
-            max_debt_s: 36_000,    // 10 h
-            rounding_step_s: 2700, // 45 min
+            max_debt_s: 36_000,   // 10 h
+            rounding_step_s: 600, // 10 min
         }
     }
 }
@@ -68,12 +68,14 @@ pub fn sleep_debt(actual_s: &[i32], need_s: &[i32], cfg: &SleepDebtConfig) -> Sl
             }
         }
     };
-    debt = debt.max(0.0).min(cfg.max_debt_s as f64);
-    if cfg.rounding_step_s != 0 {
-        debt = (debt / cfg.rounding_step_s as f64).round() * cfg.rounding_step_s as f64;
+    // ecore rounds to whole seconds first, then to the step
+    let mut debt = debt.max(0.0).min(cfg.max_debt_s as f64).round() as i32;
+    let step = cfg.rounding_step_s;
+    if step != 0 {
+        debt = (debt + step / 2) / step * step;
     }
     SleepDebt {
-        debt_s: debt as i32,
+        debt_s: debt,
         recent_shortfall_s: recent,
         valid: valid >= cfg.min_valid_days,
     }
@@ -86,9 +88,27 @@ mod tests {
     fn five_nights_one_hour_short() {
         // need 8 h, slept 7 h, 5 nights -> shortfall 3600 each
         let debt = sleep_debt(&[25200; 5], &[28800; 5], &SleepDebtConfig::default());
-        // weights 1,0.8125,0.625,0.4375,0.25 sum 3.125 -> 11250 -> round/2700 -> 10800
-        assert_eq!(debt.debt_s, 10800);
+        // weights 1,0.8125,0.625,0.4375,0.25 sum 3.125 -> 11250 -> round/600 -> 11400
+        assert_eq!(debt.debt_s, 11400);
         assert_eq!(debt.recent_shortfall_s, 3600);
+        assert!(debt.valid);
+    }
+
+    // Made-up nights, expected values from `sleep_debt_calculate` in Android 7.36.0.
+    #[test]
+    fn matches_ecore_two_step_rounding() {
+        let actual = [
+            19930, 29640, 32000, 0, 30991, 0, 26508, SENTINEL, 26584, 33723, 28579, 26501, 18372,
+            23352,
+        ];
+        let need = [
+            27333, 27592, 27431, 27367, 27610, 27323, 27355, 27475, 27771, 27791, 27485, 27644,
+            27447, 27277,
+        ];
+        let debt = sleep_debt(&actual, &need, &SleepDebtConfig::default());
+        // the weighted sum is just under 900 s: 900 -> 1200, not 600
+        assert_eq!(debt.debt_s, 1200);
+        assert_eq!(debt.recent_shortfall_s, 7403);
         assert!(debt.valid);
     }
 }
