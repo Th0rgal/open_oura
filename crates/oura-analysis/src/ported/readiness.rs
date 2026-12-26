@@ -101,8 +101,8 @@ pub fn weighted_power_mean(vals: &[u32], weights: &[f32]) -> i32 {
 // ---------------------------------------------------------------------------- sub-scores
 
 /// Wake after sleep onset (minutes) to 1..100: a logistic `100 / (1 + exp(0.055 (waso -
-/// allowed)))` where the allowed WASO is 60 min at age 20 and below, rising linearly to
-/// 120 min at age 80 and above. -1 when `waso_min` is not finite.
+/// allowed)))` where the allowed WASO is 45 min at age 20 and below, rising linearly to
+/// 90 min at age 80 and above. -1 when `waso_min` is not finite.
 pub fn waso_score(waso_min: f32, age: u32) -> i32 {
     if !fin(waso_min) {
         return -1;
@@ -110,9 +110,9 @@ pub fn waso_score(waso_min: f32, age: u32) -> i32 {
     let a = age.clamp(20, 80);
     let t = (a - 20) as f32 / 60.0;
     let thr = if t == 1.0 {
-        120.0
+        90.0
     } else {
-        pymin(t.mul_add(60.0, 60.0), 120.0)
+        pymin(t.mul_add(45.0, 45.0), 90.0)
     };
     let z = (waso_min - thr) * 0.055f32;
     let mut s = 100.0 / (expf(z) + 1.0);
@@ -222,11 +222,13 @@ fn hypnogram_tst_sec(ph: &[u8]) -> i64 {
     30 * ph.iter().filter(|&&s| asleep(s)).count() as i64
 }
 
-/// Seconds awake (stage 4) from the first sleep epoch to the end of the record; -1 when the
-/// record has no sleep epoch.
+/// Seconds awake (stage 4) between the first and the last sleep epoch; -1 when the record has no
+/// sleep epoch.
 fn hypnogram_waso_sec(ph: &[u8]) -> i64 {
-    match ph.iter().position(|&s| asleep(s)) {
-        Some(i) if i != 0xFFFF => 30 * ph[i..].iter().filter(|&&t| t == 4).count() as i64,
+    let first = ph.iter().position(|&s| asleep(s));
+    let last = ph.iter().rposition(|&s| asleep(s));
+    match (first, last) {
+        (Some(i), Some(j)) if i != 0xFFFF => 30 * ph[i..=j].iter().filter(|&&t| t == 4).count() as i64,
         _ => -1,
     }
 }
@@ -325,10 +327,11 @@ pub struct ReadinessV2Output {
 
 /// Night summary over the sessions `(SFI per hour of sleep, WASO
 /// minutes, mean breathing rate, TST-weighted BDI)`; NaN where undefined. WASO averages the
-/// type-0 (long sleep) sessions only.
+/// type-0 (long sleep) sessions only, and the SFI is NaN without a type-0 session that has sleep.
 pub fn aggregate_sessions(sessions: &[Session]) -> (f32, f32, f32, f32) {
     let (mut trans_sum, mut tst_sum, mut waso_n, mut br_n) = (0i64, 0i64, 0i64, 0i64);
     let (mut waso_acc, mut br_acc, mut w_acc, mut wsum) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
+    let mut long_sleep = false;
     for s in sessions.iter().take(255) {
         let ph = &s.phases;
         let (mut tst, mut tr, mut waso_ok, mut waso) = (0i64, 0i64, false, 0i64);
@@ -340,6 +343,7 @@ pub fn aggregate_sessions(sessions: &[Session]) -> (f32, f32, f32, f32) {
                 Some(t) => {
                     tst_sum += tst;
                     tr = if tst == 0 { 0 } else { t };
+                    long_sleep |= s.kind == 0 && tst != 0;
                 }
                 None => tst = 0,
             }
@@ -358,7 +362,7 @@ pub fn aggregate_sessions(sessions: &[Session]) -> (f32, f32, f32, f32) {
             wsum += tst as f64;
         }
     }
-    let sfi = if tst_sum == 0 {
+    let sfi = if tst_sum == 0 || !long_sleep {
         NAN
     } else {
         let hours = (tst_sum as f64 / 3600.0) as f32;

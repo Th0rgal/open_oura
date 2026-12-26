@@ -117,14 +117,14 @@ def weighted_power_mean(vals, weights):
 
 # --------------------------------------------------------------------------- sub-scores
 def waso_score(waso_min, age):
-    """Wake after sleep onset (minutes) to 1..100. The allowed WASO is 60 min at age 20 and
-    below, rising linearly to 120 min at age 80 and above; the score is a logistic
+    """Wake after sleep onset (minutes) to 1..100. The allowed WASO is 45 min at age 20 and
+    below, rising linearly to 90 min at age 80 and above; the score is a logistic
     100 / (1 + exp(0.055 * (waso - allowed)))."""
     if not isfin(waso_min):
         return -1
     a = min(max(age, 20), 80)
     t = f32(float(a - 20) / 60.0)
-    thr = 120.0 if t == 1.0 else min(fma32(t, 60.0, 60.0), 120.0)
+    thr = 90.0 if t == 1.0 else min(fma32(t, 45.0, 45.0), 90.0)
     z = f32(f32(waso_min - thr) * f32(0.055))
     s = f32(100.0 / f32(expf(z) + 1.0))
     s = 1.0 if s < 1.0 else s
@@ -203,14 +203,12 @@ def hypnogram_tst_sec(ph):
 
 
 def hypnogram_waso_sec(ph):
-    """Seconds awake (stage 4) from the first sleep epoch to the end of the record; -1 when
-    the record has no sleep epoch."""
-    for i, s in enumerate(ph):
-        if 1 <= s <= 3:
-            if i == 0xFFFF:
-                return -1
-            return 30 * sum(1 for t in ph[i:] if t == 4)
-    return -1
+    """Seconds awake (stage 4) between the first and the last sleep epoch; -1 when the record
+    has no sleep epoch."""
+    asleep = [i for i, s in enumerate(ph) if 1 <= s <= 3]
+    if not asleep or asleep[0] == 0xFFFF:
+        return -1
+    return 30 * sum(1 for t in ph[asleep[0]:asleep[-1] + 1] if t == 4)
 
 
 def hypnogram_transitions(ph):
@@ -277,9 +275,11 @@ class ReadinessV2Output:
 def aggregate_sessions(sessions):
     """Night summary over the sessions. Returns (SFI per hour of
     sleep, WASO minutes, mean breathing rate, TST-weighted BDI); NaN where undefined.
-    WASO averages the type-0 (long sleep) sessions only."""
+    WASO averages the type-0 (long sleep) sessions only, and the SFI is NaN without a type-0
+    session that has sleep."""
     trans_sum = tst_sum = waso_n = br_n = 0
     waso_acc = br_acc = w_acc = wsum = 0.0
+    long_sleep = False
     for s in sessions[:255]:
         ph = s.phases
         tst = waso = 0
@@ -293,6 +293,7 @@ def aggregate_sessions(sessions):
             if t is not None:
                 tst_sum += tst
                 tr = 0 if tst == 0 else t
+                long_sleep |= s.type == 0 and tst != 0
             else:
                 tst = 0
         else:
@@ -308,7 +309,7 @@ def aggregate_sessions(sessions):
         if isfin(s.bdi) and tst != 0:
             w_acc = math.fma(s.bdi, float(tst), w_acc)
             wsum += float(tst)
-    sfi = NAN if tst_sum == 0 else f32(float(trans_sum) / f32(float(tst_sum) / 3600.0))
+    sfi = NAN if tst_sum == 0 or not long_sleep else f32(float(trans_sum) / f32(float(tst_sum) / 3600.0))
     waso_min = NAN if waso_n == 0 else f32(waso_acc / waso_n / 60.0)
     br_avg = NAN if br_n == 0 else f32(br_acc / br_n)
     bdi = f32(w_acc / wsum) if wsum > 0 else NAN
