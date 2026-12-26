@@ -6,7 +6,8 @@
 //! would not reproduce Oura's dates. Fused multiply-adds match the arm64 build.
 //!
 //! This product includes software developed by the University of Chicago, as Operator
-//! of Argonne National Laboratory (MINPACK, 1999).
+//! of Argonne National Laboratory (MINPACK, 1999). Its licence is in `LICENSE-MINPACK`
+//! at the root of this crate.
 
 const N: usize = 4;
 const TOLERANCE: f64 = 1.490_116_119_384_765_6e-8; // sqrt(f64::EPSILON)
